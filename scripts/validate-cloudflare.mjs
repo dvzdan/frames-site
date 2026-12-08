@@ -59,7 +59,7 @@ const versionedPages = [
 for (const [name, source] of versionedPages) {
   if (!/href="\/styles\.css\?v=[a-zA-Z0-9_-]+"/.test(source)) errors.push(`${name}: stylesheet URL is not deployment-versioned`);
   const scriptName = name === "checkout-success" ? "checkout-success" : name;
-  if (name !== "water" && !source.includes(`/scripts/${scriptName}.js?v=`)) errors.push(`${name}: site script URL is not deployment-versioned`);
+  if (!source.includes(`/scripts/${scriptName}.js?v=`)) errors.push(`${name}: site script URL is not deployment-versioned`);
 }
 if (!home.includes('id="gallery-section"') || !home.includes('id="inquiryForm"')) errors.push("Home structure is incomplete");
 const getOneNavIndex = home.indexOf('href="/kits/">Get One</a>');
@@ -74,10 +74,32 @@ if (
   !(getOneNavIndex < waterNavIndex && waterNavIndex < howItWorksNavIndex && howItWorksNavIndex < assemblyNavIndex) ||
   home.includes('href="/">Home</a>')
 ) errors.push("Primary navigation labels or order are incorrect");
-if (!water.includes('id="water-top"') || !water.includes('id="water-variants"') || !water.includes("Captive Bottle") || !water.includes("Tall Chimney") || !water.includes("Reservoir Stand") || !water.includes('id="water-demo"') || !water.includes("Coming soon")) errors.push("Water family route is incomplete");
+const waterOptions = ["Side bottle", "Built-in water chamber", "Hidden reservoir in the stand"];
+const waterDemoLink = 'id="water-demo"';
+const waterOptionsSection = 'id="water-variants"';
+const waterPreviewLinks = 'id="water-build-preview"';
+if (!water.includes(waterDemoLink) ||
+    water.indexOf(waterDemoLink) > water.indexOf(waterOptionsSection) ||
+    water.indexOf(waterOptionsSection) > water.indexOf(waterPreviewLinks) ||
+    !water.includes(waterPreviewLinks) ||
+    !waterOptions.every(option => water.includes(option))) {
+  errors.push("Water page must introduce the demo before the options and build links");
+}
+const homeReveal = home.indexOf('id="how-it-works"');
+const homeWaterDemo = home.indexOf('data-water-demo-open');
+const homeWaterChoice = home.indexOf("See the three water options");
+if (!(0 <= homeReveal && homeReveal < homeWaterDemo && homeWaterDemo < homeWaterChoice) ||
+    /Choose the trigger|Explore Water/i.test(home)) {
+  errors.push("Home page must introduce the frame and demo before offering the Water options");
+}
+for (const page of [home, water]) {
+  if (!page.includes('id="waterDemoModal" hidden') ||
+      page.includes("water-cassette-demo-poster.jpg")) {
+    errors.push("The Water demo must open on demand");
+  }
+}
 for (const asset of [
   "assets/videos/water-cassette-demo.mp4",
-  "assets/videos/water-cassette-demo-poster.jpg",
   "assets/water/wounded-bird-cover.webp",
   "assets/water/wounded-bird-reveal.webp"
 ]) {

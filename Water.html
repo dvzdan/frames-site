@@ -1,62 +1,53 @@
 <section class="section water-hero" id="water-top">
   <div class="water-hero-copy">
-    <div class="eyebrow">Water cassette · Coming soon</div>
+    <div class="eyebrow">Coming soon</div>
     <h1>Just add water</h1>
     <p class="lede">Use water to trigger the reveal instead of a clock.</p>
-    <p class="section-copy">Choose from three variants: an active feeder, a passive feeder, or a hidden reservoir.</p>
-    <div class="actions">
-      <a class="button" href="#water-variants">Compare the variants</a>
-      <a class="text-link" href="<?= sitePageUrl('build', '', 'family=water') ?>">Print files and materials</a>
-    </div>
-    <p class="water-release-note">Print files, full instructions, and kits are coming soon.</p>
-  </div>
-  <video id="water-demo" class="water-demo" aria-label="Water cassette demo" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/videos/water-cassette-demo-poster.jpg">
-    <source src="/assets/videos/water-cassette-demo.mp4" type="video/mp4">
-    <a href="/assets/videos/water-cassette-demo.mp4">Watch the Water cassette demo</a>
-  </video>
-</section>
-
-<section class="section water-story" id="water-how-it-works">
-  <div>
-    <h2>How it works</h2>
-    <p class="section-copy">Instead of a clock pulling a zipper, water dissolves the thread supporting the weight.</p>
+    <p class="section-copy" id="water-how-it-works">Water dissolves the thread supporting the weight.</p>
+    <a id="water-demo" class="button secondary water-demo-link" href="/assets/videos/water-cassette-demo.mp4" data-water-demo-open aria-haspopup="dialog"><span aria-hidden="true">&#9654;</span> Watch the water demo (1 min)</a>
   </div>
   <div class="water-story-pair" aria-label="Example cover and reveal images designed for the water-triggered frame">
     <figure class="water-story-card water-story-cover">
-      <img src="/assets/water/wounded-bird-cover.webp" loading="lazy" decoding="async" alt="A wounded bird receiving water">
+      <img src="/assets/water/wounded-bird-cover.webp" decoding="async" alt="A wounded bird receiving water">
       <figcaption>Cover</figcaption>
     </figure>
     <div class="water-story-link" aria-hidden="true"><span></span><span></span><span></span></div>
     <figure class="water-story-card water-story-reveal">
-      <img src="/assets/water/wounded-bird-reveal.webp" loading="lazy" decoding="async" alt="The bird recovered and healthy">
+      <img src="/assets/water/wounded-bird-reveal.webp" decoding="async" alt="The bird recovered and healthy">
       <figcaption>Reveal</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="section water-variants-section" id="water-variants">
-  <h2>Choose where the water lives</h2>
+  <h2>Three ways to add water</h2>
   <div class="water-variant-grid">
     <article class="water-variant-card" id="captive-bottle" data-water-variant="captive-bottle">
       <div class="water-variant-art" aria-hidden="true">
         <svg viewBox="0 0 260 190"><rect class="diagram-frame" x="55" y="20" width="140" height="150" rx="8"/><rect class="diagram-image" x="69" y="37" width="104" height="104" rx="3"/><path class="diagram-wick" d="M174 82 C184 78 188 63 203 60"/><rect class="diagram-stand" x="191" y="54" width="30" height="55" rx="8"/><rect class="diagram-water" x="198" y="59" width="16" height="44" rx="6"/><rect class="diagram-water-fill" x="202" y="70" width="8" height="27" rx="4"/><rect class="diagram-water" x="203" y="49" width="7" height="12" rx="3"/></svg>
       </div>
-      <div class="water-variant-copy"><div class="water-variant-label">Active feeder</div><h3>Captive Bottle</h3><p>Add water to the small bottle mounted high on the side of the cassette.</p></div>
-      <a class="text-link" href="<?= sitePageUrl('assembly', '', 'family=water&variant=captive-bottle') ?>">Preview instructions</a>
+      <div class="water-variant-copy"><h3>Side bottle</h3><p>Fill a small bottle mounted on the side of the frame.</p></div>
     </article>
     <article class="water-variant-card" id="tall-chimney" data-water-variant="tall-chimney">
       <div class="water-variant-art" aria-hidden="true">
         <svg viewBox="0 0 260 190"><rect class="diagram-frame" x="55" y="20" width="145" height="150" rx="8"/><rect class="diagram-image" x="69" y="37" width="104" height="104" rx="3"/><rect class="diagram-water" x="178" y="31" width="14" height="127" rx="7"/><path class="diagram-water-fill" d="M182 67 h6 v84 h-6z"/><path class="diagram-wick" d="M184 74 C164 81 166 105 153 111"/></svg>
       </div>
-      <div class="water-variant-copy"><div class="water-variant-label">Passive feeder</div><h3>Tall Chimney</h3><p>An integrated water column feeds the wick. A silicone plug seals the opening used to fill and drain it.</p></div>
-      <a class="text-link" href="<?= sitePageUrl('assembly', '', 'family=water&variant=tall-chimney') ?>">Preview instructions</a>
+      <div class="water-variant-copy"><h3>Built-in water chamber</h3><p>Fill the chamber inside the frame. A silicone plug seals the opening.</p></div>
     </article>
     <article class="water-variant-card" id="reservoir-stand" data-water-variant="reservoir-stand">
       <div class="water-variant-art" aria-hidden="true">
         <svg viewBox="0 0 260 190"><rect class="diagram-frame" x="60" y="19" width="140" height="136" rx="8"/><rect class="diagram-image" x="75" y="35" width="102" height="93" rx="3"/><path class="diagram-stand" d="M40 155 h180 l-9 25 H49z"/><rect class="diagram-water" x="156" y="152" width="45" height="19" rx="5"/><path class="diagram-water-fill" d="M161 161 h35 v6 h-35z"/><path class="diagram-wick" d="M178 160 C178 141 179 130 168 112"/></svg>
       </div>
-      <div class="water-variant-copy"><div class="water-variant-label">Hidden reservoir</div><h3>Mini-Chimney + Reservoir Stand</h3><p>A short chimney draws water from the stand. Refill the hidden reservoir through a capped rear foot.</p></div>
-      <a class="text-link" href="<?= sitePageUrl('assembly', '', 'family=water&variant=reservoir-stand') ?>">Preview instructions</a>
+      <div class="water-variant-copy"><h3>Hidden reservoir in the stand</h3><p>Pour water through a capped opening at the back of the stand.</p></div>
     </article>
   </div>
+  <div class="water-build-links" id="water-build-preview">
+    <p class="fine-print">Water print files, full setup instructions, and kits are coming soon.</p>
+    <div class="actions">
+      <a class="button secondary" href="<?= sitePageUrl('assembly', '', 'family=water') ?>">Preview the instructions</a>
+      <a class="text-link" href="<?= sitePageUrl('build', '', 'family=water') ?>">Print files and materials</a>
+    </div>
+  </div>
 </section>
+
+<?!= include('WaterDemo'); ?>

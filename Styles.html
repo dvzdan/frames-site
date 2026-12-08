@@ -4682,6 +4682,8 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
   width: 100%;
 }
 
+.water-video-player { aspect-ratio: 16 / 9; }
+
 @media (max-width: 640px) {
   .how-works-video-cta {
     align-items: flex-start;
@@ -5029,121 +5031,41 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
   }
 }
 
-/* Water cassette */
-.family-showcase-heading { margin-bottom: 28px; }
-
-.family-showcase-grid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Water preview */
+.home-water-intro {
+  border-block: 1px solid var(--line);
+  margin-top: clamp(12px, 3vw, 34px);
+  padding-block: clamp(24px, 4vw, 42px);
+  scroll-margin-top: 94px;
 }
 
-.family-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: clamp(24px, 4vw, 38px);
-  position: relative;
+.home-water-intro .section-copy {
+  margin: 8px 0 16px;
 }
 
-.family-card::before {
-  background: linear-gradient(90deg, #8b6d46, transparent);
-  content: "";
-  height: 4px;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-}
+.water-demo-link { gap: 8px; }
+.water-demo-link > span { font-size: .8em; }
 
-.family-card-water {
-  background: color-mix(in srgb, #e8f6f5 52%, var(--surface));
-  border-color: color-mix(in srgb, #3d8588 38%, var(--line));
-}
+#water-demo { scroll-margin-top: 108px; }
 
-.family-card-water::before {
-  background: linear-gradient(90deg, #2c7a80, #84bfc0, transparent);
-}
-
-.family-card-top {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.family-status,
-.water-variant-label {
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-.family-status-new {
-  color: #21666d;
-}
-
-.family-symbol {
-  border: 2px solid currentColor;
-  color: #8b6d46;
-  display: block;
-  height: 34px;
-  position: relative;
-  width: 34px;
-}
-
-.family-symbol-clock {
-  border-radius: 50%;
-}
-
-.family-symbol-clock::before,
-.family-symbol-clock::after {
-  background: currentColor;
-  content: "";
-  left: 15px;
-  position: absolute;
-  top: 7px;
-  transform-origin: 2px 10px;
-  width: 3px;
-}
-
-.family-symbol-clock::before { height: 11px; transform: rotate(0deg); }
-.family-symbol-clock::after { height: 9px; transform: rotate(125deg); }
-
-.family-symbol-water {
-  border: 0;
-  color: #2c7a80;
-  transform: rotate(45deg);
-}
-
-.family-symbol-water::before {
-  background: color-mix(in srgb, #75bec2 66%, white);
-  border: 2px solid currentColor;
-  border-radius: 60% 12% 60% 60%;
-  content: "";
-  inset: 4px;
-  position: absolute;
-}
-
-.family-card h3 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 34px);
-}
-
-.family-card p { max-width: 44ch; margin: 0 0 24px; }
-
-.family-card-actions {
-  align-items: center;
+.home-water-actions {
+  align-items: baseline;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: auto;
+  gap: 12px 26px;
+  margin-top: 24px;
+}
+
+.home-water-option {
+  align-items: baseline;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+
+.home-water-status {
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .text-link {
@@ -5230,8 +5152,7 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
   padding-top: clamp(42px, 6vw, 82px);
 }
 
-.water-hero,
-.water-story {
+.water-hero {
   align-items: center;
   display: grid;
   gap: clamp(30px, 5vw, 66px);
@@ -5240,26 +5161,18 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
 
 .water-hero-copy { max-width: 530px; }
 
-.water-demo {
-  aspect-ratio: 16 / 9;
-  background: #151a19;
-  border-radius: 14px;
-  box-shadow: var(--shadow-soft);
-  display: block;
-  height: auto;
-  scroll-margin-top: 100px;
-  width: 100%;
-}
-
 #water-variants { scroll-margin-top: 85px; }
 .water-variants-section > h2 { margin-bottom: 24px; }
 
-.water-release-note {
-  border-left: 3px solid #3d8588;
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-top: 22px;
-  padding-left: 14px;
+.water-build-links {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 20px;
+}
+
+.water-build-links .actions {
+  align-items: center;
+  margin-top: 12px;
 }
 
 .water-story-pair {
@@ -5348,7 +5261,7 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
 
 .water-variant-copy { flex: 1; }
 .water-variant-copy h3 { font-family: var(--font-display); font-size: 25px; margin-top: 8px; }
-.water-variant-copy p { margin-bottom: 22px; }
+.water-variant-copy p { margin: 0; }
 
 
 .water-build-variant-grid {
@@ -5372,14 +5285,6 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
 .water-build-variant.is-active {
   border-color: #2c7a80;
   box-shadow: inset 0 0 0 1px #2c7a80;
-}
-
-.water-build-variant > span {
-  color: #21666d;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
 }
 
 .water-build-variant strong { color: var(--text-strong); font-size: 18px; }
@@ -5457,15 +5362,13 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
   text-decoration: none;
 }
 .water-instruction-variants a.is-active { border-color: #2c7a80; box-shadow: inset 0 0 0 1px #2c7a80; }
-.water-instruction-variants span { color: #21666d; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .water-instruction-variants strong { color: var(--text-strong); }
 
 
 @media (max-width: 850px) {
   .assembly-intro-heading,
   .assembly-variant-toolbar,
-  .water-hero,
-  .water-story {
+  .water-hero {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -5474,7 +5377,6 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
 }
 
 @media (max-width: 680px) {
-  .family-showcase-grid,
   .water-variant-grid,
   .water-build-variant-grid,
   .water-instruction-variants,

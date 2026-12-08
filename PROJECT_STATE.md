@@ -1,6 +1,6 @@
 # Current project state
 
-Updated: 2026-12-07
+Updated: 2026-12-08
 
 This is the short briefing for a completely new chat. `AGENTS.md` defines how
 to work; this file records what is currently true. Confirm it against the
@@ -76,7 +76,8 @@ working tree before making changes.
 
 ## Website and assembly status
 
-- The public Water announcement is at /water/. It includes the demo and the three variants. Water print files, complete assembly instructions, and kits are coming soon.
+- The homepage introduces the photo reveal before the Water demo and links to the three options at /water/. Water print files, complete assembly instructions, and kits are coming soon.
+- Use frame for the product and frame body for the printed component in customer copy. Clock and Water label the two instruction modes.
 - Clock remains the default for instructions. Water links select the matching variant and show the shared instruction panels.
 - The Clock zipper-track tip allows tape or mounting putty to prevent rattling.
 

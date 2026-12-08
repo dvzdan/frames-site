@@ -45,11 +45,11 @@ const routes = {
     clients: ["SharedClient.html", "TooltipClient.html", "ToolsClient.html", "AssemblyData.html", "AssemblyClient.html", "AssemblyPageClient.html"]
   },
   water: {
-    title: "Water Cassette - Double Take Frames",
+    title: "Water-triggered frames - Double Take Frames",
     directory: "water",
     template: "Water.html",
-    description: "Watch a water-triggered Double Take Frame reveal a second picture and compare the three Water cassette variants.",
-    clients: []
+    description: "Watch water trigger a photo reveal and see the three ways to add water to a Double Take Frame.",
+    clients: ["SharedClient.html"]
   },
   policies: {
     title: "Shipping & Returns - Double Take Frames",
@@ -171,6 +171,11 @@ async function loadSiteContent() {
 const siteContent = await loadSiteContent();
 
 function migrateLegacySiteContent(content) {
+  const productIntro = content?.homepage?.productIntro;
+  if (productIntro?.text === "Two printed images sit inside one physical frame - along with a tiny clock mechanism, a bit of thread, a trap door, and a falling weight. When the time is up, the frame reveals the hidden image.") {
+    productIntro.text = "One photo sits in front of another. When the timer runs out, the front photo slides away to reveal the picture underneath.";
+  }
+
   const detailGroups = content?.homepage?.productIntro?.detailGroups || [];
   for (const group of detailGroups) {
     if ([
@@ -243,6 +248,7 @@ const versionedSourceFiles = new Set([
   "Styles.html",
   "Config.html",
   "CheckoutSuccessClient.html",
+  "WaterDemo.html",
   ...Object.values(routes).flatMap((route) => [route.template, route.config, ...route.clients].filter(Boolean))
 ]);
 const fallbackAssetHash = crypto.createHash("sha256");
@@ -319,7 +325,10 @@ function downloadsMarkup() {
   const releaseNotesPath = path.join(root, release.releaseNotesPublic);
   if (!fs.existsSync(releaseNotesPath)) throw new Error(`Missing release notes: ${release.releaseNotesPublic}`);
   const releaseNotesSize = Math.round(fs.statSync(releaseNotesPath).size / 1024) || 1;
-  const releaseHeader = `<section class="design-release-summary" id="design-release"><div><strong>Current design release ${release.version}</strong><span>${release.releaseDate}</span></div><p>${release.summary}</p><ul>${release.changes.map((change) => `<li>${change}</li>`).join("")}</ul></section>`;
+  const displayReleaseCopy = (copy) => copy
+    .replace(/\bdry cassette configuration\b/gi, "clock configuration")
+    .replace(/\bdry cassette\b/gi, "clock frame");
+  const releaseHeader = `<section class="design-release-summary" id="design-release"><div><strong>Current design release ${release.version}</strong><span>${release.releaseDate}</span></div><p>${displayReleaseCopy(release.summary)}</p><ul>${release.changes.map((change) => `<li>${displayReleaseCopy(change)}</li>`).join("")}</ul></section>`;
   const releaseNotesRow = `<a class="download-row download-release-notes" download href="/assets/downloads/${encodeURIComponent(releaseNotesFile)}"><span class="download-name">Release notes — ${release.version}</span><span class="download-meta">TXT · ${releaseNotesSize} KB · changes and compatibility</span><span class="download-action" aria-hidden="true">Download</span></a>`;
   return printFiles.map((download) => download.markup).join("") +
     `<details class="download-advanced-group"><summary class="download-advanced-summary"><span>Advanced files and release details</span><span class="download-advanced-toggle" aria-hidden="true"></span></summary><div class="download-advanced-content">${releaseHeader}<section class="download-source-section"><h4>Editable OpenSCAD source</h4><p>${sourceFiles.length} files for modifying the design</p><div class="download-source-list">${sourceFiles.map((download) => download.markup).join("")}</div></section>${releaseNotesRow}<p class="fine-print plans-license"><a class="plans-license-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> <span class="plans-license-text">For personal, noncommercial use. Remixing is encouraged under the same license. For commercial use, get in touch through the request form.</span></p><p class="advanced-support-note"><button class="text-link-button support-guide-trigger" type="button" data-support-guide-trigger="true">Support-removal guide</button> for the built-in print supports.</p></div></details>`;
