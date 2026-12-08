@@ -705,7 +705,17 @@ function createKitDetailSection(heading, iconName, items) {
 
 function startKitsPage() {
   collectKitAssets();
-  renderKitPicker();
+  const family = applyKitFamily();
+  if (family === "clock") renderKitPicker();
+}
+
+function applyKitFamily() {
+  const { family } = getCassetteSelection();
+  for (const panel of document.querySelectorAll("[data-kit-family]")) {
+    panel.hidden = panel.dataset.kitFamily !== family;
+  }
+  markCassetteSelection("[data-kit-family-option]", "kitFamilyOption", family);
+  return family;
 }
 
 if (document.readyState === "loading") {

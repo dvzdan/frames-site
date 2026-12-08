@@ -76,7 +76,7 @@ window.ASSEMBLY_MANIFEST = {
           title: "Insert Zipper into Rig",
           image: "02-insert-zipper-into-rig-soft-focus.png",
           instruction: "Thread the zipped zipper segment through the top slot. Route the loose track through the lower slot, then loop it under the hook until it catches on the dangling post.",
-          note: "Tip: Use a small piece of tape to secure the back of the zipper track to the cassette and prevent rattling."
+          note: "Tip: Use a small piece of tape (or putty) to secure the back of the zipper track to the cassette and prevent rattling."
         },
         {
           id: "insert-brad-pin-into-weight",
@@ -238,3 +238,38 @@ window.ASSEMBLY_MANIFEST = {
     }
   ]
 };
+
+if (getCassetteSelection().family === "water") {
+  const sharedSectionIds = new Set(["insert-images", "insert-roller", "trap-and-weight", "finishing"]);
+  const clockOnlyStepIds = new Set(["insert-zipper-into-rig", "slide-zipper-under-latch", "insert-into-frame-stand"]);
+  const waterStepDetails = {
+    "insert-trap-rig": {
+      note: "Use the Water wall rig. Its orientation is mirrored from the one shown."
+    },
+    "secure-and-swing-latch": {
+      title: "Install and Rotate the Water Latch",
+      note: "Use the matching Water latch. Its orientation is mirrored from the one shown."
+    },
+    "insert-backing-board": {
+      note: "Fit the backing board after setting up the Water release."
+    }
+  };
+
+  window.ASSEMBLY_MANIFEST = {
+    version: window.ASSEMBLY_MANIFEST.version,
+    imageBase: "/assets/instruction%20images",
+    sections: window.ASSEMBLY_MANIFEST.sections
+      .filter(section => sharedSectionIds.has(section.id))
+      .map((section, sectionIndex) => ({
+        ...section,
+        order: sectionIndex + 1,
+        steps: section.steps
+          .filter(step => !clockOnlyStepIds.has(step.id))
+          .map((step, stepIndex) => ({
+            ...step,
+            ...waterStepDetails[step.id],
+            order: stepIndex + 1
+          }))
+      }))
+  };
+}

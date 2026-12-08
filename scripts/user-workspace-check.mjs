@@ -64,6 +64,17 @@ async function checkHardlinkMirror(folder, local, target) {
 
 for (const folder of registry.workspaceFolders ?? []) {
   const local = path.win32.join(workspace, ...folder.local.split("/"));
+  if (folder.view === "local-directory") {
+    try {
+      const stats = await lstat(local);
+      if (!stats.isDirectory() || stats.isSymbolicLink()) {
+        problems.push(`${folder.local} must be an ordinary directory`);
+      }
+    } catch (error) {
+      problems.push(`${folder.local} is unavailable: ${error.message}`);
+    }
+    continue;
+  }
   const target = folder.external
     ? windowsPath(folder.target)
     : path.join(repoRoot, ...folder.target.split("/"));

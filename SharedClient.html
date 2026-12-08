@@ -40,10 +40,10 @@ function splitParagraphs(value) {
     .filter(Boolean);
 }
 
-function sitePageHref(pageKey, hash) {
+function sitePageHref(pageKey, hash, query) {
   const serviceUrl = textOrEmpty(window.SERVICE_URL).trim();
   const base = serviceUrl || (window.location.origin + window.location.pathname);
-  return base + "?page=" + encodeURIComponent(pageKey || "home") + (hash ? "#" + hash : "");
+  return base + "?page=" + encodeURIComponent(pageKey || "home") + (query ? "&" + query : "") + (hash ? "#" + hash : "");
 }
 
 function escapeHtml(value) {
@@ -102,4 +102,22 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", startSharedClient);
 } else {
   startSharedClient();
+}
+
+function getCassetteSelection() {
+  const params = new URLSearchParams(window.location.search);
+  const family = params.get("family") === "water" ? "water" : "clock";
+  const requestedVariant = params.get("variant");
+  const variants = ["captive-bottle", "tall-chimney", "reservoir-stand"];
+  const variant = variants.includes(requestedVariant) ? requestedVariant : "tall-chimney";
+  return { family, variant };
+}
+
+function markCassetteSelection(selector, dataKey, selected) {
+  for (const option of document.querySelectorAll(selector)) {
+    const active = option.dataset[dataKey] === selected;
+    option.classList.toggle("is-active", active);
+    if (active) option.setAttribute("aria-current", "page");
+    else option.removeAttribute("aria-current");
+  }
 }

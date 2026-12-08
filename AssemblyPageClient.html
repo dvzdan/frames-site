@@ -9,7 +9,8 @@ function enhanceAssemblyInventoryTerms() {
 
 function hydrateAssemblyPage() {
   const section = document.getElementById("setup-manual");
-  const content = SITE_CONTENT.sections.assembly || {};
+  const { family } = getCassetteSelection();
+  const content = (family === "water" ? SITE_CONTENT.sections.assemblyWater : SITE_CONTENT.sections.assembly) || {};
   if (!section) return;
 
   const current = section.querySelector(":scope > .assembly-preamble");
@@ -167,7 +168,8 @@ function appendAssemblyMechanismText(target, value) {
 
 function hydrateAssemblyFaq() {
   const section = document.getElementById("faq");
-  const content = SITE_CONTENT.sections.faq || {};
+  const { family } = getCassetteSelection();
+  const content = (family === "water" ? SITE_CONTENT.sections.faqWater : SITE_CONTENT.sections.faq) || {};
   if (!section) return;
   section.innerHTML = "";
   section.appendChild(el("h2", "", content.heading || "FAQ"));
@@ -186,7 +188,31 @@ function hydrateAssemblyFaq() {
   section.appendChild(list);
 }
 
+function applyAssemblyFamily() {
+  const { family, variant } = getCassetteSelection();
+  markCassetteSelection("[data-assembly-family-option]", "assemblyFamilyOption", family);
+  if (family !== "water") return;
+
+  const details = SITE_CONTENT.sections.waterAssemblyVariants[variant];
+  document.getElementById("water-assembly-preflight").hidden = false;
+  document.getElementById("waterVariantTitle").textContent = details.title;
+  document.getElementById("waterVariantSummary").textContent = details.summary;
+  markCassetteSelection("[data-assembly-variant]", "assemblyVariant", variant);
+
+  for (const item of document.querySelectorAll("[data-inventory-family]")) {
+    item.hidden = item.dataset.inventoryFamily !== family;
+  }
+  document.getElementById("releaseInventoryHeading").textContent = "Water Release System";
+  document.querySelector("[data-water-source-inventory-name]").textContent = details.inventoryName;
+
+  const buildLink = document.querySelector("[data-assembly-build-link]");
+  buildLink.href = sitePageHref("build", "", "family=water&variant=" + variant);
+  buildLink.querySelector("strong").textContent = "Water print files";
+  buildLink.querySelector("small").textContent = "Coming soon";
+}
+
 function startAssemblyPage() {
+  applyAssemblyFamily();
   bindAssemblyEntry();
   enhanceAssemblyInventoryTerms();
   hydrateAssemblyPage();

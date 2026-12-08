@@ -18,6 +18,7 @@ The preview server listens on `http://127.0.0.1:4173/`. The deployable output is
 - `/build/`
 - `/kits/`
 - `/assembly/`
+- `/water/`
 - `/make-5x-7/` is not used; the tool is at `/make-5x7/`
 
 ## Editable content

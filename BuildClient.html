@@ -52,9 +52,22 @@ function appendBuildPartFact(parent, label, value, url) {
   parent.appendChild(fact);
 }
 
+function applyBuildFamily() {
+  const { family, variant } = getCassetteSelection();
+  for (const panel of document.querySelectorAll("[data-build-family]")) {
+    panel.hidden = panel.dataset.buildFamily !== family;
+  }
+  markCassetteSelection("[data-family-option]", "familyOption", family);
+  markCassetteSelection("[data-water-build-variant]", "waterBuildVariant", variant);
+  const instructionsLink = document.querySelector("[data-water-instructions-link]");
+  instructionsLink.href = sitePageHref("assembly", "", "family=water&variant=" + variant);
+  return family;
+}
+
 function startBuildPage() {
+  const family = applyBuildFamily();
   hydrateBuildCopy();
-  populateBuildParts();
+  if (family === "clock") populateBuildParts();
   bindTermHelp();
   bindSupportGuideModal();
 }

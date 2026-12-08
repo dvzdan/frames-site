@@ -25,9 +25,8 @@
     {
       "tier": "experimental",
       "type": "scad",
-      "local": "3 - Experimental/SCAD",
-      "target": "D:/Double Take Frames/Experimental/scad",
-      "external": true
+      "local": "3 - Experimental/Experimental SCAD II",
+      "view": "local-directory"
     },
     {
       "tier": "experimental",

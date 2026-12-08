@@ -1,0 +1,4 @@
+/cad/source/*.scad text eol=lf
+/assets/downloads/*.scad text eol=lf
+/release/RELEASE_NOTES.txt text eol=lf
+/assets/downloads/*-release-notes.txt text eol=lf

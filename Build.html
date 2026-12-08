@@ -1,38 +1,79 @@
 <section class="section page-intro page-intro-build">
-  <div class="eyebrow">3D printing</div>
-  <h1>Build your own frame</h1>
-  <p class="section-copy">Download the free files, print the frame and plastic parts, then add the Hardware Bundle and assemble.</p>
-</section>
-
-<section class="section plans-section" id="plans">
-  <h2 class="plans-heading">Print the parts…</h2>
-  <div class="build-steps">
-    <article class="build-step build-step-print" id="build-print">
-      <p class="build-step-text">Download both ready-to-print 3MF files. They use different nozzle sizes.</p>
-      <h3 class="plans-downloads-heading">Ready-to-print files</h3>
-      <div class="downloads-list" id="downloadsList"><?!= renderInitialDownloadsHtml() ?></div>
-      <p class="print-cleanup-tools"><strong>Cleanup tools:</strong> Pliers and small angled flush cutters.</p>
-    </article>
+  <div class="assembly-intro-heading">
+    <div>
+      <div class="eyebrow">Build your own frame</div>
+      <h1>Print files</h1>
+      <p class="section-copy">Find print files and materials for the Clock and Water cassettes.</p>
+    </div>
+    <nav class="assembly-family-switch" aria-label="Choose Clock or Water print files">
+      <a data-family-option="clock" href="<?= sitePageUrl('build', '', 'family=clock') ?>">Clock</a>
+      <a data-family-option="water" href="<?= sitePageUrl('build', '', 'family=water') ?>">Water</a>
+    </nav>
   </div>
 </section>
 
-<section class="section parts-section" id="parts">
-  <h2 class="parts-heading">…and get the hardware</h2>
-  <div class="hardware-bundle-card" id="build-hardware">
-    <h3>Get the Hardware Bundle</h3>
-    <p class="section-copy parts-intro">Purchase all the non-3D-printed parts and materials needed for one frame in a single convenient bundle.</p>
-    <a class="button parts-bundle-link" href="<?= sitePageUrl('kits', 'kits') ?>" data-offering-id="maker">Go to Hardware Bundle</a>
-  </div>
-  <details class="parts-source-section parts-source-disclosure">
-    <summary class="parts-source-heading">Source the hardware yourself</summary>
-    <div class="parts-source-body"><p class="section-copy parts-source-intro">Use these dimensions and compatibility notes if you want to assemble your own material set.</p><div class="parts-table" id="partsTable"></div></div>
-  </details>
-  <p class="fine-print parts-note" id="partsNote"></p>
-</section>
+<div data-build-family="clock">
+  <section class="section plans-section" id="plans">
+    <div class="eyebrow">Clock cassette</div>
+    <h2 class="plans-heading">Print the parts…</h2>
+    <div class="build-steps">
+      <article class="build-step build-step-print" id="build-print">
+        <p class="build-step-text">Download both ready-to-print 3MF files. They use different nozzle sizes.</p>
+        <h3 class="plans-downloads-heading">Ready-to-print files</h3>
+        <div class="downloads-list" id="downloadsList"><?!= renderInitialDownloadsHtml() ?></div>
+        <p class="print-cleanup-tools"><strong>Cleanup tools:</strong> Pliers and small angled flush cutters.</p>
+      </article>
+    </div>
+  </section>
 
-<section class="section self-print-next" id="self-print-next">
-  <div class="eyebrow">Parts ready?</div>
-  <h2>Assemble the frame</h2>
-  <p class="section-copy">Use the illustrated guide to get the images and parts ready, then put everything together.</p>
-  <a class="button" href="<?= sitePageUrl('assembly') ?>">Open the instructions</a>
-</section>
+  <section class="section parts-section" id="parts">
+    <h2 class="parts-heading">…and get the hardware</h2>
+    <div class="hardware-bundle-card" id="build-hardware">
+      <h3>Hardware Bundle</h3>
+      <p class="section-copy parts-intro">Purchase all the non-3D-printed parts and materials needed for one frame in a single convenient bundle.</p>
+      <a class="button parts-bundle-link" href="<?= sitePageUrl('kits', 'kits') ?>" data-offering-id="maker">Go to Hardware Bundle</a>
+    </div>
+    <details class="parts-source-section parts-source-disclosure">
+      <summary class="parts-source-heading">Source the hardware yourself</summary>
+      <div class="parts-source-body"><p class="section-copy parts-source-intro">Use these dimensions and compatibility notes if you want to assemble your own material set.</p><div class="parts-table" id="partsTable"></div></div>
+    </details>
+    <p class="fine-print parts-note" id="partsNote"></p>
+  </section>
+
+  <section class="section self-print-next" id="self-print-next">
+    <div class="eyebrow">Next</div>
+    <h2>Prepare and assemble</h2>
+    <p class="section-copy">Use the illustrated guide to get the images and parts ready, then put everything together.</p>
+    <a class="button" href="<?= sitePageUrl('assembly', '', 'family=clock') ?>">Open Clock instructions</a>
+  </section>
+</div>
+
+<div data-build-family="water" hidden>
+  <section class="section water-build-status" id="water-build">
+    <div class="eyebrow">Water cassette</div>
+    <h2>Choose the water supply</h2>
+    <div class="water-build-variant-grid">
+      <a class="water-build-variant" data-water-build-variant="captive-bottle" href="<?= sitePageUrl('build', '', 'family=water&variant=captive-bottle') ?>"><span>Active feeder</span><strong>Captive Bottle</strong><small>Outside bottle feeds the wick.</small></a>
+      <a class="water-build-variant" data-water-build-variant="tall-chimney" href="<?= sitePageUrl('build', '', 'family=water&variant=tall-chimney') ?>"><span>Passive feeder</span><strong>Tall Chimney</strong><small>Integrated water column with a silicone plug.</small></a>
+      <a class="water-build-variant" data-water-build-variant="reservoir-stand" href="<?= sitePageUrl('build', '', 'family=water&variant=reservoir-stand') ?>"><span>Hidden reservoir</span><strong>Reservoir Stand</strong><small>A short chimney draws water from the stand.</small></a>
+    </div>
+    <div class="preview-release-banner"><strong>Water print files coming soon</strong><p>Each variant will have a frame-and-stand project and a shared Water parts project.</p></div>
+  </section>
+
+  <section class="section water-materials-section" id="water-materials">
+    <h2>Water materials</h2>
+    <div class="water-materials-grid">
+      <article><h3>Plant-watering wick</h3><p>Carries water from the selected supply to the release area.</p></article>
+      <article><h3>Dissolving thread (PVA)</h3><p>Forms the water-sensitive link that holds the loaded latch.</p></article>
+      <article><h3>Wet latch and wall rig</h3><p>The printed Water wall rig and latch fit the dissolving-thread release.</p></article>
+      <article><h3>Water supply</h3><p>Captive Bottle uses an external bottle, Tall Chimney uses a silicone plug, and the Reservoir Stand has a fill cap.</p></article>
+    </div>
+    <p class="fine-print">Shopping list with sizes and quantities coming soon.</p>
+  </section>
+
+  <section class="section self-print-next water-build-next">
+    <h2>Preview the instructions</h2>
+    <p class="section-copy">See how to prepare the images and fit the shared parts. Water-specific setup steps are coming soon.</p>
+    <a class="button" data-water-instructions-link href="<?= sitePageUrl('assembly', '', 'family=water&variant=tall-chimney') ?>">Preview Water instructions</a>
+  </section>
+</div>

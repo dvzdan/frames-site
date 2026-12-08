@@ -1,7 +1,15 @@
 <section class="section page-intro instructions-intro" id="assembly-start">
-  <div class="eyebrow">Instructions</div>
-  <h1>Assembly instructions</h1>
-  <p class="section-copy">Get the images and parts ready, then put the frame together.</p>
+  <div class="assembly-intro-heading">
+    <div>
+      <div class="eyebrow">Instructions</div>
+      <h1>Assembly instructions</h1>
+      <p class="section-copy">Get the images and parts ready, then put the frame together.</p>
+    </div>
+    <nav class="assembly-family-switch" aria-label="Choose Clock or Water instructions">
+      <a data-assembly-family-option="clock" href="<?= sitePageUrl('assembly') ?>">Clock</a>
+      <a data-assembly-family-option="water" href="<?= sitePageUrl('assembly', '', 'family=water&variant=tall-chimney') ?>">Water</a>
+    </nav>
+  </div>
   <nav class="assembly-entry" aria-label="Choose how to begin">
     <div class="assembly-entry-ready">
       <svg class="assembly-entry-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -12,7 +20,7 @@
       <a class="button" href="#setup-inventory" data-inventory-checkpoint>Check parts &amp; start</a>
     </div>
     <div class="assembly-entry-options">
-      <a class="assembly-entry-option" href="<?= sitePageUrl('build', 'plans') ?>">
+      <a class="assembly-entry-option" data-assembly-build-link href="<?= sitePageUrl('build', 'plans') ?>">
         <svg class="assembly-entry-option-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <path d="M6 5h20v22H6zM10 9h12M16 9v5M13 14h6l-1 3h-4zM11 24h10M13 20h6v4h-6z"/>
         </svg>
@@ -37,9 +45,23 @@
 
 <?!= include('Preparation'); ?>
 
+<section class="section assembly-variant-toolbar" id="water-assembly-preflight" data-assembly-family="water" hidden>
+  <div class="assembly-variant-toolbar-copy">
+    <div class="eyebrow">Water configuration</div>
+    <h2 id="waterVariantTitle">Tall Chimney</h2>
+    <p id="waterVariantSummary"></p>
+  </div>
+  <nav class="water-instruction-variants" aria-label="Choose a Water cassette configuration">
+    <a data-assembly-variant="captive-bottle" href="<?= sitePageUrl('assembly', '', 'family=water&variant=captive-bottle') ?>"><span>Active feeder</span><strong>Captive Bottle</strong></a>
+    <a data-assembly-variant="tall-chimney" href="<?= sitePageUrl('assembly', '', 'family=water&variant=tall-chimney') ?>"><span>Passive feeder</span><strong>Tall Chimney</strong></a>
+    <a data-assembly-variant="reservoir-stand" href="<?= sitePageUrl('assembly', '', 'family=water&variant=reservoir-stand') ?>"><span>Hidden reservoir</span><strong>Reservoir Stand</strong></a>
+  </nav>
+  <p class="assembly-preview-note"><strong>Water setup instructions coming soon.</strong> Preview the shared steps below while we finish the dissolving-thread setup, wick routing, and filling instructions.</p>
+</section>
+
 <section class="section assembly-guide-section-shell" id="setup-manual">
   <div class="eyebrow">Assembly guide</div>
-  <h2 class="assembly-guide-page-heading">Put the frame together</h2>
+  <h2 class="assembly-guide-page-heading" id="assemblyGuideHeading">Put the frame together</h2>
   <div class="assembly-preamble">
     <p class="section-copy assembly-preamble-intro">Before following the steps, it helps to understand the little chain reaction inside the frame. The instructions will walk you through the setup, but the mechanism is forgiving. Once you understand what each part is trying to do, you can use the steps as both a guide and a checklist.</p>
     <div class="assembly-primer-list">

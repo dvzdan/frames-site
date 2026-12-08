@@ -1,6 +1,6 @@
 # Current project state
 
-Updated: 2026-11-15
+Updated: 2026-12-07
 
 This is the short briefing for a completely new chat. `AGENTS.md` defines how
 to work; this file records what is currently true. Confirm it against the
@@ -24,7 +24,7 @@ working tree before making changes.
   - `2 - Pending Canon` contains local-only candidates under review. Cloudflare
     does not store, mirror, or track these files.
   - `3 - Experimental` contains non-authoritative work stored on `D:`.
-  - Every tier is subdivided into exactly `SCAD`, `STL`, and `3MF`.
+  - Canonical and Pending Canon use SCAD, STL, and 3MF subfolders. Experimental SCAD sources use Experimental SCAD II.
   - Canonical `SCAD` is an ordinary local folder with file-level hard links for
     OpenSCAD 2021 compatibility. Refresh the Canonical local view with
     `npm run workspace:sync`.
@@ -75,6 +75,10 @@ working tree before making changes.
   C-clip is required; the bayonet lug retains the latch after rotation.
 
 ## Website and assembly status
+
+- The public Water announcement is at /water/. It includes the demo and the three variants. Water print files, complete assembly instructions, and kits are coming soon.
+- Clock remains the default for instructions. Water links select the matching variant and show the shared instruction panels.
+- The Clock zipper-track tip allows tape or mounting putty to prevent rattling.
 
 - Parts inventory uses simple `Weight` and `Brad Pin` entries; detailed product
   information belongs in self-sourcing.

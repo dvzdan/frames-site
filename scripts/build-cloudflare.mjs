@@ -44,6 +44,13 @@ const routes = {
     config: "AssemblyConfig.html",
     clients: ["SharedClient.html", "TooltipClient.html", "ToolsClient.html", "AssemblyData.html", "AssemblyClient.html", "AssemblyPageClient.html"]
   },
+  water: {
+    title: "Water Cassette - Double Take Frames",
+    directory: "water",
+    template: "Water.html",
+    description: "Watch a water-triggered Double Take Frame reveal a second picture and compare the three Water cassette variants.",
+    clients: []
+  },
   policies: {
     title: "Shipping & Returns - Double Take Frames",
     directory: "policies",
@@ -236,7 +243,7 @@ const versionedSourceFiles = new Set([
   "Styles.html",
   "Config.html",
   "CheckoutSuccessClient.html",
-  ...Object.values(routes).flatMap((route) => [route.template, route.config, ...route.clients])
+  ...Object.values(routes).flatMap((route) => [route.template, route.config, ...route.clients].filter(Boolean))
 ]);
 const fallbackAssetHash = crypto.createHash("sha256");
 for (const file of versionedSourceFiles) fallbackAssetHash.update(read(file));
@@ -245,9 +252,9 @@ const assetVersion = String(process.env.CF_PAGES_COMMIT_SHA || fallbackAssetHash
   .slice(0, 12)
   .replace(/[^a-zA-Z0-9_-]/g, "") || "build";
 
-function routeHref(page, hash = "") {
+function routeHref(page, hash = "", query = "") {
   const base = page === "home" ? "/" : `/${page}/`;
-  return `${base}${hash ? `#${hash}` : ""}`;
+  return `${base}${query ? `?${query}` : ""}${hash ? `#${hash}` : ""}`;
 }
 
 function localizeAssets(value) {
@@ -260,6 +267,7 @@ function localizeAssets(value) {
 function header(activePage) {
   const links = [
     ["kits", "Get One", routeHref("kits")],
+    ["water", "Water", routeHref("water")],
     ["home", "How It Works", routeHref("home", "how-it-works")],
     ["assembly", "Instructions", routeHref("assembly")]
   ].map(([page, label, href]) => (
@@ -323,7 +331,7 @@ function transformTemplate(page) {
     .replace(/<\?!=\s*renderInitialGalleryHtml\(\)\s*\?>/g, galleryMarkup())
     .replace(/<\?!=\s*renderInitialDownloadsHtml\(\)\s*\?>/g, downloadsMarkup())
     .replace(/<\?!=\s*ScriptApp\.getService\(\)\.getUrl\(\)\s*\?>\?page=make5x7/g, "/make-5x7/")
-    .replace(/<\?=\s*sitePageUrl\('([^']+)'(?:,\s*'([^']+)')?\)\s*\?>/g, (_, target, hash) => routeHref(target, hash))
+    .replace(/<\?=\s*sitePageUrl\('([^']+)'(?:,\s*'([^']*)')?(?:,\s*'([^']*)')?\)\s*\?>/g, (_, target, hash, query) => routeHref(target, hash, query))
     .replace(/<\?!=\s*tierSectionIcon\('([^']+)'\)\s*\?>/g, (_, name) => icons[name] || "");
 
   markup = localizeAssets(markup).replace(/__TURNSTILE_SITE_KEY__/g, turnstileSiteKey);
@@ -358,15 +366,15 @@ function transformClientBundle(page) {
     `window.SITE_CMS_CONTENT=${JSON.stringify(siteContent)};`,
     "window.SERVICE_URL=\"\";",
     read("Config.html"),
-    read(route.config),
+    route.config ? read(route.config) : "",
     "applySiteCmsContent(SITE_CONTENT, window.SITE_CMS_CONTENT);",
     ...route.clients.map(read),
     cloudflareEnhancements()
   ].join("\n");
 
   scripts = scripts.replace(
-    /function sitePageHref\(pageKey, hash\) \{[\s\S]*?\n\}/,
-    `function sitePageHref(pageKey, hash) {\n  var routes = { home: "/", build: "/build/", kits: "/kits/", assembly: "/assembly/", make5x7: "/make-5x7/" };\n  var base = routes[pageKey] || "/";\n  return base + (hash ? "#" + hash : "");\n}`
+    /function sitePageHref\(pageKey, hash, query\) \{[\s\S]*?\n\}/,
+    `function sitePageHref(pageKey, hash, query) {\n  var routes = { home: "/", build: "/build/", kits: "/kits/", assembly: "/assembly/", water: "/water/", make5x7: "/make-5x7/" };\n  var base = routes[pageKey] || "/";\n  return base + (query ? "?" + query : "") + (hash ? "#" + hash : "");\n}`
   );
   scripts = scripts
     .replace(/sitePageHref\("kits"\) \+ "&tier="/g, 'sitePageHref("kits") + "?tier="')
@@ -381,7 +389,7 @@ function renderPage(page) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Build a physical photo frame that reveals a second image on a timer.">
+<meta name="description" content="${route.description || 'Build a physical photo frame that reveals a second image on a timer.'}">
 <title>${route.title}</title>
 <link rel="stylesheet" href="/styles.css?v=${assetVersion}">
 ${page === "home" ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ""}
@@ -390,7 +398,7 @@ ${page === "home" ? '<script src="https://challenges.cloudflare.com/turnstile/v0
 ${header(page)}
 <main class="page page-${page}" id="app">${transformTemplate(page)}</main>
 ${footer()}
-<script src="/scripts/${page}.js?v=${assetVersion}" defer></script>
+${route.clients.length ? `<script src="/scripts/${page}.js?v=${assetVersion}" defer></script>` : ""}
 </body>
 </html>
 `;
@@ -405,7 +413,9 @@ for (const page of Object.keys(routes)) {
   const directory = path.join(output, routes[page].directory);
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, "index.html"), renderPage(page));
-  fs.writeFileSync(path.join(output, "scripts", `${page}.js`), transformClientBundle(page));
+  if (routes[page].clients.length) {
+    fs.writeFileSync(path.join(output, "scripts", `${page}.js`), transformClientBundle(page));
+  }
 }
 
 fs.mkdirSync(path.join(output, "checkout", "success"), { recursive: true });

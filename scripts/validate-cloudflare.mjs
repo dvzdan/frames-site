@@ -4,7 +4,7 @@ import path from "node:path";
 const projectRoot = path.resolve(import.meta.dirname, "..");
 const root = path.join(projectRoot, "dist");
 const release = JSON.parse(fs.readFileSync(path.join(projectRoot, "release", "current.json"), "utf8"));
-const routes = ["", "build", "kits", "assembly", "policies", "make-5x7", path.join("checkout", "success")];
+const routes = ["", "build", "kits", "assembly", "water", "policies", "make-5x7", path.join("checkout", "success")];
 const errors = [];
 const files = [];
 
@@ -32,7 +32,7 @@ for (const file of textFiles) {
   if (/<\?[!=]?[\s\S]*?\?>/.test(source)) errors.push(`${label}: unresolved Apps Script template tag`);
   if (/google\.script\.run/.test(source)) errors.push(`${label}: google.script.run remains in deployable output`);
   if (/script\.google\.com\/macros/.test(source)) errors.push(`${label}: Apps Script deployment URL remains`);
-  if (/\?page=(?:home|build|kits|assembly|make5x7)/.test(source)) errors.push(`${label}: legacy page query route remains`);
+  if (/\?page=(?:home|build|kits|assembly|water|make5x7)/.test(source)) errors.push(`${label}: legacy page query route remains`);
 }
 
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -43,6 +43,7 @@ const kits = fs.readFileSync(path.join(root, "kits", "index.html"), "utf8");
 const kitsScript = fs.readFileSync(path.join(root, "scripts", "kits.js"), "utf8");
 const assembly = fs.readFileSync(path.join(root, "assembly", "index.html"), "utf8");
 const assemblyScript = fs.readFileSync(path.join(root, "scripts", "assembly.js"), "utf8");
+const water = fs.readFileSync(path.join(root, "water", "index.html"), "utf8");
 const policies = fs.readFileSync(path.join(root, "policies", "index.html"), "utf8");
 const checkoutSuccess = fs.readFileSync(path.join(root, "checkout", "success", "index.html"), "utf8");
 const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
@@ -51,25 +52,45 @@ const versionedPages = [
   ["build", build],
   ["kits", kits],
   ["assembly", assembly],
+  ["water", water],
   ["policies", policies],
   ["checkout-success", checkoutSuccess]
 ];
 for (const [name, source] of versionedPages) {
   if (!/href="\/styles\.css\?v=[a-zA-Z0-9_-]+"/.test(source)) errors.push(`${name}: stylesheet URL is not deployment-versioned`);
   const scriptName = name === "checkout-success" ? "checkout-success" : name;
-  if (!source.includes(`/scripts/${scriptName}.js?v=`)) errors.push(`${name}: site script URL is not deployment-versioned`);
+  if (name !== "water" && !source.includes(`/scripts/${scriptName}.js?v=`)) errors.push(`${name}: site script URL is not deployment-versioned`);
 }
 if (!home.includes('id="gallery-section"') || !home.includes('id="inquiryForm"')) errors.push("Home structure is incomplete");
 const getOneNavIndex = home.indexOf('href="/kits/">Get One</a>');
+const waterNavIndex = home.indexOf('href="/water/">Water</a>');
 const howItWorksNavIndex = home.indexOf('href="/#how-it-works">How It Works</a>');
 const assemblyNavIndex = home.indexOf('href="/assembly/">Instructions</a>');
 if (
   getOneNavIndex < 0 ||
+  waterNavIndex < 0 ||
   howItWorksNavIndex < 0 ||
   assemblyNavIndex < 0 ||
-  !(getOneNavIndex < howItWorksNavIndex && howItWorksNavIndex < assemblyNavIndex) ||
+  !(getOneNavIndex < waterNavIndex && waterNavIndex < howItWorksNavIndex && howItWorksNavIndex < assemblyNavIndex) ||
   home.includes('href="/">Home</a>')
 ) errors.push("Primary navigation labels or order are incorrect");
+if (!water.includes('id="water-top"') || !water.includes('id="water-variants"') || !water.includes("Captive Bottle") || !water.includes("Tall Chimney") || !water.includes("Reservoir Stand") || !water.includes('id="water-demo"') || !water.includes("Coming soon")) errors.push("Water family route is incomplete");
+for (const asset of [
+  "assets/videos/water-cassette-demo.mp4",
+  "assets/videos/water-cassette-demo-poster.jpg",
+  "assets/water/wounded-bird-cover.webp",
+  "assets/water/wounded-bird-reveal.webp"
+]) {
+  if (!water.includes("/" + asset) || !fs.existsSync(path.join(root, asset))) {
+    errors.push("Water demo asset is missing: " + asset);
+  }
+}
+if (!assemblyScript.includes("tape (or putty)") || !assembly.includes("Water setup instructions coming soon")) {
+  errors.push("Clock zipper tip or Water instruction status is missing");
+}
+if (!build.includes("Water print files coming soon") || !kits.includes("Water kits coming soon")) {
+  errors.push("Water availability is unclear");
+}
 if (home.includes("__TURNSTILE_SITE_KEY__") || !home.includes("challenges.cloudflare.com/turnstile")) errors.push("Turnstile is not configured in the home page");
 if (!homeScript.includes('fetch("/api/inquiries"') || !homeScript.includes('fetch("/api/gallery/submit"')) errors.push("Cloudflare form endpoints are not wired to the home page");
 if (!home.includes('summary class="how-works-user-question"') || !homeScript.includes('how-works-user-question how-works-path-prompt') || !styles.includes('.how-works-copy-item > summary') || !styles.includes('.how-works-path-prompt.how-works-user-question')) errors.push("Home question-and-answer hierarchy is incomplete");
