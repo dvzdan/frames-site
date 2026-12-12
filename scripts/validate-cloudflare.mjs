@@ -86,11 +86,15 @@ if (!water.includes(waterDemoLink) ||
   errors.push("Water page must introduce the demo before the options and build links");
 }
 const homeReveal = home.indexOf('id="how-it-works"');
-const homeWaterDemo = home.indexOf('data-water-demo-open');
-const homeWaterChoice = home.indexOf("See the three water options");
-if (!(0 <= homeReveal && homeReveal < homeWaterDemo && homeWaterDemo < homeWaterChoice) ||
+const homeClockDemo = home.indexOf('data-reveal-video-open');
+const homeWaterIntro = home.match(/<section\b[^>]*\bid="models"[^>]*>[\s\S]*?<\/section>/)?.[0] || "";
+if (!(0 <= homeReveal && homeReveal < homeClockDemo && homeClockDemo < home.indexOf(homeWaterIntro)) ||
+    !homeWaterIntro.includes('data-water-demo-open') ||
+    !homeWaterIntro.includes('Water kits coming soon') ||
+    !homeWaterIntro.includes('href="/water/#water-variants"') ||
+    waterOptions.some(option => homeWaterIntro.includes(option)) ||
     /Choose the trigger|Explore Water/i.test(home)) {
-  errors.push("Home page must introduce the frame and demo before offering the Water options");
+  errors.push("The homepage must introduce the clock first, then the Water demo, availability and link to the designs");
 }
 for (const page of [home, water]) {
   if (!page.includes('id="waterDemoModal" hidden') ||
@@ -103,7 +107,7 @@ for (const asset of [
   "assets/water/wounded-bird-cover.webp",
   "assets/water/wounded-bird-reveal.webp"
 ]) {
-  if (!water.includes("/" + asset) || !fs.existsSync(path.join(root, asset))) {
+  if (!homeWaterIntro.includes("/" + asset) || !water.includes("/" + asset) || !fs.existsSync(path.join(root, asset))) {
     errors.push("Water demo asset is missing: " + asset);
   }
 }

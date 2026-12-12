@@ -4566,7 +4566,8 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
   border: 1px solid color-mix(in srgb, var(--accent-brown) 28%, var(--line));
   border-radius: 7px;
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   justify-content: flex-start;
   margin: 18px 0 0;
   max-width: 700px;
@@ -5039,8 +5040,29 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
   scroll-margin-top: 94px;
 }
 
+.home-water-feature {
+  align-items: center;
+  display: grid;
+  gap: clamp(22px, 5vw, 64px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+.home-water-photos {
+  display: grid;
+  gap: clamp(14px, 2vw, 28px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 480px;
+}
+
+.home-water-photos img {
+  height: auto;
+}
+
 .home-water-intro .section-copy {
-  margin: 8px 0 16px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  margin: 0 0 18px;
+  max-width: 36ch;
 }
 
 .water-demo-link { gap: 8px; }
@@ -5049,23 +5071,17 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
 #water-demo { scroll-margin-top: 108px; }
 
 .home-water-actions {
-  align-items: baseline;
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 26px;
-  margin-top: 24px;
-}
-
-.home-water-option {
-  align-items: baseline;
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px 9px;
+  gap: 10px 20px;
 }
 
 .home-water-status {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 14px 0 0;
 }
 
 .text-link {
@@ -5366,6 +5382,7 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
 
 
 @media (max-width: 850px) {
+  .home-water-feature,
   .assembly-intro-heading,
   .assembly-variant-toolbar,
   .water-hero {
