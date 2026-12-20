@@ -201,7 +201,7 @@ const manifestContext = {
 };
 vm.runInNewContext(assemblyManifestSource, manifestContext);
 const captionedInstructionSteps = new Set([
-  "insert-trap-rig", "insert-release-slider", "seat-weight-in-latch", "secure-and-swing-latch",
+  "insert-roof-panel", "insert-trap-rig", "insert-release-slider", "seat-weight-in-latch", "secure-and-swing-latch",
   "seat-slider-under-latch", "fasten-cover-image-to-weight", "insert-clock-string-guide",
   "place-capstan-on-clock-mechanism", "tie-fishing-line-to-slider", "wrap-string-around-slider-hitches", "install-thread-guide-clip",
   "pass-thread-through-guide-clip", "side-load-thread-into-clock-guide",

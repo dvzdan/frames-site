@@ -4,7 +4,7 @@ function isLegacyClockAssembly() {
 }
 
 window.ASSEMBLY_MANIFEST = {
-  version: 16,
+  version: 17,
   imageBase: "/assets/instruction%20images",
   reference: {
     title: "Final Setup",
@@ -39,7 +39,8 @@ window.ASSEMBLY_MANIFEST = {
           id: "insert-roof-panel",
           order: 4,
           title: "Insert Roof Panel",
-          image: "04-insert-roof-panel.png"
+          image: "04-insert-roof-panel.png",
+          alt: "Feed the roof panel into the side channels from the open back of the frame, with the three backing-board tabs hanging downward at the rear. Slide toward the front until fully seated."
         }
       ]
     },
@@ -438,7 +439,7 @@ if (isLegacyClockAssembly()) {
   };
   window.ASSEMBLY_MANIFEST = {
     ...window.ASSEMBLY_MANIFEST,
-    version: 11,
+    version: 12,
     sections: window.ASSEMBLY_MANIFEST.sections.map(section => zipperSections[section.id] || section)
   };
 }
