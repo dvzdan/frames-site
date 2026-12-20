@@ -143,9 +143,9 @@
     var next = viewer.querySelector("[data-assembly-next]");
 
     image.src = active.imageUrl;
-    image.alt = active.isAddendum
+    image.alt = text(active.step.alt) || (active.isAddendum
       ? text(active.step.title) + " detail for " + text(active.parentTitle)
-      : text(active.step.title);
+      : text(active.step.title));
     section.textContent = text(active.section.title);
     title.textContent = active.isAddendum ? text(active.parentTitle) : text(active.step.title);
     progress.textContent = String(state.activeIndex + 1) + " / " + String(state.steps.length);

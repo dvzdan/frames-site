@@ -14,7 +14,10 @@ function hydrateAssemblyPage() {
   if (!section) return;
 
   const current = section.querySelector(":scope > .assembly-preamble");
-  const replacement = renderAssemblyPreamble(content);
+  const preambleContent = isLegacyClockAssembly()
+    ? { ...content, checklistItems: zipperAssemblyChecklist }
+    : content;
+  const replacement = renderAssemblyPreamble(preambleContent);
   if (current && replacement) current.replaceWith(replacement);
   else if (replacement) {
     const guide = document.getElementById("assemblyGuide");
@@ -191,6 +194,12 @@ function hydrateAssemblyFaq() {
 function applyAssemblyFamily() {
   const { family, variant } = getCassetteSelection();
   markCassetteSelection("[data-assembly-family-option]", "assemblyFamilyOption", family);
+  const clockMechanism = isLegacyClockAssembly() ? "zipper" : "slider";
+  const handoff = document.getElementById("clock-mechanism-handoff");
+  handoff.hidden = family !== "clock";
+  for (const item of document.querySelectorAll("[data-clock-mechanism]")) {
+    item.hidden = family !== "clock" || item.dataset.clockMechanism !== clockMechanism;
+  }
   if (family !== "water") return;
 
   const details = SITE_CONTENT.sections.waterAssemblyVariants[variant];

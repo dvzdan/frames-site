@@ -62,6 +62,29 @@ working tree before making changes.
 - Wet, chimney, and reservoir alternatives remain source-controlled options
   inside the canonical SCAD files but are not current prepared release meshes.
 
+## Working instruction update
+
+- The Clock assembly preview uses the locally approved dry frame with the Duo-Lock
+  clip holder, domed release rig and slider, and revised dry latch with its lowered
+  pen wall and pivot-side bump. The side-loading full-seatbelt Clock String Guide
+  is the intended guide from local Pending Canon.
+- The user approved both consecutive Clock slider-threading panels on 2026-12-19:
+  `05-threading/01-tie-fishing-line-to-slider.png` and
+  `05-threading/01a-wrap-string-around-slider-hitches.png`. Include both in
+  the next instructions publication. Embedded captions are represented by image
+  alt text, with separate visible text only for additional notes or uncaptained
+  illustrations.
+- Publish the revised Clock instructions as the slider-version preview with a
+  visible new-print-files-coming-soon note. Keep the previous 4.0.0 zipper guide,
+  matching parts list, and link from the existing print-file page available.
+- The published design release remains 4.0.0. Its downloads and release records
+  predate the locally approved slider and clip. Reconcile the canonical source,
+  explicitly promote the full-width guide if approved, and complete a coordinated
+  design release before replacing the existing print files or their compatibility
+  instructions.
+- Water panels keep their earlier shared geometry. General mechanism explanations
+  and demonstration videos remain intentionally unchanged.
+
 ## Current weight system
 
 - Weight: Gallardo Tire Products FN-Series zinc clip-on wheel weight, 25 grams,
@@ -78,8 +101,11 @@ working tree before making changes.
 
 - The homepage introduces the clock demo first. The Just add water section shows the injured bird and its reveal, links to the Water demo, and identifies water kits as coming soon. The three water supply designs are one click deeper at /water/#water-variants. Water print files and complete assembly instructions are also coming soon.
 - Use frame for the product and frame body for the printed component in customer copy. Clock and Water label the two instruction modes.
-- Clock remains the default for instructions. Water links select the matching variant and show the shared instruction panels.
-- The Clock zipper-track tip allows tape or mounting putty to prevent rattling.
+- Clock remains the default for instructions, with the revised slider guide shown
+  first. A link selects the previous 4.0.0 zipper guide. Water links select the
+  matching variant and show the shared instruction panels.
+- The previous Clock zipper instructions retain the tape or mounting putty tip
+  to prevent rattling. Slider instructions use the revised printed release mechanism.
 
 - Parts inventory uses simple `Weight` and `Brad Pin` entries; detailed product
   information belongs in self-sourcing.

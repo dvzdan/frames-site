@@ -1,6 +1,11 @@
+function isLegacyClockAssembly() {
+  return getCassetteSelection().family === "clock" &&
+    new URLSearchParams(window.location.search).get("mechanism") === "zipper";
+}
+
 window.ASSEMBLY_MANIFEST = {
-  version: 11,
-  imageBase: "https://cdn.jsdelivr.net/gh/dvzdan/frames-site@17261ff/assets/instruction%20images",
+  version: 16,
+  imageBase: "/assets/instruction%20images",
   reference: {
     title: "Final Setup",
     image: "final setup.png"
@@ -68,15 +73,16 @@ window.ASSEMBLY_MANIFEST = {
           id: "insert-trap-rig",
           order: 1,
           title: "Insert Trap Rig",
-          image: "01-insert-trap-rig.png"
+          image: "01-insert-dry-release-rig.png",
+          alt: "Slide the Dry Trap Door Rig up into the upper-left receiver, then right until the lower-right stop meets the receiver."
         },
         {
-          id: "insert-zipper-into-rig",
+          id: "insert-release-slider",
           order: 2,
-          title: "Insert Zipper into Rig",
-          image: "02-insert-zipper-into-rig-soft-focus.png",
-          instruction: "Thread the zipped zipper segment through the top slot. Route the loose track through the lower slot, then loop it under the hook until it catches on the dangling post.",
-          note: "Tip: Use a small piece of tape (or putty) to secure the back of the zipper track to the inside of the frame and prevent rattling."
+          title: "Insert the Release Slider",
+          image: "02-insert-release-slider.png",
+          alt: "Insert the Release Slider nose first from the clock side, with the spring facing you and its flat side facing the wall. Leave its nose clear of the latch.",
+          note: "The slider should move with a gentle pull and stay in place when the frame is gently tilted."
         },
         {
           id: "insert-brad-pin-into-weight",
@@ -88,30 +94,29 @@ window.ASSEMBLY_MANIFEST = {
           id: "seat-weight-in-latch",
           order: 4,
           title: "Seat the Weight in the Latch",
-          image: "04-seat-weight-in-latch.png"
+          image: "04-seat-weight-in-latch.png",
+          alt: "Seat the wheel weight in the latch with the metal clip folded over the near wall and its brad pin facing you."
         },
         {
           id: "secure-and-swing-latch",
           order: 5,
           title: "Install and Rotate the Latch",
-          image: "05-secure-and-swing-latch.png",
-          instruction: "Align the latch keyway with the bayonet lug, slide the eye fully over the pivot, then rotate the latch away from the loading position so the lug retains it.",
-          note: "No C-clip is used in release 3.0.0. Some older instruction images may still show one."
+          image: "05-install-dry-latch.png",
+          alt: "Hold the weight in the latch. Align the latch keyway with the bayonet lug, slide the eye fully over the pivot, then rotate the latch away from the loading position so the lug retains it."
         },
         {
-          id: "slide-zipper-under-latch",
+          id: "seat-slider-under-latch",
           order: 6,
-          title: "Lock the Latch with the Zipper",
-          image: "06-slide-zipper-under-latch.png",
-          instruction: "Slide the zipper beneath the raised latch to hold it in place.",
-          instructionTerms: ["zipper", "latch"]
+          title: "Lock the Latch with the Slider",
+          image: "06-seat-slider-under-latch.png",
+          alt: "Raise the latch so its locating tooth enters the receiver, then push the release slider fully underneath it."
         },
         {
           id: "fasten-cover-image-to-weight",
           order: 7,
           title: "Fasten the Cover Image to the Weight",
-          image: "07-fasten-cover-image-to-weight.png",
-          instruction: "Fold the Cover Image over the brad legs, then spread the legs sideways to secure it.",
+          image: "07-fasten-cover-image-dry.png",
+          alt: "Fold the Cover Image over the brad legs, then spread the legs sideways to secure it.",
           note: "Heads up: Make sure the Cover Image remains seated after fastening. A little extra vertical clearance in the slot is fine and may help it move freely."
         }
       ]
@@ -132,13 +137,16 @@ window.ASSEMBLY_MANIFEST = {
           id: "insert-clock-string-guide",
           order: 2,
           title: "Insert Clock String Guide",
-          image: "02-insert-clock-string-guide-v5.png"
+          image: "02-insert-side-loading-clock-string-guide.png",
+          alt: "Fit the Clock String Guide over the spindle and press it flat against the clock.",
+          note: "Before fitting, floss out the two thin breakaway supports in the side-load slit. Use a little mounting putty to hold the guide against the clock."
         },
         {
           id: "place-capstan-on-clock-mechanism",
           order: 3,
           title: "Place Capstan over Clock String Guide",
-          image: "01-place-capstan-over-clock-string-guide-v3.png"
+          image: "01-place-capstan-over-side-loading-clock-guide.png",
+          alt: "Choose the minute or hour capstan, align its underside notch with the clock string guide tab and press it onto the spindle."
         },
         {
           id: "capstan-explanation",
@@ -156,29 +164,46 @@ window.ASSEMBLY_MANIFEST = {
       folder: "05-threading",
       steps: [
         {
-          id: "tie-fishing-line-to-zipper",
+          id: "tie-fishing-line-to-slider",
           order: 1,
-          title: "Tie Fishing Line to Zipper",
-          image: "01-tie-fishing-line-to-zipper.png"
+          title: "Side-load the Slider Hitches",
+          image: "01-tie-fishing-line-to-slider.png",
+          alt: "Side-load the fishing line into both hitches on the Release Slider."
         },
         {
-          id: "pass-thread-through-thread-hook",
+          id: "wrap-string-around-slider-hitches",
           order: 2,
-          title: "Pass Thread through Thread Hook",
-          image: "02-pass-thread-through-thread-hook.png"
+          title: "Wrap the Line Around the Slider Hitches",
+          image: "01a-wrap-string-around-slider-hitches.png",
+          alt: "Wrap the fishing line around the bridge between the two side-loading hitches a few times. Lead the long end straight out of the groove toward the clip."
         },
         {
-          id: "pass-thread-through-string-guide",
+          id: "install-thread-guide-clip",
           order: 3,
-          title: "Pass Thread through String Guide",
-          image: "03-pass-thread-through-string-guide.png"
+          title: "Install the Thread Guide Clip",
+          image: "02a-install-thread-guide-clip.png",
+          alt: "Slip the closed Thread Guide Clip into its holder at the upper-left corner of the frame, narrow end first."
+        },
+        {
+          id: "pass-thread-through-guide-clip",
+          order: 4,
+          title: "Thread the Guide Clip",
+          image: "02-pass-thread-through-guide-clip.png",
+          alt: "Pass the fishing line through the clip's broad lower loop. The clip pivots inward when the line is taut. Lead the loose end down to the clock."
+        },
+        {
+          id: "side-load-thread-into-clock-guide",
+          order: 5,
+          title: "Side-load the Clock String Guide",
+          image: "03-side-load-thread-into-clock-guide.png",
+          alt: "Bring the line down to the Clock String Guide and slip it all the way into the guide through its side-loading opening."
         },
         {
           id: "tie-thread-to-capstan",
-          order: 4,
+          order: 6,
           title: "Wrap String Around Capstan Hitch",
           image: "04-wrap-string-around-capstan-hitch.png",
-          instruction: "After threading the string through the boss guide, estimate how much slack you want, then wrap the loose end around the capstan hitch a few times.",
+          instruction: "Once the line is seated in the Clock String Guide, estimate the slack you want, then wrap the loose end around the capstan hitch a few times.",
           instructionTerms: ["string", "capstan"]
         }
       ]
@@ -192,27 +217,30 @@ window.ASSEMBLY_MANIFEST = {
         {
           id: "set-the-time",
           order: 1,
-          title: "Set the Time",
-          image: "01-set-the-time.png"
+          title: "Take Up the Slack",
+          image: "01-wind-line-on-side-loading-guide.png",
+          alt: "Wrap the fishing line counter-clockwise around the capstan by hand until the slack is gone."
         },
         {
           id: "set-the-timer",
           order: 2,
-          title: "Set the Timer",
-          image: "02-set-the-timer.png"
+          title: "Find the Release Point",
+          image: "02-set-slider-timer-reference.png",
+          alt: "Through the access cutout, turn the gear clockwise until the slider is close to its release point, with the raised latch still securely supported."
         },
         {
           id: "confirm-timer",
           order: 3,
-          title: "Confirm Timer",
-          image: "03-confirm-timer.png"
+          title: "Set the Delay",
+          image: "03-set-delay-with-slider.png",
+          alt: "Turn the gear counter-clockwise to create the slack for your desired delay. With the hour capstan, allow about 4.7 cm of slack per day."
         },
         {
           id: "slack-position",
-          order: 3.1,
+          order: 4,
           title: "Slack Position",
-          image: "03a-slack-position.png",
-          kind: "addendum"
+          image: "03a-slack-above-side-loading-guide.png",
+          alt: "Keep the slack above the Clock String Guide. The short length of line between the guide and capstan should be taut."
         }
       ]
     },
@@ -239,15 +267,202 @@ window.ASSEMBLY_MANIFEST = {
   ]
 };
 
+// The published 4.0.0 files use the zipper. Keep their corresponding
+// instructions available while the updated slider parts await release.
+if (isLegacyClockAssembly()) {
+  const zipperSections = {
+    "trap-and-weight": {
+      "id": "trap-and-weight",
+      "order": 3,
+      "title": "Trap and Weight Rig",
+      "folder": "03-trap-and-weight",
+      "steps": [
+        {
+          "id": "insert-trap-rig",
+          "order": 1,
+          "title": "Insert Trap Rig",
+          "image": "01-insert-trap-rig.png"
+        },
+        {
+          "id": "insert-zipper-into-rig",
+          "order": 2,
+          "title": "Insert Zipper into Rig",
+          "image": "02-insert-zipper-into-rig-soft-focus.png",
+          "instruction": "Thread the zipped zipper segment through the top slot. Route the loose track through the lower slot, then loop it under the hook until it catches on the dangling post.",
+          "note": "Tip: Use a small piece of tape (or putty) to secure the back of the zipper track to the inside of the frame and prevent rattling."
+        },
+        {
+          "id": "insert-brad-pin-into-weight",
+          "order": 3,
+          "title": "Insert the Brad Pin into the Weight",
+          "image": "03-insert-brad-pin-into-weight.png"
+        },
+        {
+          "id": "seat-weight-in-latch",
+          "order": 4,
+          "title": "Seat the Weight in the Latch",
+          "image": "04-seat-weight-in-latch.png"
+        },
+        {
+          "id": "secure-and-swing-latch",
+          "order": 5,
+          "title": "Install and Rotate the Latch",
+          "image": "05-secure-and-swing-latch.png",
+          "instruction": "Align the latch keyway with the bayonet lug, slide the eye fully over the pivot, then rotate the latch away from the loading position so the lug retains it.",
+          "note": "No C-clip is used in release 3.0.0. Some older instruction images may still show one."
+        },
+        {
+          "id": "slide-zipper-under-latch",
+          "order": 6,
+          "title": "Lock the Latch with the Zipper",
+          "image": "06-slide-zipper-under-latch.png",
+          "instruction": "Slide the zipper beneath the raised latch to hold it in place.",
+          "instructionTerms": [
+            "zipper",
+            "latch"
+          ]
+        },
+        {
+          "id": "fasten-cover-image-to-weight",
+          "order": 7,
+          "title": "Fasten the Cover Image to the Weight",
+          "image": "07-fasten-cover-image-to-weight.png",
+          "instruction": "Fold the Cover Image over the brad legs, then spread the legs sideways to secure it.",
+          "note": "Heads up: Make sure the Cover Image remains seated after fastening. A little extra vertical clearance in the slot is fine and may help it move freely."
+        }
+      ]
+    },
+    "capstan-and-clock": {
+      "id": "capstan-and-clock",
+      "order": 4,
+      "title": "Capstan and Clock",
+      "folder": "04-capstan-and-clock",
+      "steps": [
+        {
+          "id": "insert-clock-mechanism",
+          "order": 1,
+          "title": "Insert Clock Mechanism",
+          "image": "02-insert-clock-mechanism.png"
+        },
+        {
+          "id": "insert-clock-string-guide",
+          "order": 2,
+          "title": "Insert Clock String Guide",
+          "image": "02-insert-clock-string-guide-v5.png"
+        },
+        {
+          "id": "place-capstan-on-clock-mechanism",
+          "order": 3,
+          "title": "Place Capstan over Clock String Guide",
+          "image": "01-place-capstan-over-clock-string-guide-v3.png"
+        },
+        {
+          "id": "capstan-explanation",
+          "order": 3.1,
+          "title": "Capstan Explanation",
+          "image": "01a-capstan-explanation.png",
+          "kind": "addendum"
+        }
+      ]
+    },
+    "threading": {
+      "id": "threading",
+      "order": 5,
+      "title": "Threading",
+      "folder": "05-threading",
+      "steps": [
+        {
+          "id": "tie-fishing-line-to-zipper",
+          "order": 1,
+          "title": "Tie Fishing Line to Zipper",
+          "image": "01-tie-fishing-line-to-zipper.png"
+        },
+        {
+          "id": "pass-thread-through-thread-hook",
+          "order": 2,
+          "title": "Pass Thread through Thread Hook",
+          "image": "02-pass-thread-through-thread-hook.png"
+        },
+        {
+          "id": "pass-thread-through-string-guide",
+          "order": 3,
+          "title": "Pass Thread through String Guide",
+          "image": "03-pass-thread-through-string-guide.png"
+        },
+        {
+          "id": "tie-thread-to-capstan",
+          "order": 4,
+          "title": "Wrap String Around Capstan Hitch",
+          "image": "04-wrap-string-around-capstan-hitch.png",
+          "instruction": "After threading the string through the boss guide, estimate how much slack you want, then wrap the loose end around the capstan hitch a few times.",
+          "instructionTerms": [
+            "string",
+            "capstan"
+          ]
+        }
+      ]
+    },
+    "timer": {
+      "id": "timer",
+      "order": 6,
+      "title": "Timer",
+      "folder": "06-timer",
+      "steps": [
+        {
+          "id": "set-the-time",
+          "order": 1,
+          "title": "Set the Time",
+          "image": "01-set-the-time.png"
+        },
+        {
+          "id": "set-the-timer",
+          "order": 2,
+          "title": "Set the Timer",
+          "image": "02-set-the-timer.png"
+        },
+        {
+          "id": "confirm-timer",
+          "order": 3,
+          "title": "Confirm Timer",
+          "image": "03-confirm-timer.png"
+        },
+        {
+          "id": "slack-position",
+          "order": 3.1,
+          "title": "Slack Position",
+          "image": "03a-slack-position.png",
+          "kind": "addendum"
+        }
+      ]
+    }
+  };
+  window.ASSEMBLY_MANIFEST = {
+    ...window.ASSEMBLY_MANIFEST,
+    version: 11,
+    sections: window.ASSEMBLY_MANIFEST.sections.map(section => zipperSections[section.id] || section)
+  };
+}
+
 if (getCassetteSelection().family === "water") {
   const sharedSectionIds = new Set(["insert-images", "insert-roller", "trap-and-weight", "finishing"]);
-  const clockOnlyStepIds = new Set(["insert-zipper-into-rig", "slide-zipper-under-latch", "insert-into-frame-stand"]);
+  const clockOnlyStepIds = new Set(["insert-release-slider", "seat-slider-under-latch", "insert-into-frame-stand"]);
   const waterStepDetails = {
     "insert-trap-rig": {
+      image: "01-insert-trap-rig.png",
+      alt: "Slide the trap door rig into its receiver slots.",
       note: "Use the Water wall rig. Its orientation is mirrored from the one shown."
+    },
+    "seat-weight-in-latch": {
+      image: "04-seat-weight-in-latch.png"
+    },
+    "fasten-cover-image-to-weight": {
+      image: "07-fasten-cover-image-to-weight.png",
+      instruction: "Fold the Cover Image over the brad legs, then spread the legs sideways to secure it."
     },
     "secure-and-swing-latch": {
       title: "Install and Rotate the Water Latch",
+      image: "05-secure-and-swing-latch.png",
+      alt: "Fit the latch over the keyed pivot, then swing the loaded latch upward.",
       note: "Use the matching Water latch. Its orientation is mirrored from the one shown."
     },
     "insert-backing-board": {

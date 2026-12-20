@@ -220,19 +220,13 @@ function migrateLegacySiteContent(content) {
   }
 
   const assembly = content?.sections?.assembly;
-  if (assembly && Array.isArray(assembly.checklistItems)) {
-    const removedWeightRigChecks = [
-      "Keep the exposed string between the Cover Image and five-weight rig to about 1 inch.",
-      "Tuck the birch stick just under the roller lip so the rig stays in place when tilted.",
-      "Fasten the trap-door latch with the C-clip."
+  if (assembly) {
+    assembly.checklistItems = [
+      "Align the latch keyway with the bayonet lug for installation, then rotate the latch away from that loading position.",
+      "Make sure the Release Slider fully supports the raised latch and moves smoothly under a gentle pull.",
+      "Pass the fishing line through the upper-left Thread Guide Clip and seat it in the Clock String Guide.",
+      "Keep any remaining slack above the Clock String Guide."
     ];
-    assembly.checklistItems = assembly.checklistItems.filter((item) => (
-      !String(item).startsWith("Tuck the stem") && !removedWeightRigChecks.includes(item)
-    ));
-    const bayonetCheck = "Align the latch keyway with the bayonet lug for installation, then rotate the latch away from that loading position.";
-    if (!assembly.checklistItems.includes(bayonetCheck)) {
-      assembly.checklistItems.unshift(bayonetCheck);
-    }
   }
 
   const imagePreparation = content?.sections?.imagePreparation;

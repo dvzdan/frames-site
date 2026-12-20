@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const projectRoot = path.resolve(import.meta.dirname, "..");
 const root = path.join(projectRoot, "dist");
@@ -111,8 +112,8 @@ for (const asset of [
     errors.push("Water demo asset is missing: " + asset);
   }
 }
-if (!assemblyScript.includes("tape (or putty)") || !assembly.includes("Water setup instructions coming soon")) {
-  errors.push("Clock zipper tip or Water instruction status is missing");
+if (!assemblyScript.includes("Insert the Release Slider") || !assemblyScript.includes("Install the Thread Guide Clip") || !assembly.includes("Water setup instructions coming soon")) {
+  errors.push("Clock release-slider or clip instructions, or Water instruction status, are missing");
 }
 if (!build.includes("Water print files coming soon") || !kits.includes("Water kits coming soon")) {
   errors.push("Water availability is unclear");
@@ -178,14 +179,112 @@ if (/QR Sticker|qr-sticker\.png/i.test(assembly)) errors.push("QR sticker remain
 if (assembly.includes("Tuck the stem of the weight")) errors.push("Removed assembly reference content remains");
 if (/Build the Five-Weight Rig|Tie the Rig to the Cover Image|Place Latch and Keeper in Rig|Place the Tied Weight Rig/.test(assemblyScript)) errors.push("Removed weight-system assembly steps remain");
 const requiredWeightAssemblySteps = [
+  ["Insert Trap Rig", "01-insert-dry-release-rig.png"],
+  ["Insert the Release Slider", "02-insert-release-slider.png"],
   ["Insert the Brad Pin into the Weight", "03-insert-brad-pin-into-weight.png"],
   ["Seat the Weight in the Latch", "04-seat-weight-in-latch.png"],
-  ["Install and Rotate the Latch", "05-secure-and-swing-latch.png"],
-  ["Lock the Latch with the Zipper", "06-slide-zipper-under-latch.png"],
-  ["Fasten the Cover Image to the Weight", "07-fasten-cover-image-to-weight.png"]
+  ["Install and Rotate the Latch", "05-install-dry-latch.png"],
+  ["Lock the Latch with the Slider", "06-seat-slider-under-latch.png"],
+  ["Fasten the Cover Image to the Weight", "07-fasten-cover-image-dry.png"]
 ];
 for (const [title, image] of requiredWeightAssemblySteps) {
   if (!assemblyScript.includes(title) || !assemblyScript.includes(image)) errors.push(`Weight-system assembly step is missing: ${title}`);
+}
+
+// Illustrated captions are part of the image. Keep their descriptive text as
+// alt text, with separate visible notes only for additional setup advice.
+const assemblyManifestSource = fs.readFileSync(path.join(projectRoot, "AssemblyData.html"), "utf8");
+const manifestContext = {
+  window: { location: { search: "" } },
+  URLSearchParams,
+  getCassetteSelection: () => ({ family: "clock" })
+};
+vm.runInNewContext(assemblyManifestSource, manifestContext);
+const captionedInstructionSteps = new Set([
+  "insert-trap-rig", "insert-release-slider", "seat-weight-in-latch", "secure-and-swing-latch",
+  "seat-slider-under-latch", "fasten-cover-image-to-weight", "insert-clock-string-guide",
+  "place-capstan-on-clock-mechanism", "tie-fishing-line-to-slider", "wrap-string-around-slider-hitches", "install-thread-guide-clip",
+  "pass-thread-through-guide-clip", "side-load-thread-into-clock-guide",
+  "set-the-time", "set-the-timer", "confirm-timer", "slack-position"
+]);
+for (const section of manifestContext.window.ASSEMBLY_MANIFEST.sections) {
+  for (const step of section.steps) {
+    if (captionedInstructionSteps.has(step.id) && (!step.alt || step.instruction)) {
+      errors.push(`Illustrated step has missing alt text or a repeated visible instruction: ${step.id}`);
+    }
+  }
+}
+
+const requiredClockPanels = {
+  "04-capstan-and-clock": ["02-insert-side-loading-clock-string-guide.png", "01-place-capstan-over-side-loading-clock-guide.png"],
+  "05-threading": ["01-tie-fishing-line-to-slider.png", "01a-wrap-string-around-slider-hitches.png", "02a-install-thread-guide-clip.png", "02-pass-thread-through-guide-clip.png", "03-side-load-thread-into-clock-guide.png"],
+  "06-timer": ["01-wind-line-on-side-loading-guide.png", "02-set-slider-timer-reference.png", "03-set-delay-with-slider.png", "03a-slack-above-side-loading-guide.png"]
+};
+for (const [folder, images] of Object.entries(requiredClockPanels)) {
+  for (const image of images) {
+    if (!assemblyScript.includes(image) || !fs.existsSync(path.join(root, "assets", "instruction images", folder, image))) {
+      errors.push(`Clock instruction panel is missing: ${folder}/${image}`);
+    }
+  }
+}
+if (!assembly.includes('class="inventory-name">Release Slider</div>') || !assembly.includes('class="inventory-name">Thread Guide Clip (#0 Duo-Lock)</div>')) {
+  errors.push("The Clock slider and clip inventory is incomplete");
+}
+
+
+const zipperManifestContext = {
+  window: { location: { search: "?family=clock&mechanism=zipper" } },
+  URLSearchParams,
+  getCassetteSelection: () => ({ family: "clock" })
+};
+vm.runInNewContext(assemblyManifestSource, zipperManifestContext);
+const zipperSteps = zipperManifestContext.window.ASSEMBLY_MANIFEST.sections.flatMap(section =>
+  section.steps.map(step => ({ ...step, folder: section.folder }))
+);
+const expectedZipperStepIds = [
+  "drop-cover-and-reveal-images",
+  "capture-reveal-image",
+  "insert-acrylic-sheet",
+  "insert-roof-panel",
+  "place-uhmw-on-roller",
+  "insert-roller",
+  "insert-trap-rig",
+  "insert-zipper-into-rig",
+  "insert-brad-pin-into-weight",
+  "seat-weight-in-latch",
+  "secure-and-swing-latch",
+  "slide-zipper-under-latch",
+  "fasten-cover-image-to-weight",
+  "insert-clock-mechanism",
+  "insert-clock-string-guide",
+  "place-capstan-on-clock-mechanism",
+  "capstan-explanation",
+  "tie-fishing-line-to-zipper",
+  "pass-thread-through-thread-hook",
+  "pass-thread-through-string-guide",
+  "tie-thread-to-capstan",
+  "set-the-time",
+  "set-the-timer",
+  "confirm-timer",
+  "slack-position",
+  "insert-backing-board",
+  "insert-into-frame-stand"
+];
+if (JSON.stringify(zipperSteps.map(step => step.id)) !== JSON.stringify(expectedZipperStepIds)) {
+  errors.push("The released zipper instruction sequence is incomplete");
+}
+for (const step of zipperSteps) {
+  if (!fs.existsSync(path.join(root, "assets", "instruction images", step.folder, step.image))) {
+    errors.push("Released zipper instruction panel is missing: " + step.folder + "/" + step.image);
+  }
+}
+if (!assembly.includes("Updated print files coming soon.") ||
+    !assembly.includes('href="/assembly/?family=clock&mechanism=zipper"') ||
+    !assembly.includes("View the new slider instructions.") ||
+    !build.includes('href="/assembly/?family=clock&mechanism=zipper"') ||
+    !assembly.includes('data-clock-mechanism="zipper"') ||
+    !assembly.includes('data-clock-mechanism="slider"')) {
+  errors.push("Clock instructions need a handoff between updated and released mechanisms");
 }
 
 const requiredBackendFiles = [
