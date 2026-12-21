@@ -1,3 +1,5 @@
+const assemblyPrintTip = "Every 3D print varies a little. As needed, use a dab of mounting putty to hold a loose feature in place, a tiny shim to fill a gap, or a fine file to smooth a rough surface.";
+
 SITE_CONTENT.sections.assembly = {
   intro: "Before following the steps, it helps to understand the little chain reaction inside the frame. The instructions will walk you through the setup, but the mechanism is forgiving. Once you understand what each part is trying to do, you can use the steps as both a guide and a checklist.",
   mechanismSummary: "See how the clock, string, zipper, latch, weight, and cover image create the reveal.",
@@ -15,7 +17,11 @@ SITE_CONTENT.sections.assembly = {
     { text: "Cover image sits over the reveal image.", level: 0 },
     { text: "When the timer runs, the clock winds the string, pulls the zipper, releases the latch, drops the weight, slides the cover image up, and reveals the image underneath.", level: 0 }
   ],
-  checklistHeading: "Easy-to-miss checks:",
+  checklistHeading: "Tips and easy-to-miss checks",
+  tips: [
+    assemblyPrintTip,
+    "For a quieter reveal, place a tiny cushion of fabric or felt where the weight lands. Leave enough room for the weight to fall freely."
+  ],
   checklistItems: [
     "Align the latch keyway with the bayonet lug for installation, then rotate the latch away from that loading position.",
     "Make sure the Release Slider fully supports the raised latch and moves smoothly under a gentle pull.",
@@ -66,7 +72,11 @@ SITE_CONTENT.sections.faq = {
 };
 
 SITE_CONTENT.sections.assemblyWater = {
-  intro: "These panels show the shared assembly steps, including the Water wall rig and latch."
+  intro: "These panels show the shared assembly steps, including the Water wall rig and latch.",
+  tips: [
+    assemblyPrintTip,
+    "Place a small piece of paper towel at the bottom of the frame to absorb stray drips. Keep it clear of moving parts, the wick, and water-supply openings."
+  ]
 };
 
 SITE_CONTENT.sections.faqWater = {

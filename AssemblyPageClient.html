@@ -53,23 +53,32 @@ function renderAssemblyPreamble(content) {
   }
 
   if (primers.children.length) root.appendChild(primers);
-  if (Array.isArray(content.checklistItems) && content.checklistItems.length) {
+  const tips = Array.isArray(content.tips) ? content.tips : [];
+  const checks = Array.isArray(content.checklistItems) ? content.checklistItems : [];
+  if (tips.length || checks.length) {
     const checklist = el("div", "assembly-preamble-block assembly-checklist-block");
-    const checklistHeading = el("h3", "", content.checklistHeading || "Easy-to-miss checks:");
-    checklistHeading.appendChild(document.createTextNode(" "));
-    checklistHeading.appendChild(createAssemblyThreadingHelp());
+    const checklistHeading = el("h3", "", "Tips and easy-to-miss checks");
+    if (checks.length) {
+      checklistHeading.appendChild(document.createTextNode(" "));
+      checklistHeading.appendChild(createAssemblyThreadingHelp());
+    }
     checklist.appendChild(checklistHeading);
-    const list = el("div", "assembly-checklist");
-    content.checklistItems.forEach(function(item, index) {
-      const label = el("label", "assembly-check-item");
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.id = "assembly-check-" + index;
-      label.appendChild(input);
-      label.appendChild(el("span", "", item));
-      list.appendChild(label);
+    tips.forEach(function(tip) {
+      appendParagraph(checklist, tip);
     });
-    checklist.appendChild(list);
+    if (checks.length) {
+      const list = el("div", "assembly-checklist");
+      checks.forEach(function(item, index) {
+        const label = el("label", "assembly-check-item");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.id = "assembly-check-" + index;
+        label.appendChild(input);
+        label.appendChild(el("span", "", item));
+        list.appendChild(label);
+      });
+      checklist.appendChild(list);
+    }
     root.appendChild(checklist);
   }
   return root;
