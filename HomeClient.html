@@ -163,6 +163,11 @@ function appendHomeOfferingText(parent, text) {
 }
 
 function normalizeHomeGallery(items) {
+  const approvedAssets = new Map();
+  for (const item of window.INITIAL_GALLERY_ITEMS || []) {
+    if (item.originalCover) approvedAssets.set(item.originalCover, item.cover);
+    if (item.originalReveal) approvedAssets.set(item.originalReveal, item.reveal);
+  }
   return (Array.isArray(items) ? items : []).filter(function(item) {
     return item && item.cover && item.reveal;
   }).map(function(item) {
@@ -170,8 +175,8 @@ function normalizeHomeGallery(items) {
       title: textOrEmpty(item.title),
       revealTitle: textOrEmpty(item.revealTitle),
       description: textOrEmpty(item.description),
-      cover: item.cover,
-      reveal: item.reveal
+      cover: approvedAssets.get(item.cover) || item.cover,
+      reveal: approvedAssets.get(item.reveal) || item.reveal
     };
   });
 }

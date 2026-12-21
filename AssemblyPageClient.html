@@ -16,7 +16,7 @@ function hydrateAssemblyPage() {
   const current = section.querySelector(":scope > .assembly-preamble");
   const preambleContent = isLegacyClockAssembly()
     ? { ...content, checklistItems: zipperAssemblyChecklist }
-    : content;
+    : family === "clock" ? { ...content, ...sliderAssemblyPrimer } : content;
   const replacement = renderAssemblyPreamble(preambleContent);
   if (current && replacement) current.replaceWith(replacement);
   else if (replacement) {
@@ -43,8 +43,8 @@ function renderAssemblyPreamble(content) {
     explainer.appendChild(renderAssemblySequence(content.sequenceItems));
     const figure = el("figure", "assembly-mechanism-reference");
     const image = document.createElement("img");
-    image.src = "https://cdn.jsdelivr.net/gh/dvzdan/frames-site@dace05b/assets/instruction%20images/final%20setup.png";
-    image.alt = "Full colored mechanism overview";
+    image.src = content.overviewImage || "/assets/instruction%20images/final%20setup.png";
+    image.alt = content.overviewAlt || "Full colored mechanism overview";
     figure.appendChild(image);
     explainer.appendChild(figure);
     body.appendChild(explainer);
@@ -134,6 +134,9 @@ function appendAssemblyMechanismText(target, value) {
   const terms = [
     ["clock mechanism", "clock"],
     ["clock/string guide", "guide"],
+    ["Clock String Guide".toLowerCase(), "guide"],
+    ["Thread Guide Clip".toLowerCase(), "eyelet"],
+    ["release slider", "eyelet"],
     ["cover image", "cover"],
     ["capstan", "capstan"],
     ["string", "string"],
@@ -200,7 +203,24 @@ function applyAssemblyFamily() {
   for (const item of document.querySelectorAll("[data-clock-mechanism]")) {
     item.hidden = family !== "clock" || item.dataset.clockMechanism !== clockMechanism;
   }
+  const frameInventoryImage = document.querySelector("[data-inventory-frame-image]");
+  if (family === "clock" && clockMechanism === "zipper") {
+    frameInventoryImage.src = "/assets/visual-review/inventory/frame-legacy.png";
+  }
   if (family !== "water") return;
+
+  const waterInventory = {
+    "captive-bottle": { frame: "frame-side.png", supply: "water-side-bottle.png" },
+    "tall-chimney": { frame: "frame-chamber.png", supply: "water-built-in-chamber.png" },
+    "reservoir-stand": { frame: "frame-mini.png", supply: "water-hidden-reservoir.png" }
+  }[variant];
+  frameInventoryImage.src = "/assets/visual-review/inventory/" + waterInventory.frame;
+  const supplyImage = document.querySelector("[data-water-source-inventory-image]");
+  supplyImage.src = "/assets/visual-review/home-water/" + waterInventory.supply;
+  if (variant === "reservoir-stand") {
+    document.querySelector("[data-inventory-stand-image]").src = "/assets/visual-review/inventory/reservoir-stand.png";
+    document.querySelector("[data-inventory-stand-name]").textContent = "Reservoir Stand and Cap";
+  }
 
   const details = SITE_CONTENT.sections.waterAssemblyVariants[variant];
   document.getElementById("water-assembly-preflight").hidden = false;
@@ -213,6 +233,10 @@ function applyAssemblyFamily() {
   }
   document.getElementById("releaseInventoryHeading").textContent = "Water Release System";
   document.querySelector("[data-water-source-inventory-name]").textContent = details.inventoryName;
+  // The reservoir stand and its cap already appear with the frame/display parts.
+  if (variant === "reservoir-stand") {
+    document.querySelector("[data-water-source-inventory-image]").closest(".inventory-card").hidden = true;
+  }
 
   const buildLink = document.querySelector("[data-assembly-build-link]");
   buildLink.href = sitePageHref("build", "", "family=water&variant=" + variant);

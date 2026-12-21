@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="/assets/visual-review/home-water/home-water.css">
 <section class="section hero" id="top">
   <div class="hero-text">
     <div class="eyebrow">One frame. Two takes.</div>
@@ -29,18 +30,15 @@
       </div>
     </div>
     <div class="product-visual">
-      <div class="how-works-flow">
-        <div class="how-works-frame">
-          <div class="how-works-art"><img src="https://drive.google.com/thumbnail?id=16L423SgUeeURPMvn7TjQGv_ZLMVfKlwg&amp;sz=w1000" alt=""></div>
-        </div>
-        <button class="how-works-mechanism" type="button" data-mechanism-guide-open aria-label="Open an enlarged diagram of the mechanism inside the frame">
-          <img src="/assets/instruction%20images/final%20setup.png" alt="Color-coded mechanism inside the back of the frame">
-        </button>
-        <div class="how-works-connector" aria-hidden="true"></div>
-        <div class="how-works-frame">
-          <div class="how-works-art"><img src="https://cdn.jsdelivr.net/gh/dvzdan/frames-site@main/assets/how-it-works-reveal-trojan-party.png" alt=""></div>
-        </div>
+      <div class="home-reveal-photos">
+        <figure><div class="home-frame-photo home-frame-photo-cover"><img class="home-frame-scenery" src="/assets/visual-review/home-water/physical-cover.jpg" width="900" height="1200" loading="lazy" alt="" aria-hidden="true"><img class="home-frame-focus" src="/assets/visual-review/home-water/physical-cover.jpg" width="900" height="1200" loading="lazy" alt="Real Double Take Frame before its reveal, with a wooden Trojan horse picture"></div><figcaption>Cover</figcaption></figure>
+        <span class="home-reveal-arrow" aria-hidden="true">&rarr;</span>
+        <figure><div class="home-frame-photo home-frame-photo-reveal"><img class="home-frame-scenery" src="/assets/visual-review/home-water/physical-reveal.jpg" width="900" height="1200" loading="lazy" alt="" aria-hidden="true"><img class="home-frame-focus" src="/assets/visual-review/home-water/physical-reveal.jpg" width="900" height="1200" loading="lazy" alt="The same physical Double Take Frame after the surprise reveal"></div><figcaption>Reveal</figcaption></figure>
       </div>
+      <button class="home-mechanism-detail" type="button" data-mechanism-guide-open>
+        <img src="/assets/visual-review/instructions/mechanism-overview.png" loading="lazy" alt="">
+        <span>See inside the frame &rarr;</span>
+      </button>
     </div>
   </div>
   <section class="home-water-intro" id="models" aria-labelledby="home-water-title">
@@ -73,7 +71,7 @@
       <article class="how-works-path"><p class="how-works-user-question how-works-path-prompt">This whole 3D-printing craze doesn't interest me.</p><h3>Fair enough.</h3><p>We'll print every plastic part and send it with the hardware and materials. You do the assembly. That's the <a class="offering-inline-link" href="<?= sitePageUrl('kits', 'kits') ?>" data-offering-id="builder">Ready-to-Assemble Kit</a>.</p></article>
       <article class="how-works-path"><p class="how-works-user-question how-works-path-prompt">Take the hint. I want a fun prank gift, not a project.</p><h3>You're missing out!</h3><p>But if you insist, the <a class="offering-inline-link" href="<?= sitePageUrl('kits', 'kits') ?>" data-offering-id="gift">Finished Gift</a> arrives built, loaded, tested, and ready to give. It'll cost ya.</p></article>
     </div></div></details>
-    <details class="how-works-copy-item faq-item"><summary>How exactly does it work?</summary><div class="how-works-copy-body faq-answer"><p>Simple: a clock winds a string, which pulls a zipper, which releases a latch, which drops a weight, which yoinks a photo, which reveals another.</p></div></details>
+    <details class="how-works-copy-item faq-item"><summary>How exactly does it work?</summary><div class="how-works-copy-body faq-answer"><p>Simple: a clock winds a string, which releases a latch, which drops a weight, which yoinks a photo, which reveals another.</p></div></details>
     <details class="how-works-copy-item faq-item how-works-paths how-works-banter"><summary class="how-works-user-question">You lack imagination, Mr. Double Take, if that is your real name.</summary><div class="how-works-copy-body faq-answer"><div class="how-works-path-list">
       <article class="how-works-path"><h3>It's not.</h3></article>
       <article class="how-works-path"><p class="how-works-path-prompt"><strong>With a few small changes to the core mechanism,</strong> I could turn it into something else entirely. I might even combine it with ideas of my own and make something truly wild.</p><h3>I bet you could!</h3><p>The <a class="offering-inline-link" href="<?= sitePageUrl('build', 'plans') ?>">3D design files</a> are yours to tinker with. Show me what you've got. If it's good, I might even help you sell it.</p></article>
@@ -114,19 +112,19 @@
     <div class="support-guide-header">
       <div class="support-guide-eyebrow">Inside the frame</div>
       <h2 id="mechanismGuideTitle">See how the mechanism works</h2>
-      <p class="support-guide-text" id="mechanismGuideDescription">The clock starts a simple chain reaction that removes the cover image.</p>
+      <p class="support-guide-text" id="mechanismGuideDescription">The clock starts a simple chain reaction that removes the cover image. The updated slider mechanism is shown here.</p>
     </div>
     <div class="mechanism-guide-layout">
-      <figure class="mechanism-guide-figure"><img src="/assets/instruction%20images/final%20setup.png" alt="Full color-coded mechanism overview"></figure>
+      <figure class="mechanism-guide-figure"><img src="/assets/visual-review/instructions/mechanism-overview.png" alt="Full color-coded overview of the updated release slider mechanism"></figure>
       <ul class="assembly-mechanism-list mechanism-guide-list">
         <li><span class="mechanism-term mechanism-term-clock">Clock mechanism</span> sits inside the frame.</li>
         <li><span class="mechanism-term mechanism-term-capstan">Capstan</span> presses onto the <span class="mechanism-term mechanism-term-clock">clock mechanism</span>.</li>
-        <li><span class="mechanism-term mechanism-term-string">String</span> ties to the <span class="mechanism-term mechanism-term-capstan">capstan</span>.<ul class="assembly-mechanism-sublist"><li>Then runs through the <span class="mechanism-term mechanism-term-guide">clock/string guide</span> hole.</li><li>And through the top-left <span class="mechanism-term mechanism-term-eyelet">eyelet</span>.</li><li>Then ties to the <span class="mechanism-term mechanism-term-zipper">zipper</span> anchor.</li></ul></li>
-        <li><span class="mechanism-term mechanism-term-zipper">Zipper</span> head supports the <span class="mechanism-term mechanism-term-latch">latch</span>.</li>
+        <li><span class="mechanism-term mechanism-term-string">String</span> ties to the <span class="mechanism-term mechanism-term-capstan">capstan</span>.<ul class="assembly-mechanism-sublist"><li>Then seats in the side-loading <span class="mechanism-term mechanism-term-guide">Clock String Guide</span>.</li><li>And through the top-left <span class="mechanism-term mechanism-term-clip">Thread Guide Clip</span>.</li><li>Then ties to the <span class="mechanism-term mechanism-term-slider">Release Slider</span> hitch.</li></ul></li>
+        <li><span class="mechanism-term mechanism-term-slider">Release Slider</span> supports the <span class="mechanism-term mechanism-term-latch">latch</span>.</li>
         <li><span class="mechanism-term mechanism-term-latch">Latch</span> supports the <span class="mechanism-term mechanism-term-weight">weight</span>.</li>
         <li><span class="mechanism-term mechanism-term-weight">Weight</span> is tethered to the sliding <span class="mechanism-term mechanism-term-cover">cover image</span>.</li>
         <li><span class="mechanism-term mechanism-term-cover">Cover image</span> sits over the reveal image.</li>
-        <li>When the timer runs, the clock winds the <span class="mechanism-term mechanism-term-string">string</span>, pulls the <span class="mechanism-term mechanism-term-zipper">zipper</span>, releases the <span class="mechanism-term mechanism-term-latch">latch</span>, drops the <span class="mechanism-term mechanism-term-weight">weight</span>, slides the <span class="mechanism-term mechanism-term-cover">cover image</span> up, and reveals the image underneath.</li>
+        <li>When the timer runs, the clock winds the <span class="mechanism-term mechanism-term-string">string</span>, pulls the <span class="mechanism-term mechanism-term-slider">Release Slider</span>, releases the <span class="mechanism-term mechanism-term-latch">latch</span>, drops the <span class="mechanism-term mechanism-term-weight">weight</span>, slides the <span class="mechanism-term mechanism-term-cover">cover image</span> up, and reveals the image underneath.</li>
       </ul>
     </div>
     <div class="support-guide-actions">

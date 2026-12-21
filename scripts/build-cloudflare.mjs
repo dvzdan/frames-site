@@ -69,67 +69,85 @@ const icons = {
 // gallery. Cloudflare renders these without querying Google Sheets at runtime.
 const galleryItems = [
   {
-    title: "The Box Waits",
-    revealTitle: "The Harlequin Springs Out",
-    description: "An antique jack-in-the-box waits under stage curtains, then releases a worn theatrical puppet from its coil.",
-    cover: "https://drive.google.com/thumbnail?id=1S3sr-gC17mVLNO0ZNm3Edh5XMtAh0lcz&sz=w1000",
-    reveal: "https://drive.google.com/thumbnail?id=1rJGOeli04-7Z2nCaBwjyAzCLLOV9o_1z&sz=w1000"
+    "title": "The Box Waits",
+    "revealTitle": "The Harlequin Springs Out",
+    "description": "An antique jack-in-the-box waits under stage curtains, then releases a worn theatrical puppet from its coil.",
+    "cover": "/assets/visual-review/home-water/jack-in-the-box-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/jack-in-the-box-reveal.jpg",
+    "originalCover": "https://drive.google.com/thumbnail?id=1S3sr-gC17mVLNO0ZNm3Edh5XMtAh0lcz&sz=w1000",
+    "originalReveal": "https://drive.google.com/thumbnail?id=1rJGOeli04-7Z2nCaBwjyAzCLLOV9o_1z&sz=w1000"
   },
   {
-    title: "Sick bird",
-    revealTitle: "Nursed to health",
-    description: "Designed for the water-triggered frame — coming soon.",
-    cover: "https://drive.google.com/thumbnail?id=1-cmiGmK-QqsHtnNfZBT0UYDgs5ozt3GE&sz=w1000",
-    reveal: "https://drive.google.com/thumbnail?id=1H7X53mkgchYt7vaMwY8ZgzNUNgaEbIp3&sz=w1000"
+    "title": "Sick bird",
+    "revealTitle": "Nursed to health",
+    "description": "Designed for the water-triggered frame — coming soon.",
+    "cover": "/assets/water/wounded-bird-cover.webp",
+    "reveal": "/assets/water/wounded-bird-reveal.webp",
+    "originalCover": "https://drive.google.com/thumbnail?id=1-cmiGmK-QqsHtnNfZBT0UYDgs5ozt3GE&sz=w1000",
+    "originalReveal": "https://drive.google.com/thumbnail?id=1H7X53mkgchYt7vaMwY8ZgzNUNgaEbIp3&sz=w1000"
   },
   {
-    title: "wolf",
-    revealTitle: "werewolf",
-    description: "",
-    cover: "https://drive.google.com/thumbnail?id=1_GTD0d9P26o8Hyi6T3LwIlKg5IQayo4_&sz=w1000",
-    reveal: "https://drive.google.com/thumbnail?id=1iY2uRP6EXWZXp4zeTjrazVja5xI0XOfj&sz=w1000"
+    "title": "wolf",
+    "revealTitle": "werewolf",
+    "description": "",
+    "cover": "/assets/visual-review/home-water/wolf-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/wolf-reveal.jpg",
+    "originalCover": "https://drive.google.com/thumbnail?id=1_GTD0d9P26o8Hyi6T3LwIlKg5IQayo4_&sz=w1000",
+    "originalReveal": "https://drive.google.com/thumbnail?id=1iY2uRP6EXWZXp4zeTjrazVja5xI0XOfj&sz=w1000"
   },
   {
-    title: "Not where you stay",
-    revealTitle: "Bloom anyway",
-    description: "Designed for the water-triggered frame — coming soon.",
-    cover: "https://drive.google.com/thumbnail?id=1NPvr5G_rS8jFn0Y_N8QvFFF_bFO_-D8r&sz=w1000",
-    reveal: "https://drive.google.com/thumbnail?id=1iGrQ-OKlrjMKr9xstDBuWeoj3tLRybRt&sz=w1000"
+    "title": "Not where you stay",
+    "revealTitle": "Bloom anyway",
+    "description": "Designed for the water-triggered frame — coming soon.",
+    "cover": "/assets/visual-review/home-water/bloom-anyway-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/bloom-anyway-reveal.jpg",
+    "originalCover": "https://drive.google.com/thumbnail?id=1NPvr5G_rS8jFn0Y_N8QvFFF_bFO_-D8r&sz=w1000",
+    "originalReveal": "https://drive.google.com/thumbnail?id=1iGrQ-OKlrjMKr9xstDBuWeoj3tLRybRt&sz=w1000"
   },
   {
-    title: "Still Life",
-    revealTitle: "Not Still Alive",
-    description: "",
-    cover: "https://drive.google.com/thumbnail?id=1KV2kQ8RDqe56ufbRqmW3v6CQNIA2ftzy&sz=w1000",
-    reveal: "https://drive.google.com/thumbnail?id=1WkdR2SkD11yHg_6vqkJG7BmOOhC-ov9Q&sz=w1000"
+    "title": "Still Life",
+    "revealTitle": "Not Still Alive",
+    "description": "",
+    "cover": "/assets/visual-review/home-water/still-life-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/still-life-reveal.jpg",
+    "originalCover": "https://drive.google.com/thumbnail?id=1KV2kQ8RDqe56ufbRqmW3v6CQNIA2ftzy&sz=w1000",
+    "originalReveal": "https://drive.google.com/thumbnail?id=1WkdR2SkD11yHg_6vqkJG7BmOOhC-ov9Q&sz=w1000"
   },
   {
-    title: "Trojan",
-    revealTitle: "Troy",
-    description: "",
-    cover: "https://drive.google.com/thumbnail?id=16L423SgUeeURPMvn7TjQGv_ZLMVfKlwg&sz=w1000",
-    reveal: "https://drive.google.com/thumbnail?id=1Y6yk4mI9--aYN1zrzyg8bXJozmI0oAgM&sz=w1000"
+    "title": "Trojan",
+    "revealTitle": "Troy",
+    "description": "",
+    "cover": "/assets/visual-review/home-water/trojan-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/trojan-reveal.jpg",
+    "originalCover": "https://drive.google.com/thumbnail?id=16L423SgUeeURPMvn7TjQGv_ZLMVfKlwg&sz=w1000",
+    "originalReveal": "https://drive.google.com/thumbnail?id=1Y6yk4mI9--aYN1zrzyg8bXJozmI0oAgM&sz=w1000"
   },
   {
-    title: "Picture Day",
-    revealTitle: "The Plus-One",
-    description: "",
-    cover: "/assets/gallery/picture-day-normal-5x7.png",
-    reveal: "/assets/gallery/picture-day-shadow-creature-5x7.png"
+    "title": "Picture Day",
+    "revealTitle": "The Plus-One",
+    "description": "",
+    "cover": "/assets/visual-review/home-water/picture-day-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/picture-day-reveal.jpg",
+    "originalCover": "/assets/gallery/picture-day-normal-5x7.png",
+    "originalReveal": "/assets/gallery/picture-day-shadow-creature-5x7.png"
   },
   {
-    title: "Good Cat",
-    revealTitle: "Bad Cat",
-    description: "",
-    cover: "/assets/gallery/good-cat-5x7.png?v=20260910-cat-refresh",
-    reveal: "/assets/gallery/bad-cat-5x7.png?v=20260910-bad-cat-pose"
+    "title": "Good Cat",
+    "revealTitle": "Bad Cat",
+    "description": "",
+    "cover": "/assets/visual-review/home-water/cat-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/cat-reveal.jpg",
+    "originalCover": "/assets/gallery/good-cat-5x7.png?v=20260910-cat-refresh",
+    "originalReveal": "/assets/gallery/bad-cat-5x7.png?v=20260910-bad-cat-pose"
   },
   {
-    title: "Wholesome",
-    revealTitle: "Horrific",
-    description: "",
-    cover: "/assets/gallery/wholesome-family-halloween-5x7.png",
-    reveal: "/assets/gallery/horrific-family-halloween-5x7.png"
+    "title": "Wholesome",
+    "revealTitle": "Horrific",
+    "description": "",
+    "cover": "/assets/visual-review/home-water/halloween-family-cover.jpg",
+    "reveal": "/assets/visual-review/home-water/halloween-family-reveal.jpg",
+    "originalCover": "/assets/gallery/wholesome-family-halloween-5x7.png",
+    "originalReveal": "/assets/gallery/horrific-family-halloween-5x7.png"
   }
 ];
 
@@ -310,7 +328,14 @@ function downloadsMarkup() {
     const displayMeta = download.type === "3mf-project"
       ? download.meta.replace(`release ${release.version} · `, "")
       : `${download.meta} · ${size}`;
-    const row = `<a class="download-row${primaryClass}" download href="${href}"><span class="download-name">${displayName}</span><span class="download-meta">${displayMeta}</span><span class="download-action" aria-hidden="true">Download</span></a>`;
+    const plateThumbs = {
+      "frame-and-stand-3mf": "frame-and-stand-plate_1.png",
+      "everything-else-3mf": "everything-else-plate_1.png"
+    };
+    const thumbnail = release.version === "4.0.0" && plateThumbs[download.id]
+      ? `<img class="print-plate-preview" src="/assets/visual-review/print/${plateThumbs[download.id]}" alt="Prepared ${displayName.toLowerCase()} print plate for version 4.0.0" width="122" height="110">`
+      : "";
+    const row = `<a class="download-row${primaryClass}" download href="${href}">${thumbnail}<span class="download-name">${displayName}</span><span class="download-meta">${displayMeta}</span><span class="download-action" aria-hidden="true">Download</span></a>`;
     return { ...download, markup: row };
   });
   const printFiles = rows.filter((download) => download.type === "3mf-project");

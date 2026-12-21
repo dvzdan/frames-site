@@ -29,6 +29,9 @@
   }
 
   function getStepImageUrl(manifest, section, step) {
+    if (step.reviewImage) {
+      return "/assets/visual-review/instructions/" + encodeURIComponent(text(step.reviewImage));
+    }
     var path = [
       manifest.imageBase,
       encodeURIComponent(text(section.folder)),

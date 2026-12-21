@@ -450,21 +450,23 @@ if (getCassetteSelection().family === "water") {
   const waterStepDetails = {
     "insert-trap-rig": {
       image: "01-insert-trap-rig.png",
-      alt: "Slide the trap door rig into its receiver slots.",
-      note: "Use the Water wall rig. Its orientation is mirrored from the one shown."
+      reviewImage: "water-install-rig.png",
+      alt: "Slide the Water wall rig up into the upper-left receiver, then right to seat it."
     },
     "seat-weight-in-latch": {
-      image: "04-seat-weight-in-latch.png"
+      image: "04-seat-weight-in-latch.png",
+      reviewImage: "water-seat-weight.png",
+      alt: "Seat the weight in the Water latch with the clip folded over the near wall and the brad facing you."
     },
     "fasten-cover-image-to-weight": {
-      image: "07-fasten-cover-image-to-weight.png",
-      instruction: "Fold the Cover Image over the brad legs, then spread the legs sideways to secure it."
+      image: "07-fasten-cover-image-dry.png",
+      instruction: undefined
     },
     "secure-and-swing-latch": {
       title: "Install and Rotate the Water Latch",
       image: "05-secure-and-swing-latch.png",
-      alt: "Fit the latch over the keyed pivot, then swing the loaded latch upward.",
-      note: "Use the matching Water latch. Its orientation is mirrored from the one shown."
+      reviewImage: "water-install-latch.png",
+      alt: "Align the Water latch keyway with the pivot, slide it on, then rotate it down."
     },
     "insert-backing-board": {
       note: "Fit the backing board after setting up the Water release."
@@ -489,3 +491,22 @@ if (getCassetteSelection().family === "water") {
       }))
   };
 }
+
+const visualReviewSteps = {
+  "insert-roller": {
+    reviewImage: "roller-insertion.png",
+    alt: "Align the two end shoes with the receivers, then push the roller straight toward the front of the frame."
+  },
+  "capstan-explanation": {
+    reviewImage: "capstan-minute-hour.png",
+    alt: "The minute capstan has the smaller hole and turns once per hour. The hour capstan has the larger hole and turns once every twelve hours."
+  },
+  "tie-thread-to-capstan": {
+    reviewImage: "capstan-hitch-wrap.png",
+    alt: "Estimate the required slack, then wrap the loose string around the two capstan hitch openings a few times.",
+    instruction: undefined
+  }
+};
+window.ASSEMBLY_MANIFEST.sections.forEach(section => {
+  section.steps = section.steps.map(step => ({ ...step, ...visualReviewSteps[step.id] }));
+});

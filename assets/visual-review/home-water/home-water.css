@@ -1,0 +1,230 @@
+/* Private review: homepage presentation, framed gallery, and Water visuals. */
+.page-home > #top {
+  gap: clamp(24px, 4.5vw, 62px);
+  min-height: 0;
+  padding-block: clamp(36px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.page-home #top h1 {
+  font-size: clamp(46px, 5.2vw, 71px);
+  line-height: .99;
+  max-width: none;
+}
+.page-home #top .hero-gallery,
+.page-home #top .hero-gallery-selector { min-width: 0; }
+.page-home #top .hero-feature-button { max-width: min(100%, 325px); width: 100%; }
+.page-home .gallery-shadowbox-frame {
+  --frame-outer: #ded8c9;
+  --frame-inner: #afa99c;
+  --frame-stand: #253a50;
+  background: var(--frame-outer);
+  border: 1px solid color-mix(in srgb, var(--frame-inner) 65%, transparent);
+  border-radius: 2px;
+  box-shadow: 0 6px 16px rgba(31,29,25,.16);
+  padding: 7%;
+  max-width: none;
+}
+.page-home .frame-color-1,.page-home .frame-color-4 {
+  --frame-outer: #dbb6b1;
+  --frame-inner: #ac8785;
+  --frame-stand: #743b42;
+}
+.page-home .frame-color-2,.page-home .frame-color-5 {
+  --frame-outer: #aab4a2;
+  --frame-inner: #788772;
+  --frame-stand: #28483f;
+}
+.page-home .gallery-shadowbox-frame.hero-feature-frame {
+  padding: 17% 14% 24%;
+  box-shadow: 0 16px 32px rgba(31,29,25,.18);
+}
+.page-home .hero-feature-frame::after {
+  content: "";
+  background: var(--frame-stand);
+  border-radius: 2px;
+  box-shadow: 0 3px 0 rgba(0,0,0,.13);
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  height: 10.5%;
+}
+.page-home .gallery-frame-art {
+  aspect-ratio: 5 / 7;
+  min-height: 0;
+  background: color-mix(in srgb, var(--frame-inner) 22%, #fff);
+  box-shadow: 0 0 0 1px var(--frame-inner);
+}
+.page-home .gallery-frame-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-home .gallery-acrylic-glare { opacity: .12; }
+.page-home #top .hero-gallery-previews {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 6px 0 8px;
+  scrollbar-width: thin;
+}
+.page-home #top .hero-gallery-preview {
+  flex: 0 0 clamp(39px, 4.25vw, 52px);
+  height: clamp(53px, 5.75vw, 72px);
+  padding: 4px;
+  background: #ded8c9;
+  border: 1px solid #b7ae9f;
+  border-radius: 2px;
+  box-shadow: none;
+  opacity: .74;
+}
+.page-home #top .hero-gallery-preview.is-active {
+  outline: 2px solid #8b6d46;
+  outline-offset: -2px;
+  transform: none;
+  opacity: 1;
+}
+.page-home #top .hero-gallery-preview img { object-fit: cover; }
+.page-home #gallery-section .gallery > .card {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.page-home #gallery-section .gallery-frame-button { margin-bottom: 9px; }
+.page-home #gallery-section .submission-module > summary {
+  font-size: 14px;
+  line-height: 1.2;
+  padding: 9px 15px;
+  box-shadow: none;
+}
+.home-reveal-photos {
+  width: min(100%, 594px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr);
+  align-items: center;
+  gap: 10px;
+}
+.home-reveal-photos figure { margin: 0; min-width: 0; }
+.home-reveal-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.home-reveal-photos figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.home-reveal-arrow { font-size: 23px; text-align: center; color: var(--accent-brown); }
+.home-mechanism-detail {
+  background: transparent;
+  border: 0;
+  color: var(--text-strong);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 14px auto 0;
+  padding: 0;
+  text-decoration: underline;
+  font-size: 13px;
+  font-weight: 600;
+}
+.home-mechanism-detail img {
+  display: block;
+  width: 55px;
+  height: 67px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #f6f6f6;
+}
+.page-home .product-visual { display: grid; align-content: center; min-height: 0; }
+.mechanism-guide-list .mechanism-term-slider { color: #a46c08; font-weight: 700; }
+.mechanism-guide-list .mechanism-term-clip { color: #365d81; font-weight: 700; }
+.mechanism-guide-list .mechanism-term-weight { color: #626a70; }
+
+#water-top { grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); gap: clamp(24px,4.4vw,48px); }
+#water-top .water-story-pair { min-width: 0; width: 100%; padding-inline: 6px; box-sizing: border-box; grid-template-columns: minmax(0,1fr) 18px minmax(0,1fr); }
+#water-top .water-story-card { max-width: 100%; min-width: 0; transform: none; }
+#water-top .water-story-card img { max-width: 100%; }
+.page-water .water-variant-art {
+  background: #f6f6f6;
+  margin-bottom: 14px;
+  padding: 7px;
+}
+.page-water .water-variant-art img {
+  width: 100%;
+  height: clamp(190px, 24vw, 290px);
+  object-fit: contain;
+  display: block;
+}
+.water-reveal-examples h2 { margin-bottom: 18px; }
+.water-reveal-example-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 30px;
+}
+.water-reveal-example h3 {
+  margin: 0 0 15px;
+  font-family: var(--font-display);
+  font-size: 23px;
+}
+.water-example-pair {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+.water-example-pair .water-story-card { transform: none; border-width: 8px; border-bottom-width: 26px; }
+.water-example-pair .water-story-card img { object-fit: cover; }
+.water-reveal-example:first-child .water-story-card img { aspect-ratio: 900 / 1140; }
+.water-reveal-example:last-child .water-story-card img { aspect-ratio: 838 / 1260; }
+@media (max-width: 760px) {
+  .page-home > #top { grid-template-columns: minmax(0,1fr); padding-block: 34px 30px; gap: 24px; }
+  .page-home #top .hero-text, .page-home #top .hero-copy { display: block; max-width: none; }
+  .page-home #top h1 { font-size: clamp(45px, 10vw, 64px); }
+  .page-home #top .hero-feature-button { max-width: min(76%, 285px); }
+  .page-home #top .hero-gallery-previews { display: flex; justify-content: flex-start; }
+  .page-home .product-visual { max-width: 480px; width: 100%; margin-inline: auto; }
+  #water-top { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  #water-top .water-story-pair { max-width: 480px; margin-inline: auto; }
+  .page-water .water-variant-art img { height: 248px; }
+  .water-reveal-example-grid { grid-template-columns: minmax(0,1fr); }
+  .water-example-pair { gap: 14px; }
+}
+
+/* Use the original product photography at matched scale; only the surrounding scenery is softened. */
+.home-frame-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background: #d8cbb7;
+}
+.home-reveal-photos .home-frame-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  transform: translateX(var(--photo-offset)) scale(1.12);
+  transform-origin: 50% 50%;
+  border-radius: 0;
+}
+.home-frame-photo-cover { --photo-offset: 4%; }
+.home-frame-photo-reveal { --photo-offset: 1%; }
+.home-frame-photo .home-frame-scenery {
+  filter: brightness(.78) saturate(.72) blur(5px);
+}
+.home-frame-photo-cover .home-frame-focus {
+  clip-path: polygon(7.2% 8.2%, 82% 9.9%, 75.9% 74.5%, 77.5% 74.4%, 76.5% 83.8%, 72.6% 84%, 72.5% 86.6%, 64.9% 86.6%, 64.5% 84.2%, 25.5% 84.3%, 25% 87.2%, 17.2% 87.2%, 17.1% 84.5%, 12.1% 84.5%, 11.5% 75.4%, 12% 75.2%);
+}
+.home-frame-photo-reveal .home-frame-focus {
+  clip-path: polygon(10.8% 8.5%, 85.1% 10%, 79.2% 76.6%, 80.6% 76.6%, 79.7% 85.3%, 75.1% 85.5%, 74.8% 88.4%, 66.5% 88.4%, 66.3% 85.9%, 25.3% 85.7%, 25% 88.5%, 17.3% 88.5%, 17.2% 85.7%, 12.3% 85.5%, 12% 76.3%, 12.5% 76.3%);
+}

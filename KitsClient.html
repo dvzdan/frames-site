@@ -162,8 +162,7 @@ function renderKitPicker() {
     if (mixedPreview) {
       const cassette = getKitColorById(colorOptions.cassetteColors, selection.cassetteColorId);
       const stand = getKitColorById(colorOptions.standColors, selection.standColorId);
-      if (cassette) mixedPreview.style.setProperty("--cassette-color", cassette.hex);
-      if (stand) mixedPreview.style.setProperty("--stand-color", stand.hex);
+      updateColorFramePreview(mixedPreview, cassette, stand);
     }
     card.querySelectorAll("[data-color-inquiry]").forEach(function(link) {
       link.href = createOfferingInquiryHref(tier.id, state, colorOptions);
@@ -244,13 +243,30 @@ function getKitColorSelection(tier, state, options) {
   };
 }
 
+function updateColorFramePreview(preview, cassette, stand) {
+  const image = preview.querySelector("img");
+  const frameId = cassette ? cassette.id : "bone";
+  const standId = stand ? stand.id : "navy";
+  const fileName = frameId + "-" + standId + ".webp";
+  if (image && image.dataset.fileName !== fileName) {
+    image.dataset.fileName = fileName;
+    image.src = "/assets/visual-review/kits/colors/" + fileName;
+  }
+}
+
 function createColorFramePreview(cassette, stand) {
   const preview = el("span", "color-frame-preview");
-  preview.style.setProperty("--cassette-color", cassette ? cassette.hex : "#E3D8C3");
-  preview.style.setProperty("--stand-color", stand ? stand.hex : "#182A45");
+  preview.style.height = "96px";
+  preview.style.maxWidth = "100px";
   preview.setAttribute("aria-hidden", "true");
-  preview.appendChild(el("span", "color-frame-cassette"));
-  preview.appendChild(el("span", "color-frame-stand"));
+  const image = el("img", "kit-color-product-image");
+  image.alt = "";
+  image.style.display = "block";
+  image.style.width = "100%";
+  image.style.height = "100%";
+  image.style.objectFit = "contain";
+  preview.appendChild(image);
+  updateColorFramePreview(preview, cassette, stand);
   return preview;
 }
 
@@ -580,8 +596,8 @@ function createGiftStartGuide() {
 
   const body = el("div", "gift-start-guide-body");
   const image = el("img", "gift-start-guide-image");
-  image.src = "/assets/finished-gift-start-timer.png";
-  image.alt = "Start string extending from the underside of a Finished Gift frame";
+  image.src = "/assets/visual-review/kits/timer/finished-gift-start-timer.webp";
+  image.alt = "Start string emerging from the small opening near the bottom of the frame with its stand removed, showing the pull direction";
   body.appendChild(image);
 
   const copy = el("div", "gift-start-guide-copy");
