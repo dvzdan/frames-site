@@ -4,7 +4,7 @@ function isLegacyClockAssembly() {
 }
 
 window.ASSEMBLY_MANIFEST = {
-  version: 17,
+  version: 18,
   imageBase: "/assets/instruction%20images",
   reference: {
     title: "Final Setup",
@@ -135,23 +135,30 @@ window.ASSEMBLY_MANIFEST = {
           image: "02-insert-clock-mechanism.png"
         },
         {
-          id: "insert-clock-string-guide",
+          id: "clear-clock-string-guide",
           order: 2,
+          title: "Clear the Clock String Guide",
+          image: "02-clear-clock-string-guide.png",
+          alt: "Floss a spare piece of fishing line back and forth through the side-loading slit to break out the two thin supports. Make sure the passage is clear before fitting the guide."
+        },
+        {
+          id: "insert-clock-string-guide",
+          order: 3,
           title: "Insert Clock String Guide",
           image: "02-insert-side-loading-clock-string-guide.png",
           alt: "Fit the Clock String Guide over the spindle and press it flat against the clock.",
-          note: "Before fitting, floss out the two thin breakaway supports in the side-load slit. Use a little mounting putty to hold the guide against the clock."
+          note: "Use a little mounting putty to hold the guide against the clock."
         },
         {
           id: "place-capstan-on-clock-mechanism",
-          order: 3,
+          order: 4,
           title: "Place Capstan over Clock String Guide",
           image: "01-place-capstan-over-side-loading-clock-guide.png",
           alt: "Choose the minute or hour capstan, align its underside notch with the clock string guide tab and press it onto the spindle."
         },
         {
           id: "capstan-explanation",
-          order: 3.1,
+          order: 4.1,
           title: "Capstan Explanation",
           image: "01a-capstan-explanation.png",
           kind: "addendum"
