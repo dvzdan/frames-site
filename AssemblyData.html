@@ -146,8 +146,7 @@ window.ASSEMBLY_MANIFEST = {
           order: 3,
           title: "Insert Clock String Guide",
           image: "02-insert-side-loading-clock-string-guide.png",
-          alt: "Fit the Clock String Guide over the spindle and press it flat against the clock.",
-          note: "Use a little mounting putty to hold the guide against the clock."
+          alt: "Fit the Clock String Guide over the spindle and press it flat against the clock."
         },
         {
           id: "place-capstan-on-clock-mechanism",
@@ -197,7 +196,8 @@ window.ASSEMBLY_MANIFEST = {
           order: 4,
           title: "Thread the Guide Clip",
           image: "02-pass-thread-through-guide-clip.png",
-          alt: "Pass the fishing line through the clip's broad lower loop. The clip pivots inward when the line is taut. Lead the loose end down to the clock."
+          alt: "Pass the fishing line through the clip's broad lower loop. The clip pivots inward when the line is taut. Lead the loose end down to the clock.",
+          note: "Cover the holder opening with a dab of mounting putty or a small piece of tape to keep the clip from slipping out. Leave the clip free to pivot."
         },
         {
           id: "side-load-thread-into-clock-guide",
@@ -602,4 +602,14 @@ const visualReviewSteps = {
 };
 window.ASSEMBLY_MANIFEST.sections.forEach(section => {
   section.steps = section.steps.map(step => ({ ...step, ...visualReviewSteps[step.id] }));
+});
+
+const snugFitStepIds = new Set(["insert-roller", "insert-trap-rig", "insert-clock-mechanism", "insert-clock-string-guide"]);
+const snugFitPuttyNote = "If the fit feels loose, a tiny sliver of mounting putty at the mounting point goes a long way.";
+window.ASSEMBLY_MANIFEST.sections.forEach(section => {
+  section.steps.forEach(step => {
+    if (snugFitStepIds.has(step.id)) {
+      step.note = [step.note, snugFitPuttyNote].filter(Boolean).join(" ");
+    }
+  });
 });

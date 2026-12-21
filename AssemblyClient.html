@@ -287,5 +287,16 @@
     renderActiveStep();
   }
 
+  window.getAssemblyStepPreviews = function(stepIds) {
+    var steps = flattenManifest(getAssemblyManifest());
+    return stepIds.map(function(id) {
+      var item = steps.find(function(candidate) { return candidate.step.id === id; });
+      return item && {
+        src: item.imageUrl,
+        alt: text(item.step.alt) || text(item.step.title)
+      };
+    }).filter(Boolean);
+  };
+
   window.renderAssemblyGuide = renderAssemblyGuide;
 })();

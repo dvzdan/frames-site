@@ -75,13 +75,153 @@ function renderAssemblyPreamble(content) {
         input.id = "assembly-check-" + index;
         label.appendChild(input);
         label.appendChild(el("span", "", item));
-        list.appendChild(label);
+        const stepIds = assemblyChecklistImageSteps.get(item) || [];
+        const previews = window.getAssemblyStepPreviews(stepIds);
+        list.appendChild(previews.length ? createAssemblyCheckPreviewRow(label, previews, index) : label);
       });
       checklist.appendChild(list);
     }
     root.appendChild(checklist);
   }
   return root;
+}
+
+function createAssemblyCheckPreviewRow(label, previews, index) {
+  const row = el("div", "assembly-check-row");
+  row.appendChild(label);
+
+  const trigger = el("button", "term-help-trigger assembly-check-preview-trigger", previews.length === 1 ? "View image" : "View images");
+  const panelId = "assembly-check-preview-" + index;
+  trigger.type = "button";
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-controls", panelId);
+  trigger.setAttribute("aria-label", "View illustration for " + label.textContent.trim());
+  row.appendChild(trigger);
+
+  const panel = el("div", "term-help-popover assembly-check-preview" + (previews.length > 1 ? " assembly-check-preview-multiple" : ""));
+  panel.id = panelId;
+  panel.hidden = true;
+  panel.setAttribute("role", "group");
+  panel.setAttribute("aria-label", "Assembly reference images");
+
+  const close = el("button", "text-link-button assembly-check-preview-close", "×");
+  close.type = "button";
+  close.setAttribute("aria-label", "Close image preview");
+  panel.appendChild(close);
+
+  const images = el("div", "assembly-check-preview-images");
+  previews.forEach(function(preview) {
+    const link = el("a", "assembly-check-preview-image");
+    link.href = preview.src;
+    link.target = "_blank";
+    link.rel = "noopener";
+    const image = document.createElement("img");
+    image.src = preview.src;
+    image.alt = preview.alt;
+    image.width = 1800;
+    image.height = 1200;
+    image.loading = "lazy";
+    link.appendChild(image);
+    images.appendChild(link);
+  });
+  panel.appendChild(images);
+  row.appendChild(panel);
+  return row;
+}
+
+function bindAssemblyCheckPreviews() {
+  const rows = document.querySelectorAll(".assembly-check-row");
+  if (!rows.length) return;
+
+  let activeRow = null;
+  let pinned = false;
+  let closeTimer = 0;
+  let ignoreHoverUntil = 0;
+  let keyboardNavigation = true;
+
+  function closePreview() {
+    window.clearTimeout(closeTimer);
+    if (!activeRow) return;
+    activeRow.querySelector(".assembly-check-preview").hidden = true;
+    activeRow.querySelector(".assembly-check-preview-trigger").setAttribute("aria-expanded", "false");
+    activeRow = null;
+    pinned = false;
+  }
+
+  function dismissPreview() {
+    ignoreHoverUntil = performance.now() + 300;
+    closePreview();
+  }
+
+  function openPreview(row, pin = false) {
+    window.clearTimeout(closeTimer);
+    if (activeRow !== row) {
+      closePreview();
+      activeRow = row;
+    }
+    pinned = pinned || pin;
+    const panel = row.querySelector(".assembly-check-preview");
+    row.querySelector(".assembly-check-preview-trigger").setAttribute("aria-expanded", "true");
+    panel.hidden = false;
+    positionTermHelpPopover(row, panel);
+  }
+
+  rows.forEach(function(row) {
+    const trigger = row.querySelector(".assembly-check-preview-trigger");
+    const panel = row.querySelector(".assembly-check-preview");
+
+    row.addEventListener("pointerenter", function(event) {
+      if (event.pointerType !== "touch" && performance.now() >= ignoreHoverUntil) openPreview(row);
+    });
+    row.addEventListener("pointerleave", function(event) {
+      if (event.pointerType === "touch" || activeRow !== row || pinned) return;
+      closeTimer = window.setTimeout(function() {
+        if (activeRow === row && !pinned && !row.contains(document.activeElement)) closePreview();
+      }, 160);
+    });
+    row.addEventListener("focusin", function() {
+      if (keyboardNavigation) openPreview(row);
+    });
+    row.addEventListener("focusout", function(event) {
+      if (activeRow === row && event.relatedTarget && !row.contains(event.relatedTarget)) closePreview();
+    });
+
+    row.querySelector(".assembly-check-item").addEventListener("click", function() {
+      openPreview(row, true);
+    });
+    trigger.addEventListener("click", function() {
+      if (activeRow === row && pinned) dismissPreview();
+      else openPreview(row, true);
+    });
+    panel.querySelector(".assembly-check-preview-close").addEventListener("click", function() {
+      trigger.focus({ preventScroll: true });
+      dismissPreview();
+    });
+    panel.querySelectorAll("img").forEach(function(image) {
+      image.addEventListener("load", function() {
+        if (activeRow === row) positionTermHelpPopover(row, panel);
+      });
+    });
+  });
+
+  document.addEventListener("pointerdown", function() {
+    keyboardNavigation = false;
+  });
+  document.addEventListener("click", function(event) {
+    if (activeRow && !activeRow.contains(event.target)) dismissPreview();
+  });
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Tab") keyboardNavigation = true;
+    if (event.key !== "Escape" || !activeRow) return;
+    if (activeRow.querySelector(".assembly-check-preview").contains(document.activeElement)) {
+      activeRow.querySelector(".assembly-check-preview-trigger").focus({ preventScroll: true });
+    }
+    dismissPreview();
+  });
+  window.addEventListener("resize", closePreview);
+  window.addEventListener("scroll", function(event) {
+    if (activeRow && (!(event.target instanceof Node) || !activeRow.querySelector(".assembly-check-preview").contains(event.target))) closePreview();
+  }, true);
 }
 
 function bindAssemblyEntry() {
@@ -258,6 +398,7 @@ function startAssemblyPage() {
   bindAssemblyEntry();
   enhanceAssemblyInventoryTerms();
   hydrateAssemblyPage();
+  bindAssemblyCheckPreviews();
   hydrateAssemblyFaq();
   bindTermHelp();
   if (typeof window.renderAssemblyGuide === "function") {
