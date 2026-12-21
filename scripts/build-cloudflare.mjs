@@ -71,7 +71,7 @@ const galleryItems = [
   {
     "title": "The Box Waits",
     "revealTitle": "The Harlequin Springs Out",
-    "description": "An antique jack-in-the-box waits under stage curtains, then releases a worn theatrical puppet from its coil.",
+    "description": "",
     "cover": "/assets/visual-review/home-water/jack-in-the-box-cover.jpg",
     "reveal": "/assets/visual-review/home-water/jack-in-the-box-reveal.jpg",
     "originalCover": "https://drive.google.com/thumbnail?id=1S3sr-gC17mVLNO0ZNm3Edh5XMtAh0lcz&sz=w1000",

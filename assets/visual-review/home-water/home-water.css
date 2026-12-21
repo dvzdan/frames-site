@@ -87,9 +87,12 @@
 .page-home #top .hero-gallery-preview img { object-fit: cover; }
 .page-home #gallery-section .gallery > .card {
   padding: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: block;
+}
+.page-home #gallery-section .top-title,
+.page-home #gallery-section .bottom-title {
+  display: block;
+  min-height: 1.35em;
 }
 .page-home #gallery-section .gallery-frame-button { margin-bottom: 9px; }
 .page-home #gallery-section .submission-module > summary {
