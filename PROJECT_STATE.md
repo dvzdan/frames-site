@@ -99,11 +99,10 @@ working tree before making changes.
 
 ## Website and assembly status
 
-- The homepage introduces the clock demo first. The Just add water section shows the injured bird and its reveal, links to the Water demo, and identifies water kits as coming soon. The three water supply designs are one click deeper at /water/#water-variants. Water print files and complete assembly instructions are also coming soon.
+- The homepage introduces the clock demo first. The Just add water section shows the injured bird and its reveal, links to the Water demo, and identifies water kits as coming soon. The three water supply designs are one click deeper at /water/#water-variants. Complete Water assembly instructions cover all three configurations. Water print files, detailed sourcing, and kits are coming soon.
 - Use frame for the product and frame body for the printed component in customer copy. Clock and Water label the two instruction modes.
 - Clock remains the default for instructions, with the revised slider guide shown
-  first. A link selects the previous 4.0.0 zipper guide. Water links select the
-  matching variant and show the shared instruction panels.
+  first. A link selects the previous 4.0.0 zipper guide. Water links select the matching variant and show the complete setup, including dissolving-thread routing, wick placement, and filling.
 - The previous Clock zipper instructions retain the tape or mounting putty tip
   to prevent rattling. Slider instructions use the revised printed release mechanism.
 

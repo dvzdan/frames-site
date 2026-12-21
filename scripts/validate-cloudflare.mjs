@@ -112,7 +112,7 @@ for (const asset of [
     errors.push("Water demo asset is missing: " + asset);
   }
 }
-if (!assemblyScript.includes("Insert the Release Slider") || !assemblyScript.includes("Install the Thread Guide Clip") || !assembly.includes("Water setup instructions coming soon")) {
+if (!assemblyScript.includes("Insert the Release Slider") || !assemblyScript.includes("Install the Thread Guide Clip") || !assembly.includes("Water print files and kits coming soon") || !assemblyScript.includes("Rig the Dissolving Thread") || !assemblyScript.includes("Prepare the Water Supply") || !assemblyScript.includes("Seat the Frame and Fill the Reservoir")) {
   errors.push("Clock release-slider or clip instructions, or Water instruction status, are missing");
 }
 if (!build.includes("Water print files coming soon") || !kits.includes("Water kits coming soon")) {

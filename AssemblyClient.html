@@ -29,6 +29,7 @@
   }
 
   function getStepImageUrl(manifest, section, step) {
+    if (step.assetPath) return text(step.assetPath) + "?v=" + encodeURIComponent(text(manifest.version));
     if (step.reviewImage) {
       return "/assets/visual-review/instructions/" + encodeURIComponent(text(step.reviewImage));
     }
@@ -267,7 +268,11 @@
 
     var manifest = getAssemblyManifest();
     state.steps = flattenManifest(manifest);
-    state.activeIndex = 0;
+    var requestedSection = new URLSearchParams(window.location.search).get("section");
+    var sectionIndex = state.steps.findIndex(function(item) {
+      return requestedSection && item.section.id === requestedSection;
+    });
+    state.activeIndex = Math.max(0, sectionIndex);
     root.innerHTML = "";
 
     if (!state.steps.length || !manifest.imageBase) {
