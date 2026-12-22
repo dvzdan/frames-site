@@ -18,8 +18,8 @@ function validateSessionId(value) {
 
 function requireStripeKey(env, sessionId) {
   const key = String(requireBinding(env, "STRIPE_SECRET_KEY"));
-  const expected = sessionId.startsWith("cs_live_") ? "sk_live_" : "sk_test_";
-  if (!key.startsWith(expected)) throw new HttpError(503, "Checkout mode is not configured correctly.");
+  const expectedKey = sessionId.startsWith("cs_live_") ? /^(?:sk|rk)_live_.+/ : /^(?:sk|rk)_test_.+/;
+  if (!expectedKey.test(key)) throw new HttpError(503, "Checkout mode is not configured correctly.");
   return key;
 }
 
@@ -31,7 +31,7 @@ async function getPaidImageSession(env, sessionId) {
   if (!response.ok || !session || session.id !== sessionId) {
     throw new HttpError(404, "Checkout session could not be verified.");
   }
-  if (session.status !== "complete" || session.payment_status === "unpaid") {
+  if (session.status !== "complete" || !["paid", "no_payment_required"].includes(session.payment_status)) {
     throw new HttpError(403, "Complete payment before uploading order images.");
   }
   const metadata = session.metadata || {};

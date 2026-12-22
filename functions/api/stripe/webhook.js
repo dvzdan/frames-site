@@ -128,7 +128,7 @@ export async function onRequestPost(context) {
     const session = event && event.data && event.data.object;
     if (
       ["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type) &&
-      session && session.payment_status !== "unpaid"
+      session && ["paid", "no_payment_required"].includes(session.payment_status)
     ) {
       await saveCompletedOrder(context.env, event);
     }

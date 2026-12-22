@@ -46,9 +46,9 @@ function checkoutMode(env) {
 }
 
 function requireModeKey(env, mode) {
-  const key = requireBinding(env, "STRIPE_SECRET_KEY");
-  const expectedPrefix = mode === "live" ? "sk_live_" : "sk_test_";
-  if (!String(key).startsWith(expectedPrefix)) {
+  const key = String(requireBinding(env, "STRIPE_SECRET_KEY"));
+  const expectedKey = mode === "live" ? /^(?:sk|rk)_live_.+/ : /^(?:sk|rk)_test_.+/;
+  if (!expectedKey.test(key)) {
     throw new HttpError(503, "Checkout mode and Stripe credentials do not match.");
   }
   return key;

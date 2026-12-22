@@ -247,6 +247,7 @@ try {
   assert.equal(stripeRequest.body.get("line_items[1][price]"), "price_image_prep");
   assert.equal(stripeRequest.body.get("line_items[0][quantity]"), "1");
   assert.equal(stripeRequest.body.has("amount"), false);
+  assert.ok(!Array.from(stripeRequest.body.keys()).some(key => key.startsWith("payment_method_types")));
   assert.equal(stripeRequest.body.get("shipping_options[0][shipping_rate_data][display_name]"), "USPS Ground Advantage");
   assert.equal(stripeRequest.body.get("shipping_options[0][shipping_rate_data][fixed_amount][amount]"), "1095");
   assert.equal(stripeRequest.body.get("shipping_options[0][shipping_rate_data][fixed_amount][currency]"), "usd");
@@ -386,6 +387,24 @@ try {
   assert.equal((await requestWater(waterOrders[2], liveEnv)).status, 200);
   assert.equal(stripeRequest.body.get("line_items[0][price]"), "price_water_gift");
 
+  const restrictedTestEnv = { ...waterEnv, STRIPE_SECRET_KEY: "rk_test_placeholder" };
+  const restrictedLiveEnv = { ...liveEnv, STRIPE_SECRET_KEY: "rk_live_placeholder" };
+  assert.equal((await getAvailability(restrictedTestEnv)).available, true);
+  assert.equal((await getAvailability(restrictedLiveEnv)).available, true);
+  assert.equal((await requestWater(waterMaker, restrictedTestEnv)).status, 200);
+  assert.equal(stripeRequest.options.headers.Authorization, "Bearer rk_test_placeholder");
+  assert.equal((await requestWater(waterOrders[2], restrictedLiveEnv)).status, 200);
+  assert.equal(stripeRequest.options.headers.Authorization, "Bearer rk_live_placeholder");
+
+  const priorRestrictedRequest = stripeRequest;
+  for (const key of ["rk_test_placeholder", "pk_live_placeholder", "rk_live_"]) {
+    const wrongKey = { ...restrictedLiveEnv, STRIPE_SECRET_KEY: key };
+    assert.equal((await getAvailability(wrongKey)).available, false);
+    assert.equal((await requestWater(waterMaker, wrongKey)).status, 503);
+  }
+  assert.equal((await requestWater(waterMaker, { ...restrictedTestEnv, STRIPE_SECRET_KEY: "rk_live_placeholder" })).status, 503);
+  assert.equal(stripeRequest, priorRestrictedRequest);
+
   const orderImageStore = createSubmissionStore();
   globalThis.fetch = async (url, options) => {
     assert.equal(url, "https://api.stripe.com/v1/checkout/sessions/cs_test_imageorder");
@@ -442,6 +461,34 @@ try {
   assert.equal(waterGiftStatus.family, "water");
   assert.equal(waterGiftStatus.variant, "reservoir-stand");
   assert.equal(waterGiftStatus.countdownRequest, "");
+
+  for (const mode of ["test", "live"]) {
+    const sessionId = "cs_" + mode + "_restricted";
+    const restrictedKey = "rk_" + mode + "_placeholder";
+    const orderImagesRequest = new Request("https://example.test/api/order-images?session_id=" + sessionId);
+    let paymentStatus = "paid";
+    let imageFetchCount = 0;
+    globalThis.fetch = async (url, options) => {
+      imageFetchCount += 1;
+      assert.equal(url, "https://api.stripe.com/v1/checkout/sessions/" + sessionId);
+      assert.equal(options.headers.Authorization, "Bearer " + restrictedKey);
+      return Response.json({
+        id: sessionId,
+        status: "complete",
+        payment_status: paymentStatus,
+        metadata: { offering_id: "gift", image_option_id: "included" }
+      });
+    };
+    const env = { STRIPE_SECRET_KEY: restrictedKey, SUBMISSIONS: orderImageStore };
+    assert.equal((await getOrderImages({ request: orderImagesRequest, env })).status, 200);
+    paymentStatus = "unpaid";
+    assert.equal((await getOrderImages({ request: orderImagesRequest, env })).status, 403);
+    paymentStatus = undefined;
+    assert.equal((await getOrderImages({ request: orderImagesRequest, env })).status, 403);
+    const wrongMode = mode === "live" ? "test" : "live";
+    assert.equal((await getOrderImages({ request: orderImagesRequest, env: { ...env, STRIPE_SECRET_KEY: "rk_" + wrongMode + "_placeholder" } })).status, 503);
+    assert.equal(imageFetchCount, 3);
+  }
 
   const customCheckoutResponse = await startCheckout({
     request: new Request("https://example.test/api/checkout", {
@@ -536,6 +583,39 @@ try {
   assert.equal(webhookDb.calls[1].values[14], webhookEvent.data.object.metadata.color_summary);
   assert.equal(webhookDb.calls[1].values.length, 17);
   assert.equal(webhookDb.calls[1].sql, webhookDb.calls[0].sql);
+
+  const delayedEvent = structuredClone(waterWebhookEvent);
+  delayedEvent.id = "evt_delayed_pending";
+  delayedEvent.data.object.id = "cs_test_delayed_water_order";
+  delayedEvent.data.object.payment_status = "unpaid";
+  const delayedDb = createDb();
+  async function receiveDelayedWebhook() {
+    const payload = JSON.stringify(delayedEvent);
+    return receiveStripeWebhook({
+      request: new Request("https://example.test/api/stripe/webhook", {
+        method: "POST",
+        headers: { "Stripe-Signature": await stripeSignature(payload, webhookSecret, webhookTimestamp) },
+        body: payload
+      }),
+      env: { SITE_DB: delayedDb, STRIPE_WEBHOOK_SECRET: webhookSecret }
+    });
+  }
+  assert.equal((await receiveDelayedWebhook()).status, 200);
+  assert.equal(delayedDb.calls.length, 0);
+  delayedEvent.type = "checkout.session.async_payment_failed";
+  assert.equal((await receiveDelayedWebhook()).status, 200);
+  assert.equal(delayedDb.calls.length, 0);
+  delayedEvent.type = "checkout.session.async_payment_succeeded";
+  delayedEvent.data.object.payment_status = "paid";
+  delayedEvent.id = "evt_delayed_paid";
+  assert.equal((await receiveDelayedWebhook()).status, 200);
+  assert.equal(delayedDb.calls.length, 1);
+  assert.equal(delayedDb.calls[0].values[4], "paid");
+  assert.equal(delayedDb.calls[0].values[8], "water:builder:reservoir-stand");
+  delayedEvent.type = "checkout.session.completed";
+  delete delayedEvent.data.object.payment_status;
+  assert.equal((await receiveDelayedWebhook()).status, 200);
+  assert.equal(delayedDb.calls.length, 1);
 
   console.log("Cloudflare function tests passed.");
 } finally {
