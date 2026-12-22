@@ -186,12 +186,12 @@ if (!kitsScript.includes("Choose your colors") || !kitsScript.includes("Mix & ma
 if (!home.includes('id="inquiryColorMode"') || !homeScript.includes("getHomeInquiryColorSelection")) errors.push("Inquiry color handoff is missing");
 if (!/window\.STRIPE_CHECKOUT_MODE="(?:off|test|live)"/.test(kitsScript) ||
     !kitsScript.includes('fetch("/api/checkout"') ||
-    !kitsScript.includes('fetch("/api/checkout?family=water"') ||
+    !kitsScript.includes('fetch("/api/checkout?family=" + encodeURIComponent(family)') ||
     !kitsScript.includes("result.available === true") ||
-    !kitsScript.includes("state.waterCheckoutAvailable") ||
+    !kitsScript.includes("state.checkoutAvailable") ||
     !kitsScript.includes('"Checkout"') ||
     !kitsScript.includes("createOfferingInquiryHref")) {
-  errors.push("Mode-gated Stripe Checkout or Water availability fallback is incorrect");
+  errors.push("Mode-gated Stripe Checkout or family availability fallback is incorrect");
 }
 if (!kitsScript.includes("Get 3D Print Files")) errors.push("Hardware Bundle self-print action is unclear");
 if (!assembly.includes('id="prepare-images"') || !assembly.includes('/make-5x7/') || !assembly.includes('id="setup-inventory"') || !assembly.includes('id="assemblyGuide"')) errors.push("Shared preparation and assembly flow is incomplete");

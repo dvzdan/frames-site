@@ -71,8 +71,8 @@ function renderKitPicker(family, variant) {
     activeIndex: getInitialKitIndex(tiers),
     family: family,
     variant: isWater ? variant : "",
-    waterCheckoutAvailable: false,
-    waterCheckoutChecked: !isWater || !["test", "live"].includes(window.STRIPE_CHECKOUT_MODE),
+    checkoutAvailable: false,
+    checkoutChecked: !["test", "live"].includes(window.STRIPE_CHECKOUT_MODE),
     imageOptionId: getDefaultKitImageOption(imageOptions),
     giftCountdown: "",
     giftStartMode: "recipient"
@@ -192,8 +192,8 @@ function renderKitPicker(family, variant) {
     });
   }
   setActiveKit(state.activeIndex, false);
-  if (isWater && !state.waterCheckoutChecked) {
-    fetch("/api/checkout?family=water", { cache: "no-store" })
+  if (!state.checkoutChecked) {
+    fetch("/api/checkout?family=" + encodeURIComponent(family), { cache: "no-store" })
       .then(async function(response) {
         if (!response.ok) return false;
         const result = await response.json();
@@ -201,10 +201,15 @@ function renderKitPicker(family, variant) {
       })
       .catch(function() { return false; })
       .then(function(available) {
-        state.waterCheckoutAvailable = available;
-        state.waterCheckoutChecked = true;
-        const actions = panelContent.querySelector(".tier-actions");
-        if (actions) actions.replaceWith(createKitActions(tiers[state.activeIndex], state, colorOptions));
+        state.checkoutAvailable = available;
+        state.checkoutChecked = true;
+        const tier = tiers[state.activeIndex];
+        const card = panelContent.querySelector(".tier-active-card");
+        const actions = card && card.querySelector(".tier-actions");
+        // A pending blink transition renders the newly selected tier with the updated state.
+        if (actions && card.dataset.tierKey === (tier.illustration && tier.illustration.assetKey || "")) {
+          actions.replaceWith(createKitActions(tier, state, colorOptions));
+        }
       });
   }
 }
@@ -492,9 +497,9 @@ function createKitActions(tier, state, colorOptions) {
   if (!primary && !secondary) return null;
   const wrapper = el("div", "tier-actions");
   const checkoutConfigured = window.STRIPE_CHECKOUT_MODE === "test" || window.STRIPE_CHECKOUT_MODE === "live";
-  const checkoutAvailable = checkoutConfigured && (state.family !== "water" || state.waterCheckoutAvailable);
-  if (state.family === "water" && !checkoutAvailable) {
-    const note = el("p", "fine-print water-checkout-status", state.waterCheckoutChecked
+  const checkoutAvailable = checkoutConfigured && state.checkoutAvailable;
+  if (!checkoutAvailable) {
+    const note = el("p", "fine-print kit-checkout-status", state.checkoutChecked
       ? "Online checkout is being set up. You can ask about this kit."
       : "Checking checkout availability…");
     note.setAttribute("role", "status");
@@ -504,7 +509,7 @@ function createKitActions(tier, state, colorOptions) {
     const checkoutButton = el(
       "button",
       "button tier-action-primary",
-      state.family === "water" && window.STRIPE_CHECKOUT_MODE === "test" ? "Test checkout" : "Checkout"
+      window.STRIPE_CHECKOUT_MODE === "test" ? "Test checkout" : "Checkout"
     );
     checkoutButton.type = "button";
     checkoutButton.addEventListener("click", function() {
