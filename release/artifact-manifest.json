@@ -1,77 +1,105 @@
 {
   "schemaVersion": 1,
-  "version": "4.0.0",
+  "version": "5.0.0",
   "versionStandard": "Semantic Versioning 2.0.0",
   "files": [
     {
       "id": "frame-and-stand-3mf",
       "type": "3mf-project",
-      "source": "fabrication/canonical/3mf/frame-and-stand-v4.0.0.project.3mf",
-      "public": "assets/downloads/double-take-frames-frame-and-stand-v4.0.0.project.3mf",
-      "sha256": "50645e0c3bf38be60bc406347cfa6eb9b3887366efd835750b846df4230983d4"
+      "source": "fabrication/canonical/3mf/frame-and-stand-v5.0.0.project.3mf",
+      "public": "assets/downloads/double-take-frames-frame-and-stand-v5.0.0.project.3mf",
+      "sha256": "1a9e32e518e1e2acdf6230db10d89106187a6436acb1f6cf48ee9986a5cb8a33"
     },
     {
       "id": "everything-else-3mf",
       "type": "3mf-project",
-      "source": "fabrication/canonical/3mf/everything-else-v4.0.0.project.3mf",
-      "public": "assets/downloads/double-take-frames-everything-else-v4.0.0.project.3mf",
-      "sha256": "34808da6cd3358c5f26f30dd9e5ea8f13af9375c5d73ee5bcfa28d52826ecbd1"
+      "source": "fabrication/canonical/3mf/everything-else-v5.0.0.project.3mf",
+      "public": "assets/downloads/double-take-frames-everything-else-v5.0.0.project.3mf",
+      "sha256": "6fc4a5010d3a532d4f28455f1e14e508f6fdacc8624e1f387b95dc6eb7a2b464"
+    },
+    {
+      "id": "water-captive-bottle-frame-and-stand-3mf",
+      "type": "3mf-project",
+      "source": "fabrication/canonical/3mf/water-captive-bottle-frame-and-stand-v5.0.0.project.3mf",
+      "public": "assets/downloads/double-take-frames-water-captive-bottle-frame-and-stand-v5.0.0.project.3mf",
+      "sha256": "ecf28382c3c2b15d7f41ccfcf8e8fb99f7c28da137724e7195ba90747f1316e3"
+    },
+    {
+      "id": "water-tall-chimney-frame-and-stand-3mf",
+      "type": "3mf-project",
+      "source": "fabrication/canonical/3mf/water-tall-chimney-frame-and-stand-v5.0.0.project.3mf",
+      "public": "assets/downloads/double-take-frames-water-tall-chimney-frame-and-stand-v5.0.0.project.3mf",
+      "sha256": "cb1c55dcc9e8429134ca9c54c979f52aa3e841b310aa1286b6f953ce65dc8995"
+    },
+    {
+      "id": "water-reservoir-stand-frame-and-stand-3mf",
+      "type": "3mf-project",
+      "source": "fabrication/canonical/3mf/water-reservoir-stand-frame-and-stand-v5.0.0.project.3mf",
+      "public": "assets/downloads/double-take-frames-water-reservoir-stand-frame-and-stand-v5.0.0.project.3mf",
+      "sha256": "3b03184ebf976c4acf5caa3b218a4cfcec7e01c3fd43322117cbe4face711bbb"
+    },
+    {
+      "id": "water-everything-else-3mf",
+      "type": "3mf-project",
+      "source": "fabrication/canonical/3mf/water-everything-else-v5.0.0.project.3mf",
+      "public": "assets/downloads/double-take-frames-water-everything-else-v5.0.0.project.3mf",
+      "sha256": "3ef5d4a902f9fd6960134cd1402b374d67f9b744d10b4098851e308145c0479a"
     },
     {
       "id": "capstans-scad",
       "type": "scad",
-      "source": "cad/source/capstans-v4.0.0.scad",
-      "public": "assets/downloads/double-take-frames-capstans-v4.0.0.scad",
-      "sha256": "76f4e7eae39038bf55d0c0bc486b4c75155f5139597f4a6493f96864847e4721"
+      "source": "cad/source/capstans-v5.0.0.scad",
+      "public": "assets/downloads/double-take-frames-capstans-v5.0.0.scad",
+      "sha256": "b18531736debe3fdc26b46b68f0f3c60d12a6739056d889a0383c4522cabb5d5"
     },
     {
       "id": "clock-string-guide-scad",
       "type": "scad",
-      "source": "cad/source/clock-string-guide-v4.0.0.scad",
-      "public": "assets/downloads/double-take-frames-clock-string-guide-v4.0.0.scad",
-      "sha256": "3e66812bd5b3e6d9112b9cb4131ab9c6ebc3b2c15071823610bf221bb0a4ae07"
+      "source": "cad/source/clock-string-guide-v5.0.0.scad",
+      "public": "assets/downloads/double-take-frames-clock-string-guide-v5.0.0.scad",
+      "sha256": "8eb799d7e0be0820c3e07e58e4df5002e266dcb237d81ee66e448379f8466606"
     },
     {
       "id": "wall-rig-scad",
       "type": "scad",
-      "source": "cad/source/wall-rig-v4.0.0.scad",
-      "public": "assets/downloads/double-take-frames-wall-rig-v4.0.0.scad",
-      "sha256": "7b32a445fcc32986a00ba0923e1543fb5e6112729f5494a3a0a9e955817f3245"
+      "source": "cad/source/wall-rig-v5.0.0.scad",
+      "public": "assets/downloads/double-take-frames-wall-rig-v5.0.0.scad",
+      "sha256": "bff7f2eefde589070170a8a143607e16982797bb93e8ee4ed24c111ec4a46258"
     },
     {
       "id": "frame-stand-scad",
       "type": "scad",
-      "source": "cad/source/frame-stand-v4.0.0.scad",
-      "public": "assets/downloads/double-take-frames-frame-stand-v4.0.0.scad",
-      "sha256": "0833aad3256471f2229659211d3ba113d3fce1255509cd820f2012a1c809b58b"
+      "source": "cad/source/frame-stand-v5.0.0.scad",
+      "public": "assets/downloads/double-take-frames-frame-stand-v5.0.0.scad",
+      "sha256": "bdebebcd89e226695d2a3923b4048f43f8ee68ddeee52ce019035b6a4c31ae22"
     },
     {
       "id": "latch-scad",
       "type": "scad",
-      "source": "cad/source/latch-v4.0.0.scad",
-      "public": "assets/downloads/double-take-frames-latch-v4.0.0.scad",
-      "sha256": "e186562471830e3bdabdd1282235c179179f4f29a0a57cf08e4023888db2efc4"
+      "source": "cad/source/latch-v5.0.0.scad",
+      "public": "assets/downloads/double-take-frames-latch-v5.0.0.scad",
+      "sha256": "92238cf551fac3f3d63bc18c4ac64e03f4821f1945e2a8b09cfafdeab6971c69"
     },
     {
       "id": "main-frame-scad",
       "type": "scad",
-      "source": "cad/source/main-frame-v4.0.0.scad",
-      "public": "assets/downloads/double-take-frames-main-frame-v4.0.0.scad",
-      "sha256": "f814dfd804073bbc82cbc182377956965531a24be5f96d1e76f5a2a4dba21375"
+      "source": "cad/source/main-frame-v5.0.0.scad",
+      "public": "assets/downloads/double-take-frames-main-frame-v5.0.0.scad",
+      "sha256": "d40f5ddfe7042bd5eaff97c692c2b44b2d2afc5978de4c30fc6d5f7901b659cb"
     },
     {
       "id": "roller-scad",
       "type": "scad",
-      "source": "cad/source/roller-v4.0.0.scad",
-      "public": "assets/downloads/double-take-frames-roller-v4.0.0.scad",
-      "sha256": "cdc9ec09eb83ba88dbda843622d90c2388285d8f0246a5432370eaf289e8456e"
+      "source": "cad/source/roller-v5.0.0.scad",
+      "public": "assets/downloads/double-take-frames-roller-v5.0.0.scad",
+      "sha256": "5830a98f62c19fdce56de7786169f2cd2e77cac3d020c52570aad41a0d677515"
     },
     {
       "id": "release-notes",
       "type": "release-notes",
       "source": "release/RELEASE_NOTES.txt",
-      "public": "assets/downloads/double-take-frames-v4.0.0-release-notes.txt",
-      "sha256": "77ddcf5543d7c5810fb2830673cbb5eb8c08c4528d0d7081e9fb19aa06cf09a4"
+      "public": "assets/downloads/double-take-frames-v5.0.0-release-notes.txt",
+      "sha256": "eced0939dde7719ea96c9e1b3488425f843002da3f5279c8c771a87efecbaeb5"
     }
   ]
 }

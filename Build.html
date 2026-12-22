@@ -27,6 +27,12 @@
   display:block; width:100%; aspect-ratio:4/3; object-fit:contain;
   margin-bottom:12px; background:#f6f6f6; border-radius:6px;
 }
+[data-water-print-variant][hidden],
+[data-legacy-sourcing][hidden],
+[data-current-sourcing][hidden],
+#build-hardware[hidden] { display: none !important; }
+.water-print-downloads { margin-top: 28px; }
+.water-print-downloads h3 { margin-bottom: 0; }
 </style>
 <section class="section page-intro page-intro-build">
   <div class="assembly-intro-heading">
@@ -44,13 +50,13 @@
 
 <div data-build-family="clock">
   <section class="section plans-section" id="plans">
-    <div class="eyebrow">Clock version</div>
+    <div class="eyebrow" data-clock-version-heading>Clock version</div>
     <h2 class="plans-heading">Print the parts…</h2>
     <div class="build-steps">
       <article class="build-step build-step-print" id="build-print">
         <p class="build-step-text">Download both ready-to-print 3MF files. They use different nozzle sizes.</p>
-        <h3 class="plans-downloads-heading">Ready-to-print files</h3>
-        <div class="downloads-list" id="downloadsList"><?!= renderInitialDownloadsHtml() ?></div>
+        <h3 class="plans-downloads-heading">Ready-to-print Clock files</h3>
+        <div class="downloads-list" id="downloadsList"><?!= renderInitialDownloadsHtml('clock') ?></div>
         <p class="print-cleanup-tools"><strong>Cleanup tools:</strong> Pliers and small angled flush cutters.</p>
       </article>
     </div>
@@ -63,9 +69,14 @@
       <p class="section-copy parts-intro">Purchase all the non-3D-printed parts and materials needed for one frame in a single convenient bundle.</p>
       <a class="button parts-bundle-link" href="<?= sitePageUrl('kits', 'kits') ?>" data-offering-id="maker">Go to Hardware Bundle</a>
     </div>
-    <details class="parts-source-section parts-source-disclosure">
+    <details class="parts-source-section parts-source-disclosure" id="clock-sourcing">
       <summary class="parts-source-heading">Source the hardware yourself</summary>
-      <div class="parts-source-body"><p class="section-copy parts-source-intro">Use these dimensions and compatibility notes if you want to assemble your own material set.</p><div class="parts-table" id="partsTable"></div></div>
+      <div class="parts-source-body">
+        <p class="section-copy parts-source-intro">Use these dimensions and compatibility notes if you want to assemble your own material set.</p>
+        <p class="fine-print" data-legacy-sourcing hidden><strong>Hardware for the previous 4.0.0 zipper version.</strong> <a href="<?= sitePageUrl('assembly', '', 'family=clock&mechanism=zipper') ?>">View its assembly instructions.</a> <a href="<?= sitePageUrl('build', 'parts', 'family=clock') ?>">View the current Clock hardware list.</a></p>
+        <p class="fine-print" data-current-sourcing><a href="<?= sitePageUrl('build', 'parts', 'family=clock&mechanism=zipper') ?>">Hardware list for the previous 4.0.0 zipper version</a></p>
+        <div class="parts-table" id="partsTable"></div>
+      </div>
     </details>
     <p class="fine-print parts-note" id="partsNote"></p>
   </section>
@@ -74,7 +85,7 @@
     <div class="eyebrow">Next</div>
     <h2>Prepare and assemble</h2>
     <p class="section-copy">Use the illustrated guide to get the images and parts ready, then put everything together.</p>
-    <a class="button" href="<?= sitePageUrl('assembly', '', 'family=clock&mechanism=zipper') ?>">Open Clock instructions</a>
+    <a class="button" data-clock-instructions-link href="<?= sitePageUrl('assembly', '', 'family=clock') ?>">Open Clock instructions</a>
   </section>
 </div>
 
@@ -86,7 +97,12 @@
       <a class="water-build-variant" data-water-build-variant="tall-chimney" href="<?= sitePageUrl('build', '', 'family=water&variant=tall-chimney') ?>"><img class="water-build-thumb" src="/assets/visual-review/home-water/water-built-in-chamber.png" alt="Rear view of frame with integrated water chamber" loading="lazy"><strong>Built-in water chamber</strong><small>A chamber inside the frame has a silicone plug.</small></a>
       <a class="water-build-variant" data-water-build-variant="reservoir-stand" href="<?= sitePageUrl('build', '', 'family=water&variant=reservoir-stand') ?>"><img class="water-build-thumb" src="/assets/visual-review/home-water/water-hidden-reservoir.png" alt="Rear view of frame with hidden reservoir in stand" loading="lazy"><strong>Hidden reservoir in the stand</strong><small>A capped opening at the back is used to fill it.</small></a>
     </div>
-    <div class="preview-release-banner"><strong>Water print files coming soon</strong><p>Each variant will have a frame-and-stand project and a shared Water parts project.</p></div>
+    <div class="water-print-downloads">
+      <h3 class="plans-downloads-heading">Ready-to-print Water files</h3>
+      <p class="section-copy">Download the frame-and-stand project for your selected water supply and the shared Water parts project. They use different nozzle sizes.</p>
+      <div class="downloads-list" id="waterDownloadsList"><?!= renderInitialDownloadsHtml('water') ?></div>
+      <p class="print-cleanup-tools"><strong>Cleanup tools:</strong> Pliers and small angled flush cutters.</p>
+    </div>
   </section>
 
   <section class="section water-materials-section" id="water-materials">
@@ -94,10 +110,17 @@
     <div class="water-materials-grid">
       <article><h3>Plant-watering wick</h3><p>Carries water from the selected supply to the release area.</p></article>
       <article><h3>Dissolving thread (PVA)</h3><p>Forms the water-sensitive link that holds the loaded latch.</p></article>
-      <article><h3>Wet latch and wall rig</h3><p>The printed Water wall rig and latch fit the dissolving-thread release.</p></article>
+      <article><h3>Water latch and wall rig</h3><p>The printed Water wall rig and latch fit the dissolving-thread release.</p></article>
       <article><h3>Water supply</h3><p>Choose the side bottle, a silicone plug for the built-in chamber, or the cap for the reservoir stand.</p></article>
     </div>
-    <p class="fine-print">Shopping list with sizes and quantities coming soon.</p>
+    <details class="parts-source-section parts-source-disclosure" id="water-sourcing">
+      <summary class="parts-source-heading">Source the hardware yourself</summary>
+      <div class="parts-source-body">
+        <p class="section-copy parts-source-intro">Use these dimensions and compatibility notes for your selected water supply.</p>
+        <div class="parts-table" id="waterPartsTable"></div>
+      </div>
+    </details>
+    <p class="fine-print parts-note" id="waterPartsNote"></p>
   </section>
 
   <section class="section self-print-next water-build-next">

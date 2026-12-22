@@ -5,6 +5,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const output = path.join(root, "dist");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const designRelease = JSON.parse(read("release/current.json"));
 const turnstileSiteKey = process.env.TURNSTILE_SITE_KEY || "0x4AAAAAAED54nDkAZ3duJOu";
 const stripeCheckoutEnabled = String(process.env.STRIPE_CHECKOUT_ENABLED || "").toLowerCase() === "true";
 const requestedStripeCheckoutMode = String(process.env.STRIPE_CHECKOUT_MODE || "").toLowerCase();
@@ -80,7 +81,7 @@ const galleryItems = [
   {
     "title": "Sick bird",
     "revealTitle": "Nursed to health",
-    "description": "Designed for the water-triggered frame — coming soon.",
+    "description": "Designed for the water-triggered frame.",
     "cover": "/assets/water/wounded-bird-cover.webp",
     "reveal": "/assets/water/wounded-bird-reveal.webp",
     "originalCover": "https://drive.google.com/thumbnail?id=1-cmiGmK-QqsHtnNfZBT0UYDgs5ozt3GE&sz=w1000",
@@ -98,7 +99,7 @@ const galleryItems = [
   {
     "title": "Not where you stay",
     "revealTitle": "Bloom anyway",
-    "description": "Designed for the water-triggered frame — coming soon.",
+    "description": "Designed for the water-triggered frame.",
     "cover": "/assets/visual-review/home-water/bloom-anyway-cover.jpg",
     "reveal": "/assets/visual-review/home-water/bloom-anyway-reveal.jpg",
     "originalCover": "https://drive.google.com/thumbnail?id=1NPvr5G_rS8jFn0Y_N8QvFFF_bFO_-D8r&sz=w1000",
@@ -261,6 +262,7 @@ const versionedSourceFiles = new Set([
   "Config.html",
   "CheckoutSuccessClient.html",
   "WaterDemo.html",
+  "release/current.json",
   ...Object.values(routes).flatMap((route) => [route.template, route.config, ...route.clients].filter(Boolean))
 ]);
 const fallbackAssetHash = crypto.createHash("sha256");
@@ -304,15 +306,15 @@ function galleryMarkup() {
   )).join("");
 }
 
-function downloadsMarkup() {
-  const release = JSON.parse(read("release/current.json"));
+function downloadsMarkup(family) {
+  const release = designRelease;
   const downloads = release.artifacts.map((artifact) => ({
     ...artifact,
     file: path.basename(artifact.public)
   }));
 
   const rows = downloads.map((download) => {
-    const source = path.join(root, "assets", "downloads", download.file);
+    const source = path.join(root, download.public);
     if (!fs.existsSync(source)) throw new Error(`Missing download asset: ${download.file}`);
     const bytes = fs.statSync(source).size;
     const size = bytes < 1024
@@ -323,22 +325,36 @@ function downloadsMarkup() {
     const href = `/assets/downloads/${encodeURIComponent(download.file)}`;
     const primaryClass = download.type === "3mf-project" ? " download-row-primary" : "";
     const displayName = download.type === "3mf-project"
-      ? (download.id === "frame-and-stand-3mf" ? "Frame and Stand" : "Everything Else")
+      ? download.name.replace(" v" + release.version + ".project.3mf", "")
       : download.name;
     const displayMeta = download.type === "3mf-project"
-      ? download.meta.replace(`release ${release.version} · `, "")
+      ? `${download.meta.replace(`release ${release.version} · `, "")} · v${release.version}`
       : `${download.meta} · ${size}`;
     const plateThumbs = {
       "frame-and-stand-3mf": "frame-and-stand-plate_1.png",
       "everything-else-3mf": "everything-else-plate_1.png"
     };
-    const thumbnail = release.version === "4.0.0" && plateThumbs[download.id]
-      ? `<img class="print-plate-preview" src="/assets/visual-review/print/${plateThumbs[download.id]}" alt="Prepared ${displayName.toLowerCase()} print plate for version 4.0.0" width="122" height="110">`
+    const thumbnailPath = download.thumbnail || (release.version === "4.0.0" && plateThumbs[download.id]
+      ? "assets/visual-review/print/" + plateThumbs[download.id]
+      : "");
+    if (thumbnailPath && !fs.existsSync(path.join(root, thumbnailPath))) {
+      throw new Error(`Missing print plate image: ${thumbnailPath}`);
+    }
+    const thumbnail = thumbnailPath
+      ? `<img class="print-plate-preview" src="/${thumbnailPath}" alt="Prepared ${displayName.toLowerCase()} print plate for version ${release.version}" width="122" height="110">`
       : "";
-    const row = `<a class="download-row${primaryClass}" download href="${href}">${thumbnail}<span class="download-name">${displayName}</span><span class="download-meta">${displayMeta}</span><span class="download-action" aria-hidden="true">Download</span></a>`;
+    const variant = download.family === "water" && download.variant
+      ? ` data-water-print-variant="${download.variant}"${download.variant === "tall-chimney" ? "" : " hidden"}`
+      : "";
+    const row = `<a class="download-row${primaryClass}"${variant} download href="${href}">${thumbnail}<span class="download-name">${displayName}</span><span class="download-meta">${displayMeta}</span><span class="download-action" aria-hidden="true">Download</span></a>`;
     return { ...download, markup: row };
   });
-  const printFiles = rows.filter((download) => download.type === "3mf-project");
+  const printFiles = rows.filter((download) => download.type === "3mf-project" && (download.family || "clock") === family);
+  if (family === "water") {
+    return printFiles.length
+      ? printFiles.map((download) => download.markup).join("")
+      : '<div class="preview-release-banner"><strong>Water print files coming soon</strong></div>';
+  }
   const sourceFiles = rows.filter((download) => download.type === "scad");
   const releaseNotesFile = path.basename(release.releaseNotesPublic);
   const releaseNotesPath = path.join(root, release.releaseNotesPublic);
@@ -357,7 +373,7 @@ function transformTemplate(page) {
   let markup = read(routes[page].template)
     .replace(/<\?!=\s*include\('([^']+)'\)\s*;?\s*\?>/g, (_, partial) => read(`${partial}.html`))
     .replace(/<\?!=\s*renderInitialGalleryHtml\(\)\s*\?>/g, galleryMarkup())
-    .replace(/<\?!=\s*renderInitialDownloadsHtml\(\)\s*\?>/g, downloadsMarkup())
+    .replace(/<\?!=\s*renderInitialDownloadsHtml\('(clock|water)'\)\s*\?>/g, (_, family) => downloadsMarkup(family))
     .replace(/<\?!=\s*ScriptApp\.getService\(\)\.getUrl\(\)\s*\?>\?page=make5x7/g, "/make-5x7/")
     .replace(/<\?=\s*sitePageUrl\('([^']+)'(?:,\s*'([^']*)')?(?:,\s*'([^']*)')?\)\s*\?>/g, (_, target, hash, query) => routeHref(target, hash, query))
     .replace(/<\?!=\s*tierSectionIcon\('([^']+)'\)\s*\?>/g, (_, name) => icons[name] || "");
@@ -388,6 +404,8 @@ function transformClientBundle(page) {
   const route = routes[page];
   let scripts = [
     `window.PAGE_KEY=${JSON.stringify(page)};`,
+    `window.CLOCK_PRINT_MECHANISM=${JSON.stringify(designRelease.clockMechanism || "zipper")};`,
+    `window.DESIGN_RELEASE_VERSION=${JSON.stringify(designRelease.version)};`,
     `window.STRIPE_CHECKOUT_MODE=${JSON.stringify(stripeCheckoutMode)};`,
     `window.INITIAL_GALLERY_ITEMS=${JSON.stringify(page === "home" ? galleryItems : [])};`,
     "window.INITIAL_TIER=\"\";",

@@ -7,7 +7,7 @@ SITE_CONTENT.sections.plans = {
     triggerLabel: "View the support-removal guide",
     modalEyebrow: "SELF-PRINTED PARTS ONLY",
     modalHeading: "Support-removal guide",
-    modalText: "Ready-to-Assemble parts arrive cleaned, and the weight-carriage lid arrives glued.",
+    modalText: "Ready-to-Assemble parts arrive cleaned. Remove the marked supports from self-printed frames before assembly.",
     imageUrl: "https://cdn.jsdelivr.net/gh/dvzdan/frames-site@main/assets/support-removal/support-removal-guide-v3.png",
     imageAlt: "Rear view of the printed frame showing upper supports removed with pliers, lower supports removed with flush cutters, and the five window-edge connections that must be cut cleanly.",
     fullSizeLabel: "Open full-size image",
@@ -27,4 +27,118 @@ SITE_CONTENT.sections.parts = {
   quantityLabel: "Quantity",
   productLabel: "Product",
   items: []
+};
+
+const commonBradPin = {
+  item: "Brad Pin",
+  product: "Small split-leg paper fastener (brad)",
+  quantity: "1",
+  note: "The closed legs must fit through the wheel weight’s clip eyelet and the hole in the Cover Image. Spread the legs sideways to secure the image."
+};
+
+const commonMountingPutty = {
+  item: "Mounting Putty",
+  product: "Standard reusable mounting putty",
+  quantity: "A small amount",
+  note: "Use a tiny sliver at any loose fixed mounting point."
+};
+
+SITE_CONTENT.sections.clockParts = {
+  omitItems: ["Zipper", "Mounting Putty"],
+  items: [
+    {
+      item: "Thread Guide Clip",
+      product: "AMYSPORTS size #0 Duo-Lock snap, 26 lb, approximately 13 mm long (bare snap)",
+      url: "https://www.amazon.com/s?k=AMYSPORTS+size+0+26lb+duo+lock+snap",
+      quantity: "1",
+      note: "Choose the size #0 snap without a swivel. This is the clip the new Clock holder was designed around."
+    },
+    {
+      item: "AA Battery",
+      product: "1.5 V AA alkaline battery",
+      quantity: "1",
+      note: "For the reference quartz clock movement."
+    },
+    commonBradPin,
+    commonMountingPutty
+  ],
+  note: "These materials match the current Clock release with its printed slider. Use the previous zipper hardware list for a 4.0.0 build."
+};
+
+SITE_CONTENT.sections.waterParts = {
+  sharedItems: ["Cover Image Material", "Reveal Image Material", "Clear PET Sheet", "Backing Board", "Weight", "UHMW Tape"],
+  items: [
+    commonBradPin,
+    commonMountingPutty,
+    {
+      item: "Dissolving Thread (PVA)",
+      product: "Thin water-soluble PVA thread",
+      quantity: "One continuous length, with extra for wrapping and tying",
+      note: "Choose a thread that holds the loaded latch when dry and dissolves when wetted. Test your chosen thread before loading the frame."
+    },
+    {
+      item: "Paper Towel",
+      product: "Ordinary absorbent paper towel",
+      quantity: "1 small piece",
+      note: "Place at the bottom of the frame to catch stray drips, clear of moving parts and the water supply."
+    }
+  ],
+  variants: {
+    "captive-bottle": [
+      {
+        item: "Plant-watering Wick",
+        product: "Soft capillary cotton or plant-watering cord, nominally 5 mm diameter",
+        quantity: "1 piece; start with about 15–20 cm and trim to fit",
+        note: "Leave enough length to reach into the bottle, pass through the guide hoop, and wrap around the dissolving thread in the basin."
+      },
+      {
+        item: "Side Bottle",
+        product: "Small flexible bottle, approximately 23 mm body diameter",
+        quantity: "1",
+        note: "The holder has a 23.6 mm bore. Choose a bottle with an opening wide enough to admit the wick."
+      },
+      {
+        item: "Needle Threader",
+        product: "Standard wire-loop sewing needle threader",
+        quantity: "1",
+        note: "Use it to pull the dissolving thread through the 2.4 mm hole in the basin floor."
+      }
+    ],
+    "tall-chimney": [
+      {
+        item: "Plant-watering Wick",
+        product: "Soft capillary cotton or plant-watering cord, nominally 5 mm diameter",
+        quantity: "1 piece; start with about 15–20 cm and trim to fit",
+        note: "Route through the upper chamber opening (6.4 × 5.0 mm). Leave one end reaching the water and the exposed end long enough to wrap the dissolving thread."
+      },
+      {
+        item: "Silicone Drain Plug",
+        product: "uxcell snap-lock silicone plug for 5–5.5 mm holes; 5.2 mm stem, 9.8 mm head, 7 mm overall height",
+        url: "https://www.amazon.com/dp/B0D5MN2M6Y",
+        quantity: "1",
+        note: "Use the plug with the 2 mm locking groove that seats in the recessed drain socket."
+      },
+      {
+        item: "Filling Bottle",
+        product: "Small squeeze bottle with narrow dispensing tip",
+        quantity: "1 (helpful for filling)",
+        note: "Use the tip to add water through the chamber’s fill opening."
+      }
+    ],
+    "reservoir-stand": [
+      {
+        item: "Plant-watering Wick",
+        product: "Soft capillary cotton or plant-watering cord; roughly 3–5 mm is a starting size, and the floor opening is 9 mm",
+        quantity: "1 piece; start with about 15–20 cm and trim to fit",
+        note: "Make sure it moves freely through the opening, reaches the reservoir beneath the frame, and wraps around the dissolving thread at the low hitch."
+      },
+      {
+        item: "Filling Bottle",
+        product: "Small squeeze bottle with narrow dispensing tip",
+        quantity: "1 (helpful for filling)",
+        note: "Add water through the capped fill well at the back of the printed reservoir stand."
+      }
+    ]
+  },
+  note: "The wick lengths are starting lengths; trim after routing. Choose the hardware for your selected Water supply."
 };

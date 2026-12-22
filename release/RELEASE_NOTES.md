@@ -3,6 +3,19 @@
 Only the current design files are publicly downloadable. This history explains
 what changed between releases.
 
+## 5.0.0 - 2026-12-21
+
+The current Clock slider mechanism and three Water configurations in one coordinated design release.
+
+- Replaced the Clock zipper release with the printed Release Slider, matching domed wall rig and latch, and the upper Thread Guide Clip.
+- Restored the full-width, side-loading Clock String Guide with two removable passage supports.
+- Increased acrylic lateral clearance to 0.75 mm per side for Clock and all three Water configurations.
+- Added ready-to-print Water frame-and-stand projects for the side bottle, built-in water chamber, and hidden reservoir stand. The reservoir cap is a separate print object and the stand and cap have supports disabled.
+- Added one shared Water parts project containing the Water wall rig, Water latch, and roller.
+- Retained matching nozzle profiles, plate layouts, and support settings for the current prepared projects.
+
+Use the frame-and-stand project and the corresponding shared parts project from release 5.0.0. The Clock slider mechanism has a changed assembly interface; instructions for the previous 4.0.0 zipper release remain available.
+
 ## 4.0.0 - 2026-11-15
 
 Current removable-roof dry cassette and simplified mechanism release.

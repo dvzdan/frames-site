@@ -355,6 +355,10 @@ function applyAssemblyFamily() {
   const frameInventoryImage = document.querySelector("[data-inventory-frame-image]");
   if (family === "clock" && clockMechanism === "zipper") {
     frameInventoryImage.src = "/assets/visual-review/inventory/frame-legacy.png";
+    const hardwareLink = document.querySelector("[data-assembly-build-link]");
+    hardwareLink.href = sitePageHref("build", "parts", "family=clock&mechanism=zipper");
+    hardwareLink.querySelector("strong").textContent = "Source the hardware";
+    hardwareLink.querySelector("small").textContent = "4.0.0 zipper version";
   }
   if (family !== "water") return;
 
@@ -390,7 +394,7 @@ function applyAssemblyFamily() {
   const buildLink = document.querySelector("[data-assembly-build-link]");
   buildLink.href = sitePageHref("build", "", "family=water&variant=" + variant);
   buildLink.querySelector("strong").textContent = "Water print files";
-  buildLink.querySelector("small").textContent = "Coming soon";
+  buildLink.querySelector("small").textContent = "3D print files";
 }
 
 function startAssemblyPage() {

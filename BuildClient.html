@@ -9,10 +9,9 @@ function hydrateBuildCopy() {
   });
 }
 
-function populateBuildParts() {
-  const parts = SITE_CONTENT.sections.parts || {};
-  const table = document.getElementById("partsTable");
-  const note = document.getElementById("partsNote");
+function populateBuildParts(tableId, noteId, parts) {
+  const table = document.getElementById(tableId);
+  const note = document.getElementById(noteId);
   if (!table) return;
   table.innerHTML = "";
 
@@ -59,15 +58,57 @@ function applyBuildFamily() {
   }
   markCassetteSelection("[data-family-option]", "familyOption", family);
   markCassetteSelection("[data-water-build-variant]", "waterBuildVariant", variant);
+  for (const row of document.querySelectorAll("[data-water-print-variant]")) {
+    row.hidden = row.dataset.waterPrintVariant !== variant;
+  }
   const instructionsLink = document.querySelector("[data-water-instructions-link]");
   instructionsLink.href = sitePageHref("assembly", "", "family=water&variant=" + variant);
-  return family;
+  const legacyClock = new URLSearchParams(window.location.search).get("mechanism") === "zipper";
+  const mechanismLabel = window.CLOCK_PRINT_MECHANISM === "slider" ? "slider release" : "zipper release";
+  document.querySelector("[data-clock-version-heading]").textContent = "Clock " + window.DESIGN_RELEASE_VERSION + " · " + mechanismLabel;
+  document.querySelector("[data-clock-instructions-link]").href = sitePageHref(
+    "assembly", "", "family=clock" + (window.CLOCK_PRINT_MECHANISM === "zipper" ? "&mechanism=zipper" : "")
+  );
+  document.querySelector("[data-legacy-sourcing]").hidden = !legacyClock;
+  document.querySelector("[data-current-sourcing]").hidden = legacyClock || window.CLOCK_PRINT_MECHANISM === "zipper";
+  if (legacyClock) document.getElementById("clock-sourcing").open = true;
+  document.getElementById("build-hardware").hidden = legacyClock && window.CLOCK_PRINT_MECHANISM === "slider";
+  const advanced = document.querySelector(".download-advanced-group");
+  const waterDownloads = document.getElementById("waterDownloadsList");
+  if (family === "water" && advanced && waterDownloads.querySelector(".download-row-primary")) {
+    waterDownloads.appendChild(advanced);
+  }
+  return { family, variant, legacyClock };
 }
 
 function startBuildPage() {
-  const family = applyBuildFamily();
+  const { family, variant, legacyClock } = applyBuildFamily();
   hydrateBuildCopy();
-  if (family === "clock") populateBuildParts();
+  const shared = SITE_CONTENT.sections.parts || {};
+  if (family === "clock") {
+    const current = SITE_CONTENT.sections.clockParts || {};
+    const currentItems = current.items || [];
+    const replacedItems = new Set([...(current.omitItems || []), ...currentItems.map(item => item.item || item.name)]);
+    const parts = legacyClock || window.CLOCK_PRINT_MECHANISM === "zipper" ? shared : {
+      ...shared,
+      ...current,
+      items: [
+        ...(shared.items || []).filter(item => !replacedItems.has(item.item || item.name)),
+        ...currentItems
+      ]
+    };
+    populateBuildParts("partsTable", "partsNote", parts);
+  } else {
+    const water = SITE_CONTENT.sections.waterParts || {};
+    populateBuildParts("waterPartsTable", "waterPartsNote", {
+      ...water,
+      items: [
+        ...(shared.items || []).filter(item => (water.sharedItems || []).includes(item.item || item.name)),
+        ...(water.items || []),
+        ...(water.variants?.[variant] || [])
+      ]
+    });
+  }
   bindTermHelp();
   bindSupportGuideModal();
 }

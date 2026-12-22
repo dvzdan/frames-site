@@ -1,6 +1,6 @@
 # Current project state
 
-Updated: 2026-12-12
+Updated: 2026-12-21
 
 This is the short briefing for a completely new chat. `AGENTS.md` defines how
 to work; this file records what is currently true. Confirm it against the
@@ -13,7 +13,7 @@ working tree before making changes.
 - Apps Script and Google backend: `C:\Users\zack and lil\frames-site`
 - Canonical CAD source: `cad/source/` in the public website worktree
 - Public CAD downloads: generated copies under `assets/downloads/`
-- Current public design release: `4.0.0`, governed by Semantic Versioning 2.0.0
+- Current public design release: `5.0.0`, governed by Semantic Versioning 2.0.0
 - Release policy and machine record: `release/POLICY.md` and `release/current.json`
 - Heavy recordings, renders, meshes, and intermediates: `D:`
 - Superseded release working copies: `D:\\Double Take Frames\\Superseded\\<version>`
@@ -35,55 +35,38 @@ working tree before making changes.
 
 ## Current canonical design release
 
-- Release `4.0.0` is the complete Canonical design set and a coordinated
-  replacement for 3.x printed parts.
-- The canonical main frame is the promoted removable-roof source saved as
-  `dry = true`, `wet = false`, and `chimney = false`. No wet-variant STL is
-  included in the public prepared projects.
-- The canonical clock/string guide is the compact stationary-collar design
-  with its side-loading thread slit and full beak; the obsolete long pressure
-  bar is not part of the release.
-- The canonical wall rig and latch are saved in their standard dry conditions:
-  `wet = false` and `wet_latch = false`. The frame stand is saved with
-  `reservoir = false`.
-- The two public prepared Bambu Studio projects are
-  `fabrication/canonical/3mf/frame-and-stand-v4.0.0.project.3mf` and
-  `fabrication/canonical/3mf/everything-else-v4.0.0.project.3mf`.
-- Frame and Stand retains its 0.6 mm-nozzle profile, support enforcers,
-  placements, and four wall loops. Everything Else retains the wall-rig
-  support enforcer and the capstans' prepared support settings.
-- Capstan and roller geometry is carried forward under the 4.0.0 release
-  number. Standalone wall-rig, latch, and roller manufacturing projects remain
-  local canonical sources rather than separate public downloads.
+- Release `5.0.0` contains the revised Clock slider mechanism and all three Water
+  configurations. The older 4.0.0 Clock zipper assembly guide remains online.
+- The local canonical main frame defaults to `dry=true`, `wet=false`, and
+  `chimney=false`. The Water print configurations use the approved combined
+  dry/wet settings and preserve their established Water thread-routing features.
+- The Clock frame has the new Duo-Lock clip holder and 0.75 mm lateral acrylic
+  clearance per side. The same acrylic clearance is used for all Water frames.
+- Clock uses the domed release rig, slider, revised dry latch, and full-width
+  side-loading Clock String Guide. The guide has two small breakaway supports
+  that are cleared with spare fishing line before assembly.
+- Water uses the wet wall rig and eyelet latch, a common parts plate, and one
+  of three frame-and-stand projects. The hidden reservoir project includes a
+  separate cap and disables support generation on the stand and cap.
+- All six prepared projects retain their appropriate printer settings. Frame
+  projects use X2D 0.6 mm, 0.30 mm layers, and four wall loops. Parts projects
+  use A1 0.4 mm, 0.20 mm layers, and manual supports.
+- See `release/current.json` for the current public download names. The legacy
+  version is retained in Git release history.
 
 ## Pending canon
 
-- The 2026-11-15 dry candidates were promoted into release `4.0.0`.
-- Wet, chimney, and reservoir alternatives remain source-controlled options
-  inside the canonical SCAD files but are not current prepared release meshes.
+- Experimental PVA-filament trigger and other exploratory mechanisms remain
+  separate from the three dissolving-thread Water configurations.
 
-## Working instruction update
+## Assembly instruction status
 
-- The Clock assembly preview uses the locally approved dry frame with the Duo-Lock
-  clip holder, domed release rig and slider, and revised dry latch with its lowered
-  pen wall and pivot-side bump. The side-loading full-seatbelt Clock String Guide
-  is the intended guide from local Pending Canon.
-- The user approved both consecutive Clock slider-threading panels on 2026-12-19:
-  `05-threading/01-tie-fishing-line-to-slider.png` and
-  `05-threading/01a-wrap-string-around-slider-hitches.png`. Include both in
-  the next instructions publication. Embedded captions are represented by image
-  alt text, with separate visible text only for additional notes or uncaptained
-  illustrations.
-- Publish the revised Clock instructions as the slider-version preview with a
-  visible new-print-files-coming-soon note. Keep the previous 4.0.0 zipper guide,
-  matching parts list, and link from the existing print-file page available.
-- The published design release remains 4.0.0. Its downloads and release records
-  predate the locally approved slider and clip. Reconcile the canonical source,
-  explicitly promote the full-width guide if approved, and complete a coordinated
-  design release before replacing the existing print files or their compatibility
-  instructions.
-- Water panels keep their earlier shared geometry. General mechanism explanations
-  and demonstration videos remain intentionally unchanged.
+- Clock defaults to the current Release Slider guide. The 4.0.0 zipper
+  guide and its matching sourcing list are accessible for earlier builds.
+- Complete Water assembly instructions cover all three configurations.
+- The Clock tips include hover/tap illustration references, support-flossing,
+  guide-clip retention, and conditional mounting-putty advice.
+- Existing demonstrations may show earlier mechanisms as intended.
 
 ## Current weight system
 
@@ -99,24 +82,17 @@ working tree before making changes.
 
 ## Website and assembly status
 
-- The homepage introduces the clock demo first. The Just add water section shows the injured bird and its reveal, links to the Water demo, and identifies water kits as coming soon. The three water supply designs are one click deeper at /water/#water-variants. Complete Water assembly instructions cover all three configurations. Water print files, detailed sourcing, and kits are coming soon.
-- Use frame for the product and frame body for the printed component in customer copy. Clock and Water label the two instruction modes.
-- Clock remains the default for instructions, with the revised slider guide shown
-  first. A link selects the previous 4.0.0 zipper guide. Water links select the matching variant and show the complete setup, including dissolving-thread routing, wick placement, and filling.
-- The previous Clock zipper instructions retain the tape or mounting putty tip
-  to prevent rattling. Slider instructions use the revised printed release mechanism.
-
-- Parts inventory uses simple `Weight` and `Brad Pin` entries; detailed product
-  information belongs in self-sourcing.
-- Existing general/how-it-works video may show the older mechanism. That is
-  intentionally acceptable for now.
-- Weight assembly instructions cover inserting the brad pin, seating the
-  weight, securing the latch, locking it with the zipper, and fastening the
-  cover image with the brad pin sideways like a mustache.
-- The zipper-insertion illustration remains a temporary live asset and may be
-  refined later without blocking the current design release.
-- Clock-string-guide instructions and inventory art reflect the captive guide
-  carried forward into 4.0.0, and the capstan step places the capstan over it.
+- The homepage introduces the Clock demo and Water demo. The Water page shows
+  the three available Water designs.
+- Current ready-to-print downloads are available for Clock and all three Water
+  configurations, with one shared Water parts project. Their assembly guides
+  and sourcing lists accompany the download pages.
+- Water kits are coming soon. Commerce operates in Stripe test mode until a
+  real-payment launch is authorized and verified.
+- Use frame for the product and frame body for the printed component in customer
+  copy. Clock and Water label the two instruction modes.
+- Parts inventory uses simple names such as Weight and Brad Pin; detailed
+  product information belongs in self-sourcing.
 
 ## Working rules
 

@@ -1,21 +1,18 @@
-DOUBLE TAKE FRAMES DESIGN RELEASE 4.0.0
-Released 2026-11-15
+DOUBLE TAKE FRAMES DESIGN RELEASE 5.0.0
+Released 2026-12-21
 
-Current removable-roof dry cassette and simplified mechanism release.
+The current Clock slider mechanism and three Water configurations in one coordinated design release.
 
 CHANGES
-- Promoted the current removable-roof main frame with its dry cassette configuration saved as dry=true, wet=false, and chimney=false; no wet-variant mesh is included in this release.
-- Promoted the simplified stationary-collar clock/string guide, replacing the former long pressure-bar or seatbelt geometry while retaining the side-load thread slit and full beak.
-- Promoted the current dry wall rig and matching latch, and retained the established standard frame stand with reservoir=false.
-- Rebuilt Frame and Stand from the promoted dry meshes while preserving its Bambu Lab A1 0.6 mm prepared profile, support enforcers, placements, and four wall loops.
-- Rebuilt Everything Else with the promoted dry clock/string guide, wall rig, and latch while retaining the roller, both capstans, the wall-rig support enforcer, and the capstans' prepared support settings.
-
+- Replaced the Clock zipper release with the printed Release Slider, matching domed wall rig and latch, and the upper Thread Guide Clip.
+- Restored the full-width, side-loading Clock String Guide with two removable passage supports.
+- Increased acrylic lateral clearance to 0.75 mm per side for Clock and all three Water configurations.
+- Added ready-to-print Water frame-and-stand projects for the side bottle, built-in water chamber, and hidden reservoir stand. The reservoir cap is a separate print object and the stand and cap have supports disabled.
+- Added one shared Water parts project containing the Water wall rig, Water latch, and roller.
+- Retained matching nozzle profiles, plate layouts, and support settings for the current prepared projects.
 
 COMPATIBILITY
-4.0.0 is a coordinated replacement release. Use the Frame and Stand and
-Everything Else prepared projects from this same release. The public projects
-contain only the standard dry variants. The Frame and Stand project uses four
-wall loops.
+Use the frame-and-stand project and the corresponding shared parts project from release 5.0.0. The Clock slider mechanism has a changed assembly interface; instructions for the previous 4.0.0 zipper release remain available.
 
 VERSIONING
 This project follows Semantic Versioning 2.0.0: https://semver.org/

@@ -112,11 +112,27 @@ for (const asset of [
     errors.push("Water demo asset is missing: " + asset);
   }
 }
-if (!assemblyScript.includes("Insert the Release Slider") || !assemblyScript.includes("Install the Thread Guide Clip") || !assembly.includes("Water print files and kits coming soon") || !assemblyScript.includes("Rig the Dissolving Thread") || !assemblyScript.includes("Prepare the Water Supply") || !assemblyScript.includes("Seat the Frame and Fill the Reservoir")) {
+if (!assemblyScript.includes("Insert the Release Slider") || !assemblyScript.includes("Install the Thread Guide Clip") || !assembly.includes("Water kits coming soon") || !assemblyScript.includes("Rig the Dissolving Thread") || !assemblyScript.includes("Prepare the Water Supply") || !assemblyScript.includes("Seat the Frame and Fill the Reservoir")) {
   errors.push("Clock release-slider or clip instructions, or Water instruction status, are missing");
 }
-if (!build.includes("Water print files coming soon") || !kits.includes("Water kits coming soon")) {
-  errors.push("Water availability is unclear");
+const printProjects = release.artifacts.filter(artifact => artifact.type === "3mf-project");
+const clockProjects = printProjects.filter(artifact => (artifact.family || "clock") === "clock");
+const waterProjects = printProjects.filter(artifact => artifact.family === "water");
+const waterVariants = ["captive-bottle", "tall-chimney", "reservoir-stand"];
+if (!kits.includes("Water kits coming soon") || !water.includes("Water kits coming soon")) {
+  errors.push("Water kit availability is unclear");
+}
+if (waterProjects.length) {
+  if (build.includes("Water print files coming soon") || water.includes("Water print files and kits are coming soon.") ||
+      !build.includes('id="waterDownloadsList"') ||
+      waterProjects.filter(artifact => !artifact.variant).length !== 1 ||
+      waterProjects.some(artifact => artifact.variant && !waterVariants.includes(artifact.variant)) ||
+      waterVariants.some(variant => waterProjects.filter(artifact => artifact.variant === variant).length !== 1 ||
+        !build.includes(`data-water-print-variant="${variant}"`))) {
+    errors.push("Water variant download set is incomplete or still marked coming soon");
+  }
+} else if (!build.includes("Water print files coming soon")) {
+  errors.push("Water print availability is unclear");
 }
 if (home.includes("__TURNSTILE_SITE_KEY__") || !home.includes("challenges.cloudflare.com/turnstile")) errors.push("Turnstile is not configured in the home page");
 if (!homeScript.includes('fetch("/api/inquiries"') || !homeScript.includes('fetch("/api/gallery/submit"')) errors.push("Cloudflare form endpoints are not wired to the home page");
@@ -142,12 +158,15 @@ if (
   !build.includes(`Current design release ${release.version}`) ||
   !build.includes(`Release notes — ${release.version}`) ||
   !build.includes('id="self-print-next"') ||
-  (build.match(/class="download-row download-row-primary"/g) || []).length !== 2 ||
+  clockProjects.length !== 2 ||
+  (build.match(/class="download-row download-row-primary"/g) || []).length !== printProjects.length ||
   (build.match(/class="download-advanced-group"/g) || []).length !== 1 ||
   (build.match(/<a class="download-row"[^>]*\.scad/g) || []).length !== expectedSourceCount ||
   !build.includes(`${expectedSourceCount} files for modifying the design`) ||
   !build.includes('Cleanup tools:') ||
-  expectedDownloads.some((name) => !build.includes(name))
+  expectedDownloads.some((name) => !build.includes(name)) ||
+  release.artifacts.some(artifact => !fs.existsSync(path.join(root, artifact.public))) ||
+  !buildScript.includes("window.CLOCK_PRINT_MECHANISM=" + JSON.stringify(release.clockMechanism || "zipper"))
 ) errors.push("Self-Print route or download set is incomplete");
 if (build.includes("minute capstan after printing") || JSON.stringify(release).includes("minute capstan after printing")) errors.push("Obsolete minute-capstan cleanup note remains");
 if (build.includes("gel super glue")) errors.push("Removed super-glue preparation copy remains in Self-Print");
@@ -278,13 +297,14 @@ for (const step of zipperSteps) {
     errors.push("Released zipper instruction panel is missing: " + step.folder + "/" + step.image);
   }
 }
-if (!assembly.includes("Updated print files coming soon.") ||
-    !assembly.includes('href="/assembly/?family=clock&mechanism=zipper"') ||
+if (!assembly.includes('href="/assembly/?family=clock&mechanism=zipper"') ||
     !assembly.includes("View the new slider instructions.") ||
-    !build.includes('href="/assembly/?family=clock&mechanism=zipper"') ||
+    !build.includes('href="/assembly/?family=clock"') ||
+    !build.includes('href="/build/?family=clock&mechanism=zipper#parts"') ||
     !assembly.includes('data-clock-mechanism="zipper"') ||
-    !assembly.includes('data-clock-mechanism="slider"')) {
-  errors.push("Clock instructions need a handoff between updated and released mechanisms");
+    !assembly.includes('data-clock-mechanism="slider"') ||
+    (release.clockMechanism === "slider" && assembly.includes("Updated print files coming soon."))) {
+  errors.push("Clock instructions need a handoff between current and previous mechanisms");
 }
 
 const requiredBackendFiles = [

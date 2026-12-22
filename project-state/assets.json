@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-15",
+  "updated": "2026-12-21",
   "userWorkspace": "C:/Users/zack and lil/Documents/Double Take Frames",
   "workspaceFolders": [
     {
@@ -48,93 +48,93 @@
       "id": "main-frame-scad",
       "tier": "canonical",
       "status": "released",
-      "canonical": "cad/source/main-frame-v4.0.0.scad",
+      "canonical": "cad/source/main-frame-v5.0.0.scad",
       "publicCopies": [
-        "assets/downloads/double-take-frames-main-frame-v4.0.0.scad"
+        "assets/downloads/double-take-frames-main-frame-v5.0.0.scad"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/main-frame-v4.0.0.scad",
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/main-frame-v5.0.0.scad",
       "note": "Promoted from Pending Canon. Saved public configuration: dry=true, wet=false, chimney=false."
     },
     {
       "id": "capstans-scad",
       "tier": "canonical",
       "status": "released",
-      "canonical": "cad/source/capstans-v4.0.0.scad",
+      "canonical": "cad/source/capstans-v5.0.0.scad",
       "publicCopies": [
-        "assets/downloads/double-take-frames-capstans-v4.0.0.scad"
+        "assets/downloads/double-take-frames-capstans-v5.0.0.scad"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/capstans-v4.0.0.scad"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/capstans-v5.0.0.scad"
     },
     {
       "id": "clock-string-guide-scad",
       "tier": "canonical",
       "status": "released",
-      "canonical": "cad/source/clock-string-guide-v4.0.0.scad",
+      "canonical": "cad/source/clock-string-guide-v5.0.0.scad",
       "publicCopies": [
-        "assets/downloads/double-take-frames-clock-string-guide-v4.0.0.scad"
+        "assets/downloads/double-take-frames-clock-string-guide-v5.0.0.scad"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/clock-string-guide-v4.0.0.scad"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/clock-string-guide-v5.0.0.scad"
     },
     {
       "id": "wall-rig-scad",
       "tier": "canonical",
       "status": "released",
-      "canonical": "cad/source/wall-rig-v4.0.0.scad",
+      "canonical": "cad/source/wall-rig-v5.0.0.scad",
       "publicCopies": [
-        "assets/downloads/double-take-frames-wall-rig-v4.0.0.scad"
+        "assets/downloads/double-take-frames-wall-rig-v5.0.0.scad"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/wall-rig-v4.0.0.scad"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/wall-rig-v5.0.0.scad"
     },
     {
       "id": "frame-stand-scad",
       "tier": "canonical",
       "status": "released",
-      "canonical": "cad/source/frame-stand-v4.0.0.scad",
+      "canonical": "cad/source/frame-stand-v5.0.0.scad",
       "publicCopies": [
-        "assets/downloads/double-take-frames-frame-stand-v4.0.0.scad"
+        "assets/downloads/double-take-frames-frame-stand-v5.0.0.scad"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/frame-stand-v4.0.0.scad"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/frame-stand-v5.0.0.scad"
     },
     {
       "id": "latch-scad",
       "tier": "canonical",
       "status": "released",
-      "canonical": "cad/source/latch-v4.0.0.scad",
+      "canonical": "cad/source/latch-v5.0.0.scad",
       "publicCopies": [
-        "assets/downloads/double-take-frames-latch-v4.0.0.scad"
+        "assets/downloads/double-take-frames-latch-v5.0.0.scad"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/latch-v4.0.0.scad"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/latch-v5.0.0.scad"
     },
     {
       "id": "roller-scad",
       "tier": "canonical",
       "status": "released",
-      "canonical": "cad/source/roller-v4.0.0.scad",
+      "canonical": "cad/source/roller-v5.0.0.scad",
       "publicCopies": [
-        "assets/downloads/double-take-frames-roller-v4.0.0.scad"
+        "assets/downloads/double-take-frames-roller-v5.0.0.scad"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/roller-v4.0.0.scad"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/SCAD/roller-v5.0.0.scad"
     },
     {
       "id": "frame-and-stand-3mf",
       "tier": "canonical",
       "status": "released",
-      "canonical": "fabrication/canonical/3mf/frame-and-stand-v4.0.0.project.3mf",
+      "canonical": "fabrication/canonical/3mf/frame-and-stand-v5.0.0.project.3mf",
       "publicCopies": [
-        "assets/downloads/double-take-frames-frame-and-stand-v4.0.0.project.3mf"
+        "assets/downloads/double-take-frames-frame-and-stand-v5.0.0.project.3mf"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/frame-and-stand-v4.0.0.project.3mf",
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/frame-and-stand-v5.0.0.project.3mf",
       "note": "Prepared dry frame/cassette project; the saved process uses four wall loops."
     },
     {
       "id": "everything-else-3mf",
       "tier": "canonical",
       "status": "released",
-      "canonical": "fabrication/canonical/3mf/everything-else-v4.0.0.project.3mf",
+      "canonical": "fabrication/canonical/3mf/everything-else-v5.0.0.project.3mf",
       "publicCopies": [
-        "assets/downloads/double-take-frames-everything-else-v4.0.0.project.3mf"
+        "assets/downloads/double-take-frames-everything-else-v5.0.0.project.3mf"
       ],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/everything-else-v4.0.0.project.3mf"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/everything-else-v5.0.0.project.3mf"
     },
     {
       "id": "capstans-support-source-3mf",
@@ -143,33 +143,33 @@
       "canonical": "fabrication/canonical/3mf/component-sources/capstans-v2.0.4.3mf",
       "publicCopies": [],
       "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/component-sources/capstans-v2.0.4.3mf",
-      "note": "Internal support-painted capstan source carried forward into the 4.0.0 Everything Else project; not a standalone release download."
+      "note": "Internal support-painted capstan source carried forward into the 5.0.0 Everything Else project; not a standalone release download."
     },
     {
       "id": "wall-rig-support-source-3mf",
       "tier": "canonical",
       "status": "retained-component-source",
-      "canonical": "fabrication/canonical/3mf/wall-rig-v4.0.0.3mf",
+      "canonical": "fabrication/canonical/3mf/wall-rig-v5.0.0.3mf",
       "publicCopies": [],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/wall-rig-v4.0.0.3mf",
-      "note": "Canonical wall-rig project retaining the support enforcer used by the 4.0.0 Everything Else project; not a standalone public download."
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/wall-rig-v5.0.0.3mf",
+      "note": "Canonical wall-rig project retaining the support enforcer used by the 5.0.0 Everything Else project; not a standalone public download."
     },
     {
       "id": "latch-source-3mf",
       "tier": "canonical",
       "status": "manufacturing-source",
-      "canonical": "fabrication/canonical/3mf/latch-v4.0.0.3mf",
+      "canonical": "fabrication/canonical/3mf/latch-v5.0.0.3mf",
       "publicCopies": [],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/latch-v4.0.0.3mf",
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/latch-v5.0.0.3mf",
       "note": "Standalone canonical latch project; the public prepared plate includes this part in Everything Else."
     },
     {
       "id": "roller-source-3mf",
       "tier": "canonical",
       "status": "manufacturing-source",
-      "canonical": "fabrication/canonical/3mf/roller-v4.0.0.3mf",
+      "canonical": "fabrication/canonical/3mf/roller-v5.0.0.3mf",
       "publicCopies": [],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/roller-v4.0.0.3mf",
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/roller-v5.0.0.3mf",
       "note": "Standalone canonical roller project; the public prepared plate includes this part in Everything Else."
     },
     {
@@ -185,26 +185,26 @@
       "id": "wall-rig-support-source-stl",
       "tier": "canonical",
       "status": "retained-component-source",
-      "canonical": "fabrication/canonical/stl/wall-rig-v4.0.0.stl",
+      "canonical": "fabrication/canonical/stl/wall-rig-v5.0.0.stl",
       "publicCopies": [],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/wall-rig-v4.0.0.stl",
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/wall-rig-v5.0.0.stl",
       "note": "Canonical wall-rig mesh paired with the retained support-enforcer 3MF."
     },
     {
       "id": "latch-source-stl",
       "tier": "canonical",
       "status": "manufacturing-source",
-      "canonical": "fabrication/canonical/stl/latch-v4.0.0.stl",
+      "canonical": "fabrication/canonical/stl/latch-v5.0.0.stl",
       "publicCopies": [],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/latch-v4.0.0.stl"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/latch-v5.0.0.stl"
     },
     {
       "id": "roller-source-stl",
       "tier": "canonical",
       "status": "manufacturing-source",
-      "canonical": "fabrication/canonical/stl/roller-v4.0.0.stl",
+      "canonical": "fabrication/canonical/stl/roller-v5.0.0.stl",
       "publicCopies": [],
-      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/roller-v4.0.0.stl"
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/roller-v5.0.0.stl"
     },
     {
       "id": "weight-inventory-image",
@@ -224,30 +224,149 @@
       "id": "clock-string-guide-inventory-image",
       "tier": "canonical",
       "status": "live",
-      "canonical": "assets/setup-kit/string-clock-guide-v2.svg",
+      "canonical": "assets/setup-kit/clock-string-guide-seatbelt-v4.1.5.png",
       "publicCopies": []
     },
     {
       "id": "clock-string-guide-insertion-instruction",
       "tier": "canonical",
       "status": "live",
-      "canonical": "assets/instruction images/04-capstan-and-clock/02-insert-clock-string-guide-v5.png",
+      "canonical": "assets/instruction images/04-capstan-and-clock/02-insert-side-loading-clock-string-guide.png",
       "publicCopies": []
     },
     {
       "id": "capstan-over-clock-string-guide-instruction",
       "tier": "canonical",
       "status": "live",
-      "canonical": "assets/instruction images/04-capstan-and-clock/01-place-capstan-over-clock-string-guide-v3.png",
+      "canonical": "assets/instruction images/04-capstan-and-clock/01-place-capstan-over-side-loading-clock-guide.png",
       "publicCopies": []
     },
     {
       "id": "zipper-insertion-instruction",
       "tier": "canonical",
-      "status": "temporary-live",
+      "status": "legacy-instruction",
       "canonical": "assets/instruction images/03-trap-and-weight/02-insert-zipper-into-rig.png",
       "publicCopies": [],
-      "note": "Replacement is in progress; do not treat the crude local SCAD experiment as approved."
+      "note": "Retained in the 4.0.0 zipper assembly guide."
+    },
+    {
+      "id": "water-captive-bottle-frame-and-stand-3mf",
+      "tier": "canonical",
+      "status": "released",
+      "canonical": "fabrication/canonical/3mf/water-captive-bottle-frame-and-stand-v5.0.0.project.3mf",
+      "publicCopies": [
+        "assets/downloads/double-take-frames-water-captive-bottle-frame-and-stand-v5.0.0.project.3mf"
+      ],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/water-captive-bottle-frame-and-stand-v5.0.0.project.3mf"
+    },
+    {
+      "id": "water-tall-chimney-frame-and-stand-3mf",
+      "tier": "canonical",
+      "status": "released",
+      "canonical": "fabrication/canonical/3mf/water-tall-chimney-frame-and-stand-v5.0.0.project.3mf",
+      "publicCopies": [
+        "assets/downloads/double-take-frames-water-tall-chimney-frame-and-stand-v5.0.0.project.3mf"
+      ],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/water-tall-chimney-frame-and-stand-v5.0.0.project.3mf"
+    },
+    {
+      "id": "water-reservoir-stand-frame-and-stand-3mf",
+      "tier": "canonical",
+      "status": "released",
+      "canonical": "fabrication/canonical/3mf/water-reservoir-stand-frame-and-stand-v5.0.0.project.3mf",
+      "publicCopies": [
+        "assets/downloads/double-take-frames-water-reservoir-stand-frame-and-stand-v5.0.0.project.3mf"
+      ],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/water-reservoir-stand-frame-and-stand-v5.0.0.project.3mf"
+    },
+    {
+      "id": "water-everything-else-3mf",
+      "tier": "canonical",
+      "status": "released",
+      "canonical": "fabrication/canonical/3mf/water-everything-else-v5.0.0.project.3mf",
+      "publicCopies": [
+        "assets/downloads/double-take-frames-water-everything-else-v5.0.0.project.3mf"
+      ],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/3MF/water-everything-else-v5.0.0.project.3mf"
+    },
+    {
+      "id": "clock-frame-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/main-frame-v5.0.0.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/main-frame-v5.0.0.stl"
+    },
+    {
+      "id": "water-side-bottle-frame-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/main-frame-v5.0.0-wet-captive bottle.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/main-frame-v5.0.0-wet-captive bottle.stl"
+    },
+    {
+      "id": "water-chamber-frame-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/main-frame-v5.0.0-wet-chimney.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/main-frame-v5.0.0-wet-chimney.stl"
+    },
+    {
+      "id": "water-mini-chamber-frame-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/main-frame-v5.0.0-short-reservoir-chimney.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/main-frame-v5.0.0-short-reservoir-chimney.stl"
+    },
+    {
+      "id": "water-reservoir-stand-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/frame-stand-v5.0.0-reservoir.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/frame-stand-v5.0.0-reservoir.stl"
+    },
+    {
+      "id": "water-rig-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/wall-rig-v5.0.0-wet.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/wall-rig-v5.0.0-wet.stl"
+    },
+    {
+      "id": "water-latch-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/latch-v5.0.0-wet.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/latch-v5.0.0-wet.stl"
+    },
+    {
+      "id": "clock-release-slider-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/wall-rig-slider-v5.0.0.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/wall-rig-slider-v5.0.0.stl"
+    },
+    {
+      "id": "clock-string-guide-stl",
+      "tier": "canonical",
+      "status": "manufacturing-source",
+      "canonical": "fabrication/canonical/stl/clock-string-guide-v5.0.0.stl",
+      "publicCopies": [],
+      "localAccess": "C:/Users/zack and lil/Documents/Double Take Frames/1 - Canonical/STL/clock-string-guide-v5.0.0.stl"
+    },
+    {
+      "id": "clock-string-guide-clearing-instruction",
+      "tier": "canonical",
+      "status": "live",
+      "canonical": "assets/instruction images/04-capstan-and-clock/02-clear-clock-string-guide.png",
+      "publicCopies": []
     }
   ],
   "obsoleteLocations": [
