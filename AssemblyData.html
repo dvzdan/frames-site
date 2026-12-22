@@ -499,6 +499,8 @@ if (getCassetteSelection().family === "water") {
       "Bring the thread over the small guide on the right, then lead the free end down toward the lower hitch.")
   ];
 
+  const wickContactNote = "Peel back a little of the outer sheath at the wick’s contact end so some exposed inner strands touch the dissolving thread directly.";
+
   const supplySteps = {
     "captive-bottle": [
       waterPanel("secure-water-thread-tail", "Secure the Thread at the Lower Hitch", "side/01-side-hitch.png",
@@ -506,14 +508,15 @@ if (getCassetteSelection().family === "water") {
         "Use the wire-loop needle threader included in the kit to pull the dissolving thread through the hole in the basin floor. Take up the slack so the thread holds the loaded latch level."),
       waterPanel("route-water-wick", "Route the Wick from the Side Bottle", "side/02-side-wick.png",
         "Pass the dry wick through the side port and guide hoop, with one end in the bottle. Wrap the other end around the dissolving thread down into the little basin.",
-        "Keep the dissolving thread centered and clear of the basin’s plastic sides.")
+        "Keep the dissolving thread centered and clear of the basin’s plastic sides. " + wickContactNote)
     ],
     "tall-chimney": [
       waterPanel("secure-water-thread-tail", "Secure the Thread at the Chamber Hitch", "chamber/01-chamber-hitch.png",
         "Bring the loose thread down beside the chamber, wrap it over the upper U of the hitch, then seat the tail in the lower V.",
         "Remove the thin breakaway print support beneath the hitch before wrapping. Take up the slack so the thread holds the latch level."),
       waterPanel("route-water-wick", "Route the Wick from the Chamber", "chamber/02-chamber-wick.png",
-        "Feed the dry wick through the upper interior opening of the chamber and wrap its exposed end around the dissolving thread, keeping the thread clear of the plastic."),
+        "Feed the dry wick through the upper interior opening of the chamber and wrap its contact end around the dissolving thread, keeping the thread clear of the plastic.",
+        wickContactNote),
       waterPanel("fit-water-drain-plug", "Fit the Silicone Drain Plug", "chamber/00-chamber-plug.png",
         "Press the silicone drain plug into its recessed socket on the underside of the frame before placing the frame in the stand.")
     ],
@@ -523,7 +526,7 @@ if (getCassetteSelection().family === "water") {
         "Remove the thin breakaway print support beneath the hitch before wrapping."),
       waterPanel("route-water-wick", "Feed the Wick through the Base", "reservoir/02-reservoir-wick.png",
         "Pass the dry wick through the floor opening in the short chamber. Wrap the upper end around the dissolving thread, keeping the thread clear of the plastic, and leave a tail below the frame.",
-        "Leave enough wick hanging below the frame to reach the water in the reservoir.")
+        "Leave enough wick hanging below the frame to reach the water in the reservoir. " + wickContactNote)
     ]
   };
 
