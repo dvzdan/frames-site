@@ -89,10 +89,11 @@ working tree before making changes.
   and sourcing lists accompany the download pages.
 - Water kit choices and pricing are available for all three configurations at
   the same prices as Clock ($35 Hardware Bundle, $55 Ready-to-Assemble Kit,
-  $80 Finished Gift, with image-preparation options). Commerce remains in Stripe
-  test mode until live activation is verified. Water checkout requires configured
-  Water Stripe prices; customers can inquire about the selected configuration
-  while checkout is unavailable.
+  $80 Finished Gift, with image-preparation options). Live Stripe checkout is
+  enabled for Clock and Water. On 2026-12-22, a real unpaid Water Checkout Session
+  verified the price, shipping, tax setting and variant metadata. Production
+  fulfillment uses the existing orders database and private SUBMISSIONS bucket;
+  both families check checkout readiness before showing the purchase button.
 - Use frame for the product and frame body for the printed component in customer
   copy. Clock and Water label the two instruction modes.
 - Parts inventory uses simple names such as Weight and Brad Pin; detailed
