@@ -56,10 +56,13 @@ function requireModeKey(env, mode) {
 
 function requireLiveFulfillment(env, mode, requiresImages) {
   if (mode !== "live") return;
-  const webhookSecret = requireBinding(env, "STRIPE_WEBHOOK_SECRET");
-  const db = requireBinding(env, "SITE_DB");
-  if (!/^whsec_.+/.test(String(webhookSecret)) || typeof db.prepare !== "function") {
-    throw new HttpError(503, "Order fulfillment is not configured.");
+  const webhookSecret = String(env.STRIPE_WEBHOOK_SECRET || "").trim();
+  if (!/^whsec_.+/.test(webhookSecret)) {
+    throw new HttpError(503, "Order payment notifications are not configured.");
+  }
+  const db = env.SITE_DB;
+  if (!db || typeof db.prepare !== "function") {
+    throw new HttpError(503, "The order database is not configured.");
   }
   if (requiresImages) {
     const images = requireBinding(env, "SUBMISSIONS");

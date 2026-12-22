@@ -375,11 +375,21 @@ try {
     assert.equal((await requestWater(waterMaker, env)).status, 503);
     assert.equal((await requestWater({ ...waterMaker, family: "clock", variant: "" }, env)).status, 503);
   }
+  const malformedNotifications = await requestWater(waterMaker, { ...liveEnv, STRIPE_WEBHOOK_SECRET: "not-a-signing-secret" });
+  assert.equal(malformedNotifications.status, 503);
+  assert.equal((await malformedNotifications.json()).error, "Order payment notifications are not configured.");
+  const malformedDatabase = await requestWater(waterMaker, { ...liveEnv, SITE_DB: {} });
+  assert.equal(malformedDatabase.status, 503);
+  assert.equal((await malformedDatabase.json()).error, "The order database is not configured.");
   const missingImages = { ...liveEnv, SUBMISSIONS: undefined };
   assert.equal((await getAvailability(missingImages)).available, false);
   assert.equal((await requestWater(waterOrders[1], missingImages)).status, 503);
   assert.equal((await requestWater(waterOrders[2], missingImages)).status, 503);
   assert.equal(stripeRequest, previousStripeRequest);
+
+  const spacedWebhookEnv = { ...liveEnv, STRIPE_WEBHOOK_SECRET: " \twhsec_placeholder\r\n" };
+  assert.equal((await getAvailability(spacedWebhookEnv)).available, true);
+  assert.equal((await requestWater(waterOrders[2], spacedWebhookEnv)).status, 200);
 
   // Self-print orders require paid-order persistence, while image storage is used by print-cut and gifts.
   assert.equal((await requestWater(waterMaker, missingImages)).status, 200);
@@ -575,7 +585,7 @@ try {
         headers: { "Stripe-Signature": await stripeSignature(waterWebhookPayload, webhookSecret, webhookTimestamp) },
         body: waterWebhookPayload
       }),
-      env: { SITE_DB: db, STRIPE_WEBHOOK_SECRET: webhookSecret }
+      env: { SITE_DB: db, STRIPE_WEBHOOK_SECRET: " \t" + webhookSecret + "\r\n" }
     });
   }
   assert.equal((await receiveWaterWebhook(webhookDb)).status, 200);

@@ -117,8 +117,11 @@ async function saveCompletedOrder(env, event) {
 export async function onRequestPost(context) {
   try {
     const payload = await context.request.text();
-    const secret = requireBinding(context.env, "STRIPE_WEBHOOK_SECRET");
-    await verifyStripeSignature(payload, context.request.headers.get("Stripe-Signature"), String(secret));
+    const secret = String(context.env.STRIPE_WEBHOOK_SECRET || "").trim();
+    if (!/^whsec_.+/.test(secret)) {
+      throw new HttpError(503, "Order payment notifications are not configured.");
+    }
+    await verifyStripeSignature(payload, context.request.headers.get("Stripe-Signature"), secret);
     let event;
     try {
       event = JSON.parse(payload);
