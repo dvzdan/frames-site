@@ -61,6 +61,8 @@ export async function onRequestGet(context) {
       requiresImages: true,
       uploaded: uploaded.cover && uploaded.reveal,
       offeringId: cleanText(session.metadata && session.metadata.offering_id, 32, "Offering"),
+      family: cleanText(session.metadata && session.metadata.family, 24, "Trigger") || "clock",
+      variant: cleanText(session.metadata && session.metadata.variant, 32, "Water configuration"),
       countdownRequest: cleanText(session.metadata && session.metadata.countdown_request, 200, "Countdown"),
       startMode: cleanText(session.metadata && session.metadata.start_mode, 24, "Start preference"),
       customerEmail: cleanText(session.customer_details && session.customer_details.email || session.customer_email, 254, "Email")

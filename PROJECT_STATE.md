@@ -87,8 +87,12 @@ working tree before making changes.
 - Current ready-to-print downloads are available for Clock and all three Water
   configurations, with one shared Water parts project. Their assembly guides
   and sourcing lists accompany the download pages.
-- Water kits are coming soon. Commerce operates in Stripe test mode until a
-  real-payment launch is authorized and verified.
+- Water kit choices and pricing are available for all three configurations at
+  the same prices as Clock ($35 Hardware Bundle, $55 Ready-to-Assemble Kit,
+  $80 Finished Gift, with image-preparation options). Commerce remains in Stripe
+  test mode until live activation is verified. Water checkout requires configured
+  Water Stripe prices; customers can inquire about the selected configuration
+  while checkout is unavailable.
 - Use frame for the product and frame body for the printed component in customer
   copy. Clock and Water label the two instruction modes.
 - Parts inventory uses simple names such as Weight and Brad Pin; detailed

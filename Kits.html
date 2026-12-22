@@ -7,7 +7,7 @@
       <h1>Get a Double Take Frame</h1>
       <p class="section-copy">Choose Clock or Water.</p>
     </div>
-    <nav class="assembly-family-switch" aria-label="Choose Clock or Water availability">
+    <nav class="assembly-family-switch" aria-label="Choose Clock or Water">
       <a data-kit-family-option="clock" href="<?= sitePageUrl('kits', '', 'family=clock') ?>">Clock</a>
       <a data-kit-family-option="water" href="<?= sitePageUrl('kits', '', 'family=water') ?>">Water</a>
     </nav>
@@ -40,9 +40,16 @@
 
   <div data-kit-family="water" hidden>
     <div class="family-page-heading">
-      <h2>Water kits coming soon</h2>
-      <p class="section-copy">See a water-triggered reveal and the three ways to add water.</p>
-      <div class="actions"><a class="button" href="<?= sitePageUrl('water') ?>">See how the water trigger works</a></div>
+      <h2>Choose how to add water</h2>
+      <p class="section-copy">All three versions use water to dissolve the thread supporting the weight.</p>
     </div>
+    <nav class="water-build-variant-grid water-kit-variant-grid" aria-label="Choose a water supply">
+      <a class="water-build-variant" data-water-kit-variant="captive-bottle" href="<?= sitePageUrl('kits', '', 'family=water&variant=captive-bottle') ?>"><img src="/assets/visual-review/home-water/water-side-bottle.png" alt="" loading="lazy"><strong>Side bottle</strong><small>A small bottle mounted on the frame.</small></a>
+      <a class="water-build-variant" data-water-kit-variant="tall-chimney" href="<?= sitePageUrl('kits', '', 'family=water&variant=tall-chimney') ?>"><img src="/assets/visual-review/home-water/water-built-in-chamber.png" alt="" loading="lazy"><strong>Built-in water chamber</strong><small>Fill a chamber inside the frame.</small></a>
+      <a class="water-build-variant" data-water-kit-variant="reservoir-stand" href="<?= sitePageUrl('kits', '', 'family=water&variant=reservoir-stand') ?>"><img src="/assets/visual-review/home-water/water-hidden-reservoir.png" alt="" loading="lazy"><strong>Hidden reservoir in the stand</strong><small>Fill the stand from the back.</small></a>
+    </nav>
+    <div class="family-page-heading"><h2>Choose how much of the build you want to do</h2><p class="section-copy">Print the frame yourself, assemble a complete kit, or order a finished gift.</p></div>
+    <p class="fine-print launch-pricing-note">Launch pricing for the first production run; prices may change as materials and capacity settle.</p>
+    <div class="kits" id="waterPricingTiers"></div>
   </div>
 </section>

@@ -520,7 +520,15 @@ function applyHomeInquirySelection() {
   const timeline = document.getElementById("inquiryTimeline");
   const message = document.getElementById("inquiryMessage");
   if (offering === "gift" && timeline && countdown) timeline.value = countdown;
-  if (offering === "gift" && message && startMode) {
+  if (params.get("family") === "water" && message) {
+    const variantLabels = {
+      "captive-bottle": "Side bottle",
+      "tall-chimney": "Built-in water chamber",
+      "reservoir-stand": "Hidden reservoir in the stand"
+    };
+    const variant = variantLabels[params.get("variant")];
+    message.value = "I'm interested in the Water " + offeringLabels[offering] + (variant ? " with " + variant.toLowerCase() : "") + ".";
+  } else if (offering === "gift" && message && startMode) {
     message.value = startMode === "shipping"
       ? "Please start the timer when the finished gift ships."
       : "I plan to start the timer after it arrives.";

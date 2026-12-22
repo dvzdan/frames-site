@@ -63,6 +63,11 @@ async function saveCompletedOrder(env, event) {
   const session = event && event.data && event.data.object;
   if (!session || !session.id) throw new HttpError(400, "Stripe event does not contain a Checkout Session.");
   const metadata = session.metadata || {};
+  const offeringId = text(metadata.offering_id, 32);
+  // Keep the full Water SKU in the existing fulfillment field; Clock retains its tier ID.
+  const orderOfferingId = metadata.family === "water"
+    ? "water:" + offeringId + ":" + text(metadata.variant, 32)
+    : offeringId;
   const now = new Date().toISOString();
   const db = requireBinding(env, "SITE_DB");
   await db.prepare(`
@@ -97,7 +102,7 @@ async function saveCompletedOrder(env, event) {
     Number.isFinite(session.amount_total) ? session.amount_total : null,
     text(session.currency, 12),
     text(session.customer_details && session.customer_details.email || session.customer_email, 254).toLowerCase(),
-    text(metadata.offering_id, 32),
+    orderOfferingId,
     text(metadata.image_option_id, 32),
     text(metadata.color_mode, 24),
     text(metadata.pairing_id, 24),

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { onRequestPost as submitInquiry } from "../functions/api/inquiries.js";
 import { onRequestPost as submitGallery } from "../functions/api/gallery/submit.js";
 import { onRequestGet as getGalleryImage } from "../functions/api/gallery/image/[[path]].js";
-import { onRequestPost as startCheckout } from "../functions/api/checkout.js";
+import { onRequestGet as checkoutAvailability, onRequestPost as startCheckout } from "../functions/api/checkout.js";
 import { onRequestGet as getOrderImages, onRequestPost as submitOrderImages } from "../functions/api/order-images.js";
 import { onRequestPost as receiveStripeWebhook } from "../functions/api/stripe/webhook.js";
 
@@ -280,6 +280,112 @@ try {
   assert.equal(stripeRequest.body.get("metadata[start_mode]"), "shipping");
   assert.match(stripeRequest.body.get("custom_text[submit][message]"), /Start when shipped/);
 
+  assert.equal(stripeRequest.body.get("metadata[family]"), "clock");
+
+  const waterEnv = {
+    STRIPE_CHECKOUT_MODE: "test",
+    STRIPE_SECRET_KEY: "sk_test_placeholder",
+    STRIPE_PRICE_MAKER: "price_clock_maker",
+    STRIPE_PRICE_BUILDER: "price_clock_builder",
+    STRIPE_PRICE_GIFT: "price_clock_gift",
+    STRIPE_PRICE_WATER_MAKER: "price_water_maker",
+    STRIPE_PRICE_WATER_BUILDER: "price_water_builder",
+    STRIPE_PRICE_WATER_GIFT: "price_water_gift",
+    STRIPE_PRICE_IMAGE_PREP: "price_image_prep",
+    STRIPE_SHIPPING_MAKER: "895",
+    STRIPE_SHIPPING_BUILDER: "1095",
+    STRIPE_SHIPPING_GIFT: "1095"
+  };
+  function requestWater(body, env = waterEnv) {
+    return startCheckout({
+      request: new Request("https://example.test/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Origin: "https://example.test" },
+        body: JSON.stringify({ family: "water", variant: "captive-bottle", ...body })
+      }),
+      env
+    });
+  }
+  function getAvailability(env = waterEnv, family = "water") {
+    return checkoutAvailability({
+      request: new Request("https://example.test/api/checkout?family=" + family),
+      env
+    }).json();
+  }
+  assert.equal((await getAvailability()).available, true);
+  assert.equal((await getAvailability({ ...waterEnv, STRIPE_PRICE_WATER_BUILDER: "" })).available, false);
+  assert.equal((await getAvailability({ ...waterEnv, STRIPE_CHECKOUT_MODE: "off" })).available, false);
+  assert.equal((await getAvailability({ ...waterEnv, STRIPE_CHECKOUT_MODE: "live", STRIPE_CHECKOUT_ENABLED: "true" })).available, false);
+  assert.equal((await getAvailability(waterEnv, "unknown")).available, false);
+  assert.equal((await getAvailability(waterEnv, "clock")).available, true);
+  const waterOrders = [
+    { offeringId: "maker", variant: "captive-bottle", imageOptionId: "self-print" },
+    { offeringId: "builder", variant: "tall-chimney", imageOptionId: "print-cut", colorMode: "curated", pairingId: "original" },
+    { offeringId: "gift", variant: "reservoir-stand", imageOptionId: "", colorMode: "curated", pairingId: "original" }
+  ];
+  for (const selection of waterOrders) {
+    const result = await requestWater({ ...selection, price: "price_client", amount: 1 });
+    assert.equal(result.status, 200);
+    assert.equal(stripeRequest.body.get("line_items[0][price]"), "price_water_" + selection.offeringId);
+    assert.equal(stripeRequest.body.get("metadata[family]"), "water");
+    assert.equal(stripeRequest.body.get("metadata[variant]"), selection.variant);
+    assert.equal(stripeRequest.body.get("metadata[offering_id]"), selection.offeringId);
+    assert.equal(stripeRequest.body.get("metadata[countdown_request]"), "");
+    assert.equal(stripeRequest.body.get("metadata[start_mode]"), "");
+    assert.equal(stripeRequest.body.get("line_items[1][price]"), selection.imageOptionId === "print-cut" ? "price_image_prep" : null);
+    assert.equal(stripeRequest.body.get("shipping_options[0][shipping_rate_data][fixed_amount][amount]"), selection.offeringId === "maker" ? "895" : "1095");
+    assert.equal(stripeRequest.body.has("amount"), false);
+    const cancelUrl = new URL(stripeRequest.body.get("cancel_url"));
+    assert.equal(cancelUrl.searchParams.get("family"), "water");
+    assert.equal(cancelUrl.searchParams.get("variant"), selection.variant);
+    assert.equal(cancelUrl.searchParams.get("tier"), selection.offeringId);
+    assert.match(stripeRequest.body.get("custom_text[submit][message]"), /Water:/);
+  }
+  const waterMaker = waterOrders[0];
+  const previousStripeRequest = stripeRequest;
+  assert.equal((await requestWater({ ...waterMaker, variant: "pva-filament" })).status, 400);
+  assert.equal((await requestWater({ ...waterMaker, variant: "" })).status, 400);
+  assert.equal((await requestWater({ ...waterMaker, family: "unknown" })).status, 400);
+  assert.equal((await requestWater({ ...waterMaker, family: "clock" })).status, 400);
+  assert.equal((await requestWater({ ...waterMaker, offeringId: "constructor" })).status, 400);
+  assert.equal((await requestWater({ ...waterOrders[2], startMode: "shipping" })).status, 400);
+  assert.equal((await requestWater(waterMaker, { ...waterEnv, STRIPE_PRICE_WATER_MAKER: "" })).status, 503);
+  assert.equal(stripeRequest, previousStripeRequest);
+
+  const liveEnv = {
+    ...waterEnv,
+    STRIPE_CHECKOUT_MODE: "live",
+    STRIPE_CHECKOUT_ENABLED: "true",
+    STRIPE_SECRET_KEY: "sk_live_placeholder",
+    STRIPE_WEBHOOK_SECRET: "whsec_placeholder",
+    SITE_DB: createDb(),
+    SUBMISSIONS: createSubmissionStore()
+  };
+  assert.equal((await getAvailability(liveEnv)).available, true);
+  const missingLiveBindings = [
+    { STRIPE_WEBHOOK_SECRET: "" },
+    { STRIPE_WEBHOOK_SECRET: "sk_live_wrong_kind" },
+    { SITE_DB: undefined },
+    { SITE_DB: {} }
+  ];
+  for (const missing of missingLiveBindings) {
+    const env = { ...liveEnv, ...missing };
+    assert.equal((await getAvailability(env)).available, false);
+    assert.equal((await requestWater(waterMaker, env)).status, 503);
+    assert.equal((await requestWater({ ...waterMaker, family: "clock", variant: "" }, env)).status, 503);
+  }
+  const missingImages = { ...liveEnv, SUBMISSIONS: undefined };
+  assert.equal((await getAvailability(missingImages)).available, false);
+  assert.equal((await requestWater(waterOrders[1], missingImages)).status, 503);
+  assert.equal((await requestWater(waterOrders[2], missingImages)).status, 503);
+  assert.equal(stripeRequest, previousStripeRequest);
+
+  // Self-print orders require paid-order persistence, while image storage is used by print-cut and gifts.
+  assert.equal((await requestWater(waterMaker, missingImages)).status, 200);
+  assert.equal(stripeRequest.options.headers.Authorization, "Bearer sk_live_placeholder");
+  assert.equal((await requestWater(waterOrders[2], liveEnv)).status, 200);
+  assert.equal(stripeRequest.body.get("line_items[0][price]"), "price_water_gift");
+
   const orderImageStore = createSubmissionStore();
   globalThis.fetch = async (url, options) => {
     assert.equal(url, "https://api.stripe.com/v1/checkout/sessions/cs_test_imageorder");
@@ -315,7 +421,27 @@ try {
     env: { STRIPE_SECRET_KEY: "sk_test_placeholder", SUBMISSIONS: orderImageStore }
   });
   assert.equal(orderImageStatusResponse.status, 200);
-  assert.equal((await orderImageStatusResponse.json()).uploaded, true);
+  const orderImageStatus = await orderImageStatusResponse.json();
+  assert.equal(orderImageStatus.uploaded, true);
+  assert.equal(orderImageStatus.family, "clock");
+  assert.equal(orderImageStatus.variant, "");
+
+  globalThis.fetch = async () => Response.json({
+    id: "cs_test_watergift",
+    status: "complete",
+    payment_status: "paid",
+    metadata: { offering_id: "gift", image_option_id: "included", family: "water", variant: "reservoir-stand" }
+  });
+  const waterGiftStatusResponse = await getOrderImages({
+    request: new Request("https://example.test/api/order-images?session_id=cs_test_watergift"),
+    env: { STRIPE_SECRET_KEY: "sk_test_placeholder", SUBMISSIONS: orderImageStore }
+  });
+  assert.equal(waterGiftStatusResponse.status, 200);
+  const waterGiftStatus = await waterGiftStatusResponse.json();
+  assert.equal(waterGiftStatus.requiresImages, true);
+  assert.equal(waterGiftStatus.family, "water");
+  assert.equal(waterGiftStatus.variant, "reservoir-stand");
+  assert.equal(waterGiftStatus.countdownRequest, "");
 
   const customCheckoutResponse = await startCheckout({
     request: new Request("https://example.test/api/checkout", {
@@ -388,6 +514,28 @@ try {
   assert.equal(webhookDb.calls[0].values[13], "oxblood");
   assert.equal(webhookDb.calls[0].values[15], "");
   assert.equal(webhookDb.calls[0].values[16], "");
+
+  const waterWebhookEvent = structuredClone(webhookEvent);
+  waterWebhookEvent.id = "evt_water_order";
+  waterWebhookEvent.data.object.id = "cs_test_water_order";
+  waterWebhookEvent.data.object.metadata.family = "water";
+  waterWebhookEvent.data.object.metadata.variant = "reservoir-stand";
+  const waterWebhookPayload = JSON.stringify(waterWebhookEvent);
+  async function receiveWaterWebhook(db) {
+    return receiveStripeWebhook({
+      request: new Request("https://example.test/api/stripe/webhook", {
+        method: "POST",
+        headers: { "Stripe-Signature": await stripeSignature(waterWebhookPayload, webhookSecret, webhookTimestamp) },
+        body: waterWebhookPayload
+      }),
+      env: { SITE_DB: db, STRIPE_WEBHOOK_SECRET: webhookSecret }
+    });
+  }
+  assert.equal((await receiveWaterWebhook(webhookDb)).status, 200);
+  assert.equal(webhookDb.calls[1].values[8], "water:builder:reservoir-stand");
+  assert.equal(webhookDb.calls[1].values[14], webhookEvent.data.object.metadata.color_summary);
+  assert.equal(webhookDb.calls[1].values.length, 17);
+  assert.equal(webhookDb.calls[1].sql, webhookDb.calls[0].sql);
 
   console.log("Cloudflare function tests passed.");
 } finally {

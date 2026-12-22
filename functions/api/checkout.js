@@ -9,10 +9,23 @@ import {
 } from "../../cloudflare/api-helpers.js";
 import { emptyColorSelection, validateColorSelection } from "../../cloudflare/color-options.js";
 
-const OFFERINGS = {
-  maker: "STRIPE_PRICE_MAKER",
-  builder: "STRIPE_PRICE_BUILDER",
-  gift: "STRIPE_PRICE_GIFT"
+const PRICES_BY_FAMILY = {
+  clock: {
+    maker: "STRIPE_PRICE_MAKER",
+    builder: "STRIPE_PRICE_BUILDER",
+    gift: "STRIPE_PRICE_GIFT"
+  },
+  water: {
+    maker: "STRIPE_PRICE_WATER_MAKER",
+    builder: "STRIPE_PRICE_WATER_BUILDER",
+    gift: "STRIPE_PRICE_WATER_GIFT"
+  }
+};
+
+const WATER_VARIANTS = {
+  "captive-bottle": "Side bottle",
+  "tall-chimney": "Built-in water chamber",
+  "reservoir-stand": "Hidden reservoir in the stand"
 };
 
 const SHIPPING_AMOUNTS = {
@@ -41,6 +54,21 @@ function requireModeKey(env, mode) {
   return key;
 }
 
+function requireLiveFulfillment(env, mode, requiresImages) {
+  if (mode !== "live") return;
+  const webhookSecret = requireBinding(env, "STRIPE_WEBHOOK_SECRET");
+  const db = requireBinding(env, "SITE_DB");
+  if (!/^whsec_.+/.test(String(webhookSecret)) || typeof db.prepare !== "function") {
+    throw new HttpError(503, "Order fulfillment is not configured.");
+  }
+  if (requiresImages) {
+    const images = requireBinding(env, "SUBMISSIONS");
+    if (typeof images.put !== "function" || typeof images.list !== "function" || typeof images.delete !== "function") {
+      throw new HttpError(503, "Order image uploads are not configured.");
+    }
+  }
+}
+
 function requirePrice(env, bindingName) {
   const price = requireBinding(env, bindingName);
   if (!String(price).startsWith("price_")) {
@@ -62,6 +90,25 @@ function requireShippingAmount(env, offeringId) {
   return String(amount);
 }
 
+export function onRequestGet(context) {
+  const { request, env } = context;
+  try {
+    const family = new URL(request.url).searchParams.get("family") || "clock";
+    if (!Object.hasOwn(PRICES_BY_FAMILY, family)) return jsonResponse({ available: false });
+    const mode = checkoutMode(env);
+    if (mode === "off") return jsonResponse({ available: false });
+    requireModeKey(env, mode);
+    requireLiveFulfillment(env, mode, true);
+    for (const binding of Object.values(PRICES_BY_FAMILY[family])) requirePrice(env, binding);
+    requirePrice(env, "STRIPE_PRICE_IMAGE_PREP");
+    for (const offeringId of Object.keys(SHIPPING_AMOUNTS)) requireShippingAmount(env, offeringId);
+    return jsonResponse({ available: true });
+  } catch (error) {
+    if (error instanceof HttpError) return jsonResponse({ available: false });
+    return errorResponse(error);
+  }
+}
+
 export async function onRequestPost(context) {
   try {
     const { request, env } = context;
@@ -72,8 +119,20 @@ export async function onRequestPost(context) {
     const body = await readJson(request, 2_000);
     const offeringId = cleanText(body.offeringId, 32, "Offering", true);
     const imageOptionId = cleanText(body.imageOptionId, 32, "Image option");
-    const priceBinding = OFFERINGS[offeringId];
-    if (!priceBinding) throw new HttpError(400, "Choose a valid offering.");
+    const family = cleanText(body.family, 24, "Trigger") || "clock";
+    if (!Object.hasOwn(PRICES_BY_FAMILY, family)) {
+      throw new HttpError(400, "Choose a valid trigger.");
+    }
+    const variant = cleanText(body.variant, 32, "Water configuration");
+    if (family === "water" && !Object.hasOwn(WATER_VARIANTS, variant)) {
+      throw new HttpError(400, "Choose a valid water configuration.");
+    }
+    if (family === "clock" && variant) {
+      throw new HttpError(400, "That water configuration does not apply to this trigger.");
+    }
+    const offerings = PRICES_BY_FAMILY[family];
+    if (!Object.hasOwn(offerings, offeringId)) throw new HttpError(400, "Choose a valid offering.");
+    const priceBinding = offerings[offeringId];
     if (!["", "self-print", "print-cut"].includes(imageOptionId)) {
       throw new HttpError(400, "Choose a valid image option.");
     }
@@ -83,13 +142,17 @@ export async function onRequestPost(context) {
     if (offeringId !== "gift" && !imageOptionId) {
       throw new HttpError(400, "Choose an image option.");
     }
-    const countdownRequest = offeringId === "gift"
+    const clockGift = family === "clock" && offeringId === "gift";
+    if (family === "water" && (cleanText(body.countdownRequest, 200, "Countdown") || cleanText(body.startMode, 24, "Start preference"))) {
+      throw new HttpError(400, "Countdown and timer start preferences apply to Clock gifts.");
+    }
+    const countdownRequest = clockGift
       ? cleanText(body.countdownRequest, 200, "Countdown", true)
       : "";
-    const startMode = offeringId === "gift"
+    const startMode = clockGift
       ? cleanText(body.startMode, 24, "Start preference", true)
       : "";
-    if (offeringId === "gift" && !["recipient", "shipping"].includes(startMode)) {
+    if (clockGift && !["recipient", "shipping"].includes(startMode)) {
       throw new HttpError(400, "Choose when the timer should start.");
     }
     const color = offeringId === "maker"
@@ -97,6 +160,7 @@ export async function onRequestPost(context) {
       : validateColorSelection(body, { required: true, allowCustom: false });
 
     const stripeKey = requireModeKey(env, mode);
+    requireLiveFulfillment(env, mode, offeringId === "gift" || imageOptionId === "print-cut");
     const origin = new URL(request.url).origin;
     const form = new URLSearchParams();
     form.set("mode", "payment");
@@ -111,6 +175,10 @@ export async function onRequestPost(context) {
     form.set("success_url", `${origin}/checkout/success/?session_id={CHECKOUT_SESSION_ID}`);
     const cancelUrl = new URL("/kits/", origin);
     cancelUrl.searchParams.set("tier", offeringId);
+    if (family === "water") {
+      cancelUrl.searchParams.set("family", family);
+      cancelUrl.searchParams.set("variant", variant);
+    }
     if (color.colorMode) cancelUrl.searchParams.set("colorMode", color.colorMode);
     if (color.pairingId) cancelUrl.searchParams.set("pairing", color.pairingId);
     if (color.cassetteColorId) cancelUrl.searchParams.set("cassette", color.cassetteColorId);
@@ -123,6 +191,8 @@ export async function onRequestPost(context) {
     form.set("shipping_options[0][shipping_rate_data][display_name]", "USPS Ground Advantage");
     form.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", requireShippingAmount(env, offeringId));
     form.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "usd");
+    form.set("metadata[family]", family);
+    if (variant) form.set("metadata[variant]", variant);
     form.set("metadata[offering_id]", offeringId);
     form.set("metadata[image_option_id]", imageOptionId || "included");
     form.set("metadata[color_mode]", color.colorMode);
@@ -133,6 +203,7 @@ export async function onRequestPost(context) {
     form.set("metadata[countdown_request]", countdownRequest);
     form.set("metadata[start_mode]", startMode);
     const checkoutNotes = [];
+    if (family === "water") checkoutNotes.push("Water: " + WATER_VARIANTS[variant]);
     if (color.colorSummary) checkoutNotes.push(`Colors: ${color.colorSummary}`);
     if (countdownRequest) checkoutNotes.push(`Countdown: ${countdownRequest}`);
     if (startMode) checkoutNotes.push(startMode === "shipping" ? "Start when shipped" : "Customer starts after arrival");

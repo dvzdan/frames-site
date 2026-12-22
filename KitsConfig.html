@@ -129,3 +129,41 @@ SITE_CONTENT.sections.order = {
     }
   ]
 };
+
+
+const WATER_KIT_VARIANTS = {
+  "captive-bottle": { name: "Side bottle", hardware: "Side bottle and needle threader" },
+  "tall-chimney": { name: "Built-in water chamber", hardware: "Silicone plug and filling bottle" },
+  "reservoir-stand": { name: "Hidden reservoir in the stand", hardware: "Filling bottle" }
+};
+
+function getWaterKitTiers(tiers, variant) {
+  const supply = WATER_KIT_VARIANTS[variant];
+  const waterHardware = ["Dissolving thread and plant-watering wick", supply.hardware];
+  return tiers.map(function(tier) {
+    const waterTier = { ...tier, giftTimingApplies: false };
+    if (tier.id === "maker") {
+      return {
+        ...waterTier,
+        description: "Use the free print files for your selected water supply. The Hardware Bundle supplies the non-printed components and materials for one build.",
+        included: ["Complete Water hardware and materials bundle", "Specialty image materials", ...waterHardware]
+      };
+    }
+    if (tier.id === "builder") {
+      return {
+        ...waterTier,
+        description: "Everything in the Water Hardware Bundle, plus all the 3D-printed parts for your selected water supply, cleaned and ready to assemble.",
+        included: ["Complete Water Hardware Bundle", "All 3D-printed parts", "Printed parts cleaned and ready to assemble", "Weighted component prepared", ...waterHardware]
+      };
+    }
+    if (tier.id === "gift") {
+      return {
+        ...waterTier,
+        description: "Your frame arrives fully assembled, loaded with your images and ready for you to add water.",
+        included: ["Fully assembled", "Cover and Reveal Images printed, cut, and loaded", "Mechanism tested", "Selected water supply prepared with dissolving thread and wick", "Ready to display or gift"],
+        youDo: ["Upload your two images", "Add water when you want to trigger the reveal"]
+      };
+    }
+    return waterTier;
+  });
+}

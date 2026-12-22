@@ -91,7 +91,7 @@ const homeClockDemo = home.indexOf('data-reveal-video-open');
 const homeWaterIntro = home.match(/<section\b[^>]*\bid="models"[^>]*>[\s\S]*?<\/section>/)?.[0] || "";
 if (!(0 <= homeReveal && homeReveal < homeClockDemo && homeClockDemo < home.indexOf(homeWaterIntro)) ||
     !homeWaterIntro.includes('data-water-demo-open') ||
-    !homeWaterIntro.includes('Water kits coming soon') ||
+    !homeWaterIntro.includes('href="/kits/?family=water"') ||
     !homeWaterIntro.includes('href="/water/#water-variants"') ||
     waterOptions.some(option => homeWaterIntro.includes(option)) ||
     /Choose the trigger|Explore Water/i.test(home)) {
@@ -112,15 +112,18 @@ for (const asset of [
     errors.push("Water demo asset is missing: " + asset);
   }
 }
-if (!assemblyScript.includes("Insert the Release Slider") || !assemblyScript.includes("Install the Thread Guide Clip") || !assembly.includes("Water kits coming soon") || !assemblyScript.includes("Rig the Dissolving Thread") || !assemblyScript.includes("Prepare the Water Supply") || !assemblyScript.includes("Seat the Frame and Fill the Reservoir")) {
+if (!assemblyScript.includes("Insert the Release Slider") || !assemblyScript.includes("Install the Thread Guide Clip") || !assembly.includes('href="/kits/?family=water"') || !assemblyScript.includes("Rig the Dissolving Thread") || !assemblyScript.includes("Prepare the Water Supply") || !assemblyScript.includes("Seat the Frame and Fill the Reservoir")) {
   errors.push("Clock release-slider or clip instructions, or Water instruction status, are missing");
 }
 const printProjects = release.artifacts.filter(artifact => artifact.type === "3mf-project");
 const clockProjects = printProjects.filter(artifact => (artifact.family || "clock") === "clock");
 const waterProjects = printProjects.filter(artifact => artifact.family === "water");
 const waterVariants = ["captive-bottle", "tall-chimney", "reservoir-stand"];
-if (!kits.includes("Water kits coming soon") || !water.includes("Water kits coming soon")) {
-  errors.push("Water kit availability is unclear");
+if (!kits.includes('id="waterPricingTiers"') ||
+    !waterVariants.every(variant => kits.includes('data-water-kit-variant="' + variant + '"') &&
+      water.includes('href="/kits/?family=water&variant=' + variant + '"')) ||
+    [home, water, kits, assembly].some(page => page.includes("Water kits coming soon"))) {
+  errors.push("Water kit selections, pricing, or availability links are incomplete");
 }
 if (waterProjects.length) {
   if (build.includes("Water print files coming soon") || water.includes("Water print files and kits are coming soon.") ||
@@ -181,7 +184,15 @@ if (!kitsScript.includes("Usually ships in 1–2 business days.") || !kitsScript
 if (!policies.includes("30 calendar days") || !policies.includes("Personalized products") || !policies.includes("Damaged, defective, or incorrect orders")) errors.push("Shipping and return policy is incomplete");
 if (!kitsScript.includes("Choose your colors") || !kitsScript.includes("Mix & match stocked colors") || !styles.includes(".color-pairing-list")) errors.push("Color configurator is missing");
 if (!home.includes('id="inquiryColorMode"') || !homeScript.includes("getHomeInquiryColorSelection")) errors.push("Inquiry color handoff is missing");
-if (!kitsScript.includes("window.STRIPE_CHECKOUT_MODE=\"off\"") || !kitsScript.includes('fetch("/api/checkout"') || kitsScript.includes("Try test checkout") || !kitsScript.includes('"Checkout"') || !kitsScript.includes("!checkoutAvailable && primary")) errors.push("Mode-gated Stripe Checkout or its live actions are incorrect");
+if (!/window\.STRIPE_CHECKOUT_MODE="(?:off|test|live)"/.test(kitsScript) ||
+    !kitsScript.includes('fetch("/api/checkout"') ||
+    !kitsScript.includes('fetch("/api/checkout?family=water"') ||
+    !kitsScript.includes("result.available === true") ||
+    !kitsScript.includes("state.waterCheckoutAvailable") ||
+    !kitsScript.includes('"Checkout"') ||
+    !kitsScript.includes("createOfferingInquiryHref")) {
+  errors.push("Mode-gated Stripe Checkout or Water availability fallback is incorrect");
+}
 if (!kitsScript.includes("Get 3D Print Files")) errors.push("Hardware Bundle self-print action is unclear");
 if (!assembly.includes('id="prepare-images"') || !assembly.includes('/make-5x7/') || !assembly.includes('id="setup-inventory"') || !assembly.includes('id="assemblyGuide"')) errors.push("Shared preparation and assembly flow is incomplete");
 if (!assembly.includes("Already have your parts and images?") || !assembly.includes('href="#setup-inventory"') || !assembly.includes("Check parts &amp; start") || !assembly.includes('data-inventory-checkpoint') || !assembly.includes('href="/build/#plans"') || !assembly.includes("Print the parts") || !assembly.includes("Prepare the images")) errors.push("Assembly entry choices are incomplete");

@@ -5485,3 +5485,25 @@ button:not(.text-link-button):not(.term-help-trigger):not(.how-works-nested-trig
 
   .site-nav-links a { font-size: 12px; }
 }
+
+
+/* Water kit selection uses the existing water-supply cards at a compact size. */
+.water-kit-variant-grid { margin-top: 16px; }
+.water-kit-variant-grid .water-build-variant {
+  align-content: start;
+  padding: 12px 16px 16px;
+}
+.water-kit-variant-grid img {
+  width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+}
+.tier-active-top.water-tier-active-top { grid-template-columns: minmax(0, 1fr); }
+.water-checkout-status { flex-basis: 100%; margin: 0; }
+@media (max-width: 680px) {
+  .water-kit-variant-grid .water-build-variant {
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+  }
+  .water-kit-variant-grid img { grid-row: span 2; }
+}

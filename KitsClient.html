@@ -57,16 +57,22 @@ function getInitialKitColorState(options) {
   };
 }
 
-function renderKitPicker() {
-  const target = document.getElementById("pricingTiers");
+function renderKitPicker(family, variant) {
+  const isWater = family === "water";
+  const target = document.getElementById(isWater ? "waterPricingTiers" : "pricingTiers");
   const order = SITE_CONTENT.sections.order || {};
-  const tiers = order.tiers || [];
+  const clockTiers = order.tiers || [];
+  let tiers = isWater ? getWaterKitTiers(clockTiers, variant) : clockTiers;
   const imageOptions = order.imageOptions || [];
   const colorOptions = order.colorOptions || {};
   if (!target || !tiers.length) return;
 
   const state = Object.assign({
     activeIndex: getInitialKitIndex(tiers),
+    family: family,
+    variant: isWater ? variant : "",
+    waterCheckoutAvailable: false,
+    waterCheckoutChecked: !isWater || !["test", "live"].includes(window.STRIPE_CHECKOUT_MODE),
     imageOptionId: getDefaultKitImageOption(imageOptions),
     giftCountdown: "",
     giftStartMode: "recipient"
@@ -169,7 +175,38 @@ function renderKitPicker() {
     });
   }
 
+  if (isWater) {
+    markCassetteSelection("[data-water-kit-variant]", "waterKitVariant", state.variant);
+    document.querySelectorAll("[data-water-kit-variant]").forEach(function(link) {
+      link.addEventListener("click", function(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        state.variant = link.dataset.waterKitVariant;
+        tiers = getWaterKitTiers(clockTiers, state.variant);
+        markCassetteSelection("[data-water-kit-variant]", "waterKitVariant", state.variant);
+        const url = new URL(window.location.href);
+        url.searchParams.set("variant", state.variant);
+        window.history.replaceState(null, "", url);
+        setActiveKit(state.activeIndex, false);
+      });
+    });
+  }
   setActiveKit(state.activeIndex, false);
+  if (isWater && !state.waterCheckoutChecked) {
+    fetch("/api/checkout?family=water", { cache: "no-store" })
+      .then(async function(response) {
+        if (!response.ok) return false;
+        const result = await response.json();
+        return result.available === true;
+      })
+      .catch(function() { return false; })
+      .then(function(available) {
+        state.waterCheckoutAvailable = available;
+        state.waterCheckoutChecked = true;
+        const actions = panelContent.querySelector(".tier-actions");
+        if (actions) actions.replaceWith(createKitActions(tiers[state.activeIndex], state, colorOptions));
+      });
+  }
 }
 
 function createKitSelector(tier, index, panelId) {
@@ -414,9 +451,16 @@ function createActiveKitPanel(tier, state, imageOptions, colorOptions, onSelecti
   if (tier.accentColor) card.style.setProperty("--tier-accent", tier.accentColor);
 
   const top = el("div", "tier-active-top");
-  top.appendChild(createKitIllustration(tier));
+  if (state.family === "water") {
+    top.classList.add("water-tier-active-top");
+  } else {
+    top.appendChild(createKitIllustration(tier));
+  }
   const intro = el("div", "tier-intro tier-active-intro");
   intro.appendChild(el("h2", "tier-active-heading", tier.name));
+  if (state.family === "water") {
+    appendParagraph(intro, WATER_KIT_VARIANTS[state.variant].name, "tier-preparation-time");
+  }
   appendParagraph(intro, tier.description, "tier-long-description");
   appendParagraph(intro, tier.preparationTime, "tier-preparation-time");
   intro.appendChild(createKitPriceSummary());
@@ -447,12 +491,20 @@ function createKitActions(tier, state, colorOptions) {
   const secondary = tier.secondaryAction;
   if (!primary && !secondary) return null;
   const wrapper = el("div", "tier-actions");
-  const checkoutAvailable = window.STRIPE_CHECKOUT_MODE === "test" || window.STRIPE_CHECKOUT_MODE === "live";
+  const checkoutConfigured = window.STRIPE_CHECKOUT_MODE === "test" || window.STRIPE_CHECKOUT_MODE === "live";
+  const checkoutAvailable = checkoutConfigured && (state.family !== "water" || state.waterCheckoutAvailable);
+  if (state.family === "water" && !checkoutAvailable) {
+    const note = el("p", "fine-print water-checkout-status", state.waterCheckoutChecked
+      ? "Online checkout is being set up. You can ask about this kit."
+      : "Checking checkout availability…");
+    note.setAttribute("role", "status");
+    wrapper.appendChild(note);
+  }
   if (checkoutAvailable) {
     const checkoutButton = el(
       "button",
       "button tier-action-primary",
-      "Checkout"
+      state.family === "water" && window.STRIPE_CHECKOUT_MODE === "test" ? "Test checkout" : "Checkout"
     );
     checkoutButton.type = "button";
     checkoutButton.addEventListener("click", function() {
@@ -460,15 +512,22 @@ function createKitActions(tier, state, colorOptions) {
     });
     wrapper.appendChild(checkoutButton);
   }
-  if (!checkoutAvailable && primary && primary.label && primary.offeringId) {
-    const link = el("a", "button tier-action-primary", primary.label);
+  if ((!checkoutAvailable || state.family === "water") && primary && primary.label && primary.offeringId) {
+    const link = el("a", checkoutAvailable ? "button secondary tier-action-secondary" : "button tier-action-primary", primary.label);
     link.href = createOfferingInquiryHref(primary.offeringId, state, colorOptions);
     if (tier.colorSelectionApplies) link.setAttribute("data-color-inquiry", "true");
     wrapper.appendChild(link);
   }
   if (secondary && secondary.label && secondary.page) {
     const link = el("a", "button secondary tier-action-secondary", secondary.label);
-    link.href = sitePageHref(secondary.page, secondary.hash || "");
+    if (state.family === "water") {
+      const url = new URL(sitePageHref(secondary.page, secondary.hash || ""), window.location.href);
+      url.searchParams.set("family", "water");
+      url.searchParams.set("variant", state.variant);
+      link.href = url.toString();
+    } else {
+      link.href = sitePageHref(secondary.page, secondary.hash || "");
+    }
     wrapper.appendChild(link);
   }
   return wrapper;
@@ -491,6 +550,8 @@ async function startStripeCheckout(button, tier, state) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         offeringId: tier.id,
+        family: state.family,
+        variant: state.variant,
         imageOptionId: tier.imagePreparationApplies ? state.imageOptionId : "",
         countdownRequest: tier.giftTimingApplies ? countdownDays + (countdownDays === 1 ? " day" : " days") : "",
         startMode: tier.giftTimingApplies ? state.giftStartMode : "",
@@ -510,8 +571,12 @@ async function startStripeCheckout(button, tier, state) {
 function createOfferingInquiryHref(offeringId, state, colorOptions, overrides) {
   const url = new URL(sitePageHref("home"), window.location.href);
   url.searchParams.set("offering", offeringId);
+  if (state.family === "water") {
+    url.searchParams.set("family", "water");
+    url.searchParams.set("variant", state.variant);
+  }
   const tier = ((SITE_CONTENT.sections.order || {}).tiers || []).find(function(item) { return item.id === offeringId; });
-  if (tier && tier.giftTimingApplies) {
+  if (state.family !== "water" && tier && tier.giftTimingApplies) {
     if (textOrEmpty(state.giftCountdown).trim()) url.searchParams.set("countdown", textOrEmpty(state.giftCountdown).trim());
     if (state.giftStartMode) url.searchParams.set("startMode", state.giftStartMode);
   }
@@ -722,7 +787,7 @@ function createKitDetailSection(heading, iconName, items) {
 function startKitsPage() {
   collectKitAssets();
   const family = applyKitFamily();
-  if (family === "clock") renderKitPicker();
+  renderKitPicker(family, getCassetteSelection().variant);
 }
 
 function applyKitFamily() {
