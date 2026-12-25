@@ -11,6 +11,8 @@ import {
 } from "../../cloudflare/api-helpers.js";
 import { validateColorSelection } from "../../cloudflare/color-options.js";
 
+import { alertInBackground } from "../../cloudflare/order-alerts.js";
+
 async function sendOptionalNotification(env, inquiry) {
   if (!env.EMAIL || !env.NOTIFICATION_EMAIL || !env.NOTIFICATION_FROM) return;
   const details = [
@@ -113,7 +115,11 @@ export async function onRequestPost(context) {
       ).run();
     }
 
-    context.waitUntil(sendOptionalNotification(context.env, inquiry));
+    if (context.env.ORDER_ALERT_URL) {
+      alertInBackground(context, { kind: "inquiry", id: inquiry.id, inquiry });
+    } else {
+      context.waitUntil(sendOptionalNotification(context.env, inquiry));
+    }
     return jsonResponse({ ok: true, message: "Request sent. I will follow up directly." }, 201);
   } catch (error) {
     return errorResponse(error);

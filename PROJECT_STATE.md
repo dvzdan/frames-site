@@ -94,6 +94,10 @@ working tree before making changes.
   verified the price, shipping, tax setting and variant metadata. Production
   fulfillment uses the existing orders database and private SUBMISSIONS bucket;
   both families check checkout readiness before showing the purchase button.
+  The order webhook confirms live payments with Stripe before fulfillment.
+  The private Orders tab tracks photo status by Stripe payment reference.
+  The Apps Script backend sends owner alerts for paid orders, image uploads
+  and inquiries using encrypted production notification settings.
 - Use frame for the product and frame body for the printed component in customer
   copy. Clock and Water label the two instruction modes.
 - Parts inventory uses simple names such as Weight and Brad Pin; detailed

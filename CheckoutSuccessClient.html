@@ -1,42 +1,79 @@
 (function() {
   const panel = document.getElementById("orderImageUploadPanel");
+  const instructions = document.getElementById("orderImageInstructions");
   const form = document.getElementById("orderImageUploadForm");
   const status = document.getElementById("orderImageUploadStatus");
   const genericMessage = document.getElementById("checkoutGenericMessage");
+  const retry = document.getElementById("checkoutRetry");
   const giftSummary = document.getElementById("giftOrderSummary");
   const countdownSummary = document.getElementById("giftCountdownSummary");
   const startSummary = document.getElementById("giftStartSummary");
   const sessionId = new URLSearchParams(window.location.search).get("session_id");
-  if (!panel || !form || !status || !sessionId) return;
 
   function showStatus(message, isError) {
     status.textContent = message;
     status.classList.toggle("form-status-error", Boolean(isError));
   }
 
-  fetch("/api/order-images?session_id=" + encodeURIComponent(sessionId), { headers: { Accept: "application/json" } })
-    .then(function(response) {
-      return response.json().then(function(result) { return { response, result }; });
-    })
-    .then(function(payload) {
-      if (!payload.response.ok || !payload.result.requiresImages) return;
-      if (genericMessage) genericMessage.hidden = true;
-      panel.hidden = false;
-      if (payload.result.offeringId === "gift" && giftSummary) {
-        giftSummary.hidden = false;
-        if (countdownSummary) countdownSummary.textContent = "Countdown: " + (payload.result.countdownRequest || "We'll confirm the timing with you.");
-        if (startSummary) startSummary.textContent = payload.result.startMode === "shipping"
-          ? "We'll start the timer when the frame ships. It can keep counting while in transit."
-          : "To start it later: remove the bottom stand and pull the start string firmly until it releases.";
+  function showGiftSetup(order) {
+    giftSummary.hidden = false;
+    if (order.family === "water") {
+      giftSummary.querySelector("h3").textContent = "Water setup";
+      countdownSummary.hidden = true;
+      startSummary.textContent = "Your frame arrives ready to use. Add water when you want to trigger the reveal.";
+      return;
+    }
+    countdownSummary.textContent = "Countdown: " + (order.countdownRequest || "We'll confirm the timing with you.");
+    startSummary.textContent = order.startMode === "shipping"
+      ? "We'll start the timer when the frame ships. It can keep counting while in transit."
+      : "To start it later: remove the bottom stand and pull the start string firmly until it releases.";
+  }
+
+  let pendingRetry;
+  async function checkOrder(attempt = 0) {
+    clearTimeout(pendingRetry);
+    retry.hidden = true;
+    genericMessage.textContent = "Checking your payment status…";
+    const controller = new AbortController();
+    const timeout = setTimeout(function() { controller.abort(); }, 15000);
+    try {
+      const response = await fetch("/api/order-images?session_id=" + encodeURIComponent(sessionId), {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+        signal: controller.signal
+      });
+      const order = await response.json();
+      if (!response.ok || !order.ok) throw new Error("Unable to verify checkout.");
+      if (order.pending) {
+        genericMessage.textContent = "Your payment is still processing. Keep this page open and check again for the next step.";
+        retry.hidden = false;
+        if (attempt < 3) pendingRetry = setTimeout(function() { checkOrder(attempt + 1); }, 5000);
+        return;
       }
-      if (payload.result.uploaded) {
+      if (typeof order.requiresImages !== "boolean") throw new Error("Order details unavailable.");
+      genericMessage.textContent = "Payment confirmed. Thank you for your order.";
+      if (!order.requiresImages) return;
+      panel.hidden = false;
+      if (order.offeringId === "gift") showGiftSetup(order);
+      if (order.uploaded) {
+        instructions.hidden = true;
         form.hidden = true;
         showStatus("Your Cover and Reveal images are already attached to this order.", false);
       }
-    })
-    .catch(function() {
-      showStatus("We couldn’t load the image-upload step. Keep this page open and try again.", true);
-    });
+    } catch {
+      genericMessage.textContent = "We couldn’t check your payment status. Please try again or contact us with the email you used at checkout.";
+      retry.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  if (!sessionId) {
+    genericMessage.textContent = "Open the original checkout confirmation link or contact us with the email you used at checkout.";
+    return;
+  }
+  retry.addEventListener("click", function() { checkOrder(); });
+  checkOrder();
 
   form.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -50,6 +87,7 @@
       const response = await fetch("/api/order-images", { method: "POST", body: data });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "The images could not be uploaded.");
+      instructions.hidden = true;
       form.hidden = true;
       showStatus(result.message, false);
     } catch (error) {

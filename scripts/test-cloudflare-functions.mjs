@@ -492,13 +492,23 @@ try {
     const env = { STRIPE_SECRET_KEY: restrictedKey, SUBMISSIONS: orderImageStore };
     assert.equal((await getOrderImages({ request: orderImagesRequest, env })).status, 200);
     paymentStatus = "unpaid";
-    assert.equal((await getOrderImages({ request: orderImagesRequest, env })).status, 403);
+    assert.deepEqual(await (await getOrderImages({ request: orderImagesRequest, env })).json(), { ok: true, pending: true });
     paymentStatus = undefined;
     assert.equal((await getOrderImages({ request: orderImagesRequest, env })).status, 403);
     const wrongMode = mode === "live" ? "test" : "live";
     assert.equal((await getOrderImages({ request: orderImagesRequest, env: { ...env, STRIPE_SECRET_KEY: "rk_" + wrongMode + "_placeholder" } })).status, 503);
     assert.equal(imageFetchCount, 3);
   }
+
+  globalThis.fetch = async () => Response.json({
+    id: "cs_test_selfprint", status: "complete", payment_status: "paid",
+    metadata: { offering_id: "maker", image_option_id: "self-print" }
+  });
+  const selfPrint = await getOrderImages({
+    request: new Request("https://example.test/api/order-images?session_id=cs_test_selfprint"),
+    env: { STRIPE_SECRET_KEY: "rk_test_placeholder" }
+  });
+  assert.deepEqual(await selfPrint.json(), { ok: true, requiresImages: false });
 
   const customCheckoutResponse = await startCheckout({
     request: new Request("https://example.test/api/checkout", {
@@ -626,6 +636,45 @@ try {
   delete delayedEvent.data.object.payment_status;
   assert.equal((await receiveDelayedWebhook()).status, 200);
   assert.equal(delayedDb.calls.length, 1);
+
+  const liveEvent = structuredClone(waterWebhookEvent);
+  liveEvent.data.object.id = "cs_live_verification";
+  const livePayload = JSON.stringify(liveEvent);
+  const liveDb = createDb();
+  const notifications = [];
+  let actualStatus = "unpaid";
+  globalThis.fetch = async (url, options) => {
+    if (url === "https://example.test/alerts") {
+      notifications.push(JSON.parse(options.body));
+      return Response.json({ ok: true });
+    }
+    assert.equal(url, "https://api.stripe.com/v1/checkout/sessions/cs_live_verification");
+    return Response.json({
+      ...liveEvent.data.object, livemode: true, status: "complete",
+      payment_status: actualStatus, payment_intent: "pi_verification"
+    });
+  };
+  async function verifyLiveOrder() {
+    return receiveStripeWebhook({
+      request: new Request("https://example.test/api/stripe/webhook", {
+        method: "POST", body: livePayload,
+        headers: { "Stripe-Signature": await stripeSignature(livePayload, webhookSecret, webhookTimestamp) }
+      }),
+      env: { SITE_DB: liveDb, STRIPE_CHECKOUT_MODE: "live", STRIPE_WEBHOOK_SECRET: webhookSecret,
+        STRIPE_SECRET_KEY: "rk_live_placeholder", ORDER_ALERT_URL: "https://example.test/alerts",
+        ORDER_ALERT_TOKEN: "example-only" }
+    });
+  }
+  assert.equal((await verifyLiveOrder()).status, 409);
+  assert.equal(liveDb.calls.length, 0);
+  assert.equal(notifications.length, 0);
+  actualStatus = "paid";
+  assert.equal((await verifyLiveOrder()).status, 200);
+  assert.equal(liveDb.calls.length, 1);
+  assert.equal(notifications[0].id, "pi_verification");
+  assert.equal(notifications[0].images, "Waiting");
+  assert.equal(notifications[0].sku, "water:builder:reservoir-stand");
+  assert.equal(JSON.stringify(notifications).includes("buyer@example.com"), false);
 
   console.log("Cloudflare function tests passed.");
 } finally {

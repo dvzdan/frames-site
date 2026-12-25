@@ -8,6 +8,8 @@ import {
   validateImage
 } from "../../cloudflare/api-helpers.js";
 
+import { alertInBackground, orderDetails } from "../../cloudflare/order-alerts.js";
+
 function validateSessionId(value) {
   const sessionId = cleanText(value, 255, "Checkout session", true);
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) {
@@ -23,7 +25,7 @@ function requireStripeKey(env, sessionId) {
   return key;
 }
 
-async function getPaidImageSession(env, sessionId) {
+export async function getCheckoutSession(env, sessionId) {
   const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
     headers: { Authorization: `Bearer ${requireStripeKey(env, sessionId)}` }
   });
@@ -31,14 +33,18 @@ async function getPaidImageSession(env, sessionId) {
   if (!response.ok || !session || session.id !== sessionId) {
     throw new HttpError(404, "Checkout session could not be verified.");
   }
+  return session;
+}
+
+function requirePaid(session) {
   if (session.status !== "complete" || !["paid", "no_payment_required"].includes(session.payment_status)) {
     throw new HttpError(403, "Complete payment before uploading order images.");
   }
+}
+
+function needsImages(session) {
   const metadata = session.metadata || {};
-  if (metadata.image_option_id !== "print-cut" && metadata.offering_id !== "gift") {
-    throw new HttpError(400, "This order does not include image preparation.");
-  }
-  return session;
+  return metadata.image_option_id === "print-cut" || metadata.offering_id === "gift";
 }
 
 async function imageUploadStatus(store, sessionId) {
@@ -53,7 +59,12 @@ async function imageUploadStatus(store, sessionId) {
 export async function onRequestGet(context) {
   try {
     const sessionId = validateSessionId(new URL(context.request.url).searchParams.get("session_id"));
-    const session = await getPaidImageSession(context.env, sessionId);
+    const session = await getCheckoutSession(context.env, sessionId);
+    if (session.status === "complete" && session.payment_status === "unpaid") {
+      return jsonResponse({ ok: true, pending: true });
+    }
+    requirePaid(session);
+    if (!needsImages(session)) return jsonResponse({ ok: true, requiresImages: false });
     const store = requireBinding(context.env, "SUBMISSIONS");
     const uploaded = await imageUploadStatus(store, sessionId);
     return jsonResponse({
@@ -64,8 +75,7 @@ export async function onRequestGet(context) {
       family: cleanText(session.metadata && session.metadata.family, 24, "Trigger") || "clock",
       variant: cleanText(session.metadata && session.metadata.variant, 32, "Water configuration"),
       countdownRequest: cleanText(session.metadata && session.metadata.countdown_request, 200, "Countdown"),
-      startMode: cleanText(session.metadata && session.metadata.start_mode, 24, "Start preference"),
-      customerEmail: cleanText(session.customer_details && session.customer_details.email || session.customer_email, 254, "Email")
+      startMode: cleanText(session.metadata && session.metadata.start_mode, 24, "Start preference")
     });
   } catch (error) {
     return errorResponse(error);
@@ -78,7 +88,9 @@ export async function onRequestPost(context) {
     assertSameOrigin(context.request);
     const form = await context.request.formData();
     const sessionId = validateSessionId(form.get("sessionId"));
-    const session = await getPaidImageSession(context.env, sessionId);
+    const session = await getCheckoutSession(context.env, sessionId);
+    requirePaid(session);
+    if (!needsImages(session)) throw new HttpError(400, "This order does not include image preparation.");
     const cover = form.get("cover");
     const reveal = form.get("reveal");
     const coverExtension = validateImage(cover, "Cover");
@@ -106,6 +118,7 @@ export async function onRequestPost(context) {
       .filter(function(key) { return !uploadedKeys.includes(key); });
     if (staleKeys.length) await Promise.all(staleKeys.map(function(key) { return store.delete(key); }));
 
+    alertInBackground(context, orderDetails(session, "images"));
     return jsonResponse({ ok: true, message: "Your Cover and Reveal images are attached to the order." }, 201);
   } catch (error) {
     if (uploadedKeys.length && context.env.SUBMISSIONS) {

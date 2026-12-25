@@ -1,5 +1,8 @@
 import { HttpError, errorResponse, jsonResponse, requireBinding } from "../../../cloudflare/api-helpers.js";
 
+import { getCheckoutSession } from "../order-images.js";
+import { notifyOwner, orderDetails } from "../../../cloudflare/order-alerts.js";
+
 function parseStripeSignature(header) {
   const values = { timestamp: "", signatures: [] };
   String(header || "").split(",").forEach(function(part) {
@@ -60,8 +63,16 @@ function text(value, maxLength = 500) {
 }
 
 async function saveCompletedOrder(env, event) {
-  const session = event && event.data && event.data.object;
+  let session = event && event.data && event.data.object;
   if (!session || !session.id) throw new HttpError(400, "Stripe event does not contain a Checkout Session.");
+  // Confirm the payment independently of the notification payload.
+  if (env.STRIPE_CHECKOUT_MODE === "live") {
+    if (!/^cs_live_[A-Za-z0-9]+$/.test(session.id)) throw new HttpError(400, "Invalid live checkout session.");
+    session = await getCheckoutSession(env, session.id);
+    if (session.status !== "complete" || session.payment_status !== "paid" || !session.livemode) {
+      throw new HttpError(409, "Payment has not been confirmed by Stripe.");
+    }
+  }
   const metadata = session.metadata || {};
   const offeringId = text(metadata.offering_id, 32);
   // Keep the full Water SKU in the existing fulfillment field; Clock retains its tier ID.
@@ -112,6 +123,7 @@ async function saveCompletedOrder(env, event) {
     text(metadata.countdown_request, 200),
     text(metadata.start_mode, 24)
   ).run();
+  await notifyOwner(env, orderDetails(session, "order"));
 }
 
 export async function onRequestPost(context) {
