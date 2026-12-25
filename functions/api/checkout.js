@@ -1,3 +1,4 @@
+import { vendorFor } from "../../cloudflare/vendor.js";
 import {
   HttpError,
   assertSameOrigin,
@@ -120,6 +121,7 @@ export async function onRequestPost(context) {
     if (mode === "off") throw new HttpError(503, "Checkout is not available yet.");
 
     const body = await readJson(request, 2_000);
+    const vendor = vendorFor(body.vendorCode, env);
     const offeringId = cleanText(body.offeringId, 32, "Offering", true);
     const imageOptionId = cleanText(body.imageOptionId, 32, "Image option");
     const family = cleanText(body.family, 24, "Trigger") || "clock";
@@ -206,6 +208,14 @@ export async function onRequestPost(context) {
     form.set("metadata[countdown_request]", countdownRequest);
     form.set("metadata[start_mode]", startMode);
     const checkoutNotes = [];
+    if (vendor) {
+      for (const prefix of ["metadata", "payment_intent_data[metadata]"]) {
+        form.set(prefix + "[vendor_code]", vendor.code);
+        form.set(prefix + "[vendor_id]", vendor.id);
+      }
+      checkoutNotes.push("Made and shipped by " + vendor.name +
+        ". We share delivery details and any order photos with this maker for fulfillment. Double Take Frames handles payment and support.");
+    }
     if (family === "water") checkoutNotes.push("Water: " + WATER_VARIANTS[variant]);
     if (color.colorSummary) checkoutNotes.push(`Colors: ${color.colorSummary}`);
     if (countdownRequest) checkoutNotes.push(`Countdown: ${countdownRequest}`);

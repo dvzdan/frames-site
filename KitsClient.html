@@ -491,6 +491,7 @@ function createActiveKitPanel(tier, state, imageOptions, colorOptions, onSelecti
   return card;
 }
 
+let pendingVendorCode = "";
 function createKitActions(tier, state, colorOptions) {
   const primary = tier.primaryAction;
   const secondary = tier.secondaryAction;
@@ -506,6 +507,15 @@ function createKitActions(tier, state, colorOptions) {
     wrapper.appendChild(note);
   }
   if (checkoutAvailable) {
+    const label = el("label", "fine-print", "Vendor code (optional) ");
+    const field = document.createElement("input");
+    field.type = "text";
+    field.autocomplete = "off";
+    field.size = 14;
+    field.value = pendingVendorCode;
+    field.addEventListener("input", () => { pendingVendorCode = field.value; });
+    label.appendChild(field);
+    wrapper.appendChild(label);
     const checkoutButton = el(
       "button",
       "button tier-action-primary",
@@ -513,7 +523,7 @@ function createKitActions(tier, state, colorOptions) {
     );
     checkoutButton.type = "button";
     checkoutButton.addEventListener("click", function() {
-      startStripeCheckout(checkoutButton, tier, state);
+      startStripeCheckout(checkoutButton, tier, state, field.value);
     });
     wrapper.appendChild(checkoutButton);
   }
@@ -538,7 +548,7 @@ function createKitActions(tier, state, colorOptions) {
   return wrapper;
 }
 
-async function startStripeCheckout(button, tier, state) {
+async function startStripeCheckout(button, tier, state, vendorCode) {
   const countdownDays = Number(textOrEmpty(state.giftCountdown).trim());
   if (tier.giftTimingApplies && (!Number.isInteger(countdownDays) || countdownDays < 1)) {
     const input = document.getElementById("giftCountdown");
@@ -554,6 +564,7 @@ async function startStripeCheckout(button, tier, state) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        vendorCode,
         offeringId: tier.id,
         family: state.family,
         variant: state.variant,

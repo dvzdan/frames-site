@@ -35,10 +35,11 @@ export function orderDetails(session, kind) {
     kind,
     id: session.payment_intent,
     sku,
+    vendorCode: metadata.vendor_code || "",
     images: kind === "images" ? "Received" : needsImages ? "Waiting" : "Not required",
     amount: session.amount_total,
     currency: session.currency,
     color: metadata.color_summary || "",
-    timing: [metadata.countdown_request, metadata.start_mode].filter(Boolean).join(" / ")
+    timing: [metadata.vendor_code && "Vendor " + metadata.vendor_code, metadata.countdown_request, metadata.start_mode].filter(Boolean).join(" / ")
   };
 }

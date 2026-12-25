@@ -1,3 +1,4 @@
+import { onRequestPost as submitChallenge } from "../functions/api/challenges.js";
 import assert from "node:assert/strict";
 import { onRequestPost as submitInquiry } from "../functions/api/inquiries.js";
 import { onRequestPost as submitGallery } from "../functions/api/gallery/submit.js";
@@ -83,6 +84,20 @@ globalThis.fetch = async (_url, options) => {
 
 try {
   const inquiryDb = createDb();
+  const attempts = createDb();
+  async function submitAttempt(accept) {
+    return submitChallenge({
+      request: new Request("https://example.test/api/challenges", {
+        method:"POST", headers:{"Content-Type":"application/json", Origin:"https://example.test"},
+        body: JSON.stringify({challenge:"water",accept,name:"Maker",email:"test@example.com",
+          message:"Wick trial",feature:"on",turnstileToken:"test-token"})
+      }), env:{SITE_DB:attempts,TURNSTILE_SECRET_KEY_LIVE:"live-secret"},waitUntil() {}
+    });
+  }
+  assert.equal((await submitAttempt("")).status,400);
+  assert.equal((await submitAttempt("on")).status,201);
+  assert.equal(attempts.calls.length,1);
+  assert.match(attempts.calls[0].values[7],/follow-up: yes/);
   const inquiryRequest = new Request("https://example.test/api/inquiries", {
     method: "POST",
     headers: { "Content-Type": "application/json", Origin: "https://example.test" },
@@ -307,6 +322,16 @@ try {
       env
     });
   }
+  const coded = {offeringId:"builder",imageOptionId:"self-print",colorMode:"curated",pairingId:"original",vendorCode:" test42 "};
+  const registry = (enabled, end) => ({...waterEnv,VENDOR_CODES:JSON.stringify([{id:"v1",code:"TEST42",name:"Demo",enabled,start:"2020-01-01",end}])});
+  assert.equal((await requestWater(coded)).status,400);
+  assert.equal((await requestWater(coded,registry(false,"2099-01-01"))).status,400);
+  assert.equal((await requestWater(coded,registry(true,"2021-01-01"))).status,400);
+  assert.equal((await requestWater(coded,registry(true,"2099-01-01"))).status,200);
+  assert.equal(stripeRequest.body.get("metadata[vendor_code]"),"TEST42");
+  assert.equal(stripeRequest.body.get("payment_intent_data[metadata][vendor_id]"),"v1");
+  assert.equal(stripeRequest.body.get("line_items[0][price]"),"price_water_builder");
+  assert.match(stripeRequest.body.get("custom_text[submit][message]"),/Made and shipped by Demo/);
   function getAvailability(env = waterEnv, family = "water") {
     return checkoutAvailability({
       request: new Request("https://example.test/api/checkout?family=" + family),

@@ -1,3 +1,4 @@
+import { challenges } from "./challenge-page.mjs";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
@@ -17,6 +18,11 @@ const contentFeedUrl = process.env.SITE_CONTENT_URL || "https://script.google.co
 const fallbackSiteContent = JSON.parse(read("cloudflare/site-content.json"));
 
 const routes = {
+  challenges: {
+    title: "Design Challenges | Double Take Frames",
+    description: "Explore completed builds, try a new photo reveal mechanism and earn a one-year vendor license.",
+    directory: "challenges", template: "Challenges.html", clients: ["ChallengesClient.html"]
+  },
   home: {
     title: "Double Take Frames",
     directory: "",
@@ -258,7 +264,7 @@ function migrateLegacySiteContent(content) {
 migrateLegacySiteContent(siteContent);
 
 const versionedSourceFiles = new Set([
-  "Styles.html",
+  "Styles.html", "Challenges.css", "cloudflare/challenges.js",
   "Config.html",
   "CheckoutSuccessClient.html",
   "WaterDemo.html",
@@ -289,7 +295,8 @@ function header(activePage) {
     ["kits", "Get One", routeHref("kits")],
     ["water", "Water", routeHref("water")],
     ["home", "How It Works", routeHref("home", "how-it-works")],
-    ["assembly", "Instructions", routeHref("assembly")]
+    ["assembly", "Instructions", routeHref("assembly")],
+    ["challenges", "Design Challenges", routeHref("challenges")]
   ].map(([page, label, href]) => (
     `<a href="${href}"${page === activePage && page !== "home" ? ' aria-current="page"' : ""}>${label}</a>`
   )).join("");
@@ -378,6 +385,7 @@ function transformTemplate(page) {
     .replace(/<\?=\s*sitePageUrl\('([^']+)'(?:,\s*'([^']*)')?(?:,\s*'([^']*)')?\)\s*\?>/g, (_, target, hash, query) => routeHref(target, hash, query))
     .replace(/<\?!=\s*tierSectionIcon\('([^']+)'\)\s*\?>/g, (_, name) => icons[name] || "");
 
+  if (page === "challenges") markup = challenges(markup);
   markup = localizeAssets(markup).replace(/__TURNSTILE_SITE_KEY__/g, turnstileSiteKey);
   const unresolved = markup.match(/<\?[\s\S]*?\?>/g);
   if (unresolved) throw new Error(`${page}: unresolved template expression ${unresolved[0]}`);
@@ -438,7 +446,7 @@ function renderPage(page) {
 <meta name="description" content="${route.description || 'Build a physical photo frame that reveals a second image on a timer.'}">
 <title>${route.title}</title>
 <link rel="stylesheet" href="/styles.css?v=${assetVersion}">
-${page === "home" ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ""}
+${page === "home" || page === "challenges" ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ""}
 </head>
 <body data-page="${page}">
 ${header(page)}
@@ -453,7 +461,7 @@ ${route.clients.length ? `<script src="/scripts/${page}.js?v=${assetVersion}" de
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(path.join(output, "scripts"), { recursive: true });
 fs.cpSync(path.join(root, "assets"), path.join(output, "assets"), { recursive: true });
-fs.writeFileSync(path.join(output, "styles.css"), read("Styles.html"));
+fs.writeFileSync(path.join(output, "styles.css"), read("Styles.html") + "\n" + read("Challenges.css"));
 
 for (const page of Object.keys(routes)) {
   const directory = path.join(output, routes[page].directory);

@@ -1,0 +1,35 @@
+(() => {
+  const form = document.getElementById("challenge-form");
+  const result = document.getElementById("dc-result");
+  const submit = form.querySelector("button");
+  submit.disabled = false;
+  document.querySelectorAll("[data-challenge]").forEach(link => {
+    link.addEventListener("click", () => { form.elements.challenge.value = link.dataset.challenge; });
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const data = Object.fromEntries(new FormData(form));
+    if (!data["cf-turnstile-response"]) {
+      result.textContent = "Please complete the verification first. If it doesn’t appear, reload the page.";
+      return;
+    }
+    submit.disabled = true;
+    result.textContent = "Sending…";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({...data, turnstileToken:data["cf-turnstile-response"]})
+      });
+      const answer = await response.json();
+      if (!response.ok || !answer.ok) throw Error(answer.error || "Please try again.");
+      form.reset();
+      result.textContent = "Received. We’ll review your experiment and reply by email.";
+    } catch (error) {
+      result.textContent = "Couldn’t confirm receipt. " + error.message;
+    } finally {
+      submit.disabled = false;
+      if (window.turnstile) window.turnstile.reset();
+    }
+  });
+})();

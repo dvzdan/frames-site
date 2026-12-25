@@ -1,0 +1,38 @@
+<section class="dc-intro">
+  <div><div class="eyebrow">Double Take Frames</div>
+    <h1>Design Challenges</h1>
+    <p class="lede">A clock can change a picture. So can a few drops of water. What would you try?</p>
+    <p>Build on our designs or take the idea in a different direction. Share your experiment for a chance to be featured here and earn a one-year commercial license. Selling is optional.</p>
+    <a class="button" href="#open">Explore challenges</a> <a class="button secondary" href="#completed">See completed work</a>
+  </div>
+  <div class="dc-pair"><img src="/assets/visual-review/home-water/physical-cover.jpg" alt="Before the reveal, a wooden Trojan horse in a frame"><span aria-hidden="true">→</span><img src="/assets/visual-review/home-water/physical-reveal.jpg" alt="The same frame after the second picture drops into view"></div>
+</section>
+<section id="completed"><div class="eyebrow">The showcase</div><h2>Completed challenges</h2>
+<p>These are our own builds. We’ll feature makers here with their permission, with credit and a link to their work. Found another solution? We’d love to see it.</p>
+<div class="dc-grid">__COMPLETED__</div></section>
+<section id="open"><div class="eyebrow">Pick a problem</div><h2>Open challenges</h2>
+<p>There’s room for more than one solution. Start with the <a href="/build/">free design files</a> or a sketch of your own.</p>
+<div class="dc-grid">__OPEN__</div></section>
+<section class="dc-bottom" id="submit"><div>
+<h2>Show us what you tried</h2>
+<p>Tell us what you changed, what happened and what you’d try next. A failed test with a useful observation can be just as interesting as a working prototype.</p>
+<h3>Earn a vendor license</h3>
+<p>We don’t sell commercial licenses. We award them for thoughtful, documented attempts. We review each submission individually. There’s no purchase required.</p>
+<p>Earn one and you can choose when to activate it. The year starts on the agreed activation date. You can also just share your work.</p>
+<details><summary>How selling works</summary><p>Our US pilot covers physical products across the catalog, including new releases during your year. Customers order with your code at our site prices. You make, ship and support the orders. We take no commission. You receive product and shipping proceeds less processing fees, refunds and dispute costs. Sales tax is excluded.</p>
+<p>We’ll send the full terms for your acceptance before activation. A fresh contribution can earn another year.</p></details>
+</div>
+<form id="challenge-form" method="post" action="/api/challenges">
+<label>Challenge<select name="challenge" required><option value="">Choose a challenge</option>__OPTIONS__</select></label>
+<label>Name or handle<input name="name" required maxlength="90" autocomplete="nickname"></label>
+<label>Email for our reply<input type="email" name="email" maxlength="254" required autocomplete="email"></label>
+<label>Your experiment<textarea name="message" rows="5" required maxlength="3500"></textarea></label>
+<label>Photo, video or project link (optional)<input type="url" name="link" placeholder="https://" pattern="https://.+" maxlength="650"></label>
+<input name="website" hidden tabindex="-1" autocomplete="off">
+<label class="dc-check"><input type="checkbox" name="feature"> I’m interested in being featured. Contact me about credit and a profile link.</label>
+<label class="dc-check"><input type="checkbox" name="accept" required> I have permission to share this work for review and agree to be contacted about it.</label>
+<p>We keep submissions private and ask separately before publishing or using your work.</p>
+<div class="cf-turnstile" data-sitekey="__TURNSTILE_SITE_KEY__" data-action="inquiry" data-size="flexible"></div>
+<button class="button" type="submit" disabled>Submit for review</button>
+<p role="status" id="dc-result"></p><noscript>Enable JavaScript to submit your work.</noscript>
+</form></section>
