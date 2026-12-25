@@ -2,6 +2,21 @@
 .page-challenges p{line-height:1.6;max-width:69ch;margin:12px 0 20px}
 .dc-intro,.dc-bottom,.dc-grid,.dc-work{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .dc-intro{align-items:center}
+.dc-award{
+  grid-column:1/-1;
+  text-align:center;
+  color:#49351c;
+  background:linear-gradient(115deg,#f2e5c4,#fff8e7 55%,#f4e8ca);
+  border:1px solid #c7aa6b;
+  border-radius:var(--radius-md);
+  padding:clamp(18px,3vw,32px);
+  text-wrap:balance;
+}
+.dc-award h2{font:normal clamp(26px,3.2vw,38px)/1.12 var(--font-display);margin:0;color:#453014}
+.dc-award p{margin:10px auto 0;line-height:1.45}
+.dc-award .dc-promise{font-weight:750;font-size:clamp(17px,2vw,21px)}
+.dc-award a{color:inherit;text-underline-offset:3px;white-space:nowrap}
+.dc-award .dc-signature{display:inline-block;border-top:1px solid #ccb583;padding-top:12px;margin-top:16px;font:italic 19px/1.35 var(--font-display)}
 .dc-intro h1{font:normal clamp(40px,5vw,66px)/1.02 var(--font-display);margin:12px 0}
 .dc-intro .button{margin:4px 0}
 .dc-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:24px;color:var(--accent-olive)}
