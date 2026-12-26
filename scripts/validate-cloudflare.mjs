@@ -158,19 +158,36 @@ const expectedSourceCount = release.artifacts.filter((artifact) => artifact.type
 if (
   !build.includes('id="downloadsList"') ||
   !build.includes('id="design-release"') ||
-  !build.includes(`Current design release ${release.version}`) ||
+  build.includes("design-release-summary") ||
   !build.includes(`Release notes — ${release.version}`) ||
   !build.includes('id="self-print-next"') ||
   clockProjects.length !== 2 ||
   (build.match(/class="download-row download-row-primary"/g) || []).length !== printProjects.length ||
-  (build.match(/class="download-advanced-group"/g) || []).length !== 1 ||
-  (build.match(/<a class="download-row"[^>]*\.scad/g) || []).length !== expectedSourceCount ||
-  !build.includes(`${expectedSourceCount} files for modifying the design`) ||
+  (build.match(/class="download-advanced-group"/g) || []).length !== (waterProjects.length ? 2 : 1) ||
+  (build.split('id="waterDownloadsList"')[0].match(/<a class="download-row"[^>]*\.scad/g) || []).length !== expectedSourceCount ||
   !build.includes('Cleanup tools:') ||
   expectedDownloads.some((name) => !build.includes(name)) ||
   release.artifacts.some(artifact => !fs.existsSync(path.join(root, artifact.public))) ||
   !buildScript.includes("window.CLOCK_PRINT_MECHANISM=" + JSON.stringify(release.clockMechanism || "zipper"))
 ) errors.push("Self-Print route or download set is incomplete");
+if (waterProjects.length) {
+  const waterDownloads = build.split('id="waterDownloadsList"')[1]?.split("</details>")[0] || "";
+  const sources = [...waterDownloads.matchAll(/<a class="download-row"[^>]*href="([^"]+\.scad)"/g)];
+  const correctSelection = waterVariants.every(variant => {
+    const selected = sources.filter(row => {
+      const variants = row[0].match(/data-water-print-variant="([^"]+)"/);
+      return !variants || variants[1].split(" ").includes(variant);
+    });
+    const stand = variant === "reservoir-stand" ? "water-reservoir-stand-" : "frames-frame-stand-";
+    return selected.length === 6 && selected.some(row => row[1].includes(stand)) &&
+      selected.some(row => row[0].includes('data-water-print-variant="' + variant + '"'));
+  });
+  if (!correctSelection ||
+      sources.some(row => !fs.existsSync(path.join(root, row[1]))) ||
+      waterDownloads.indexOf("Release notes") < waterDownloads.lastIndexOf(".scad")) {
+    errors.push("Water OpenSCAD downloads or release note placement are incorrect");
+  }
+}
 if (build.includes("minute capstan after printing") || JSON.stringify(release).includes("minute capstan after printing")) errors.push("Obsolete minute-capstan cleanup note remains");
 if (build.includes("gel super glue")) errors.push("Removed super-glue preparation copy remains in Self-Print");
 if (/\bstl\b|\.stl(?:[?"'#]|$)/i.test(build) || files.some((file) => /\.stl$/i.test(file))) {

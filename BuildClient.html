@@ -59,7 +59,7 @@ function applyBuildFamily() {
   markCassetteSelection("[data-family-option]", "familyOption", family);
   markCassetteSelection("[data-water-build-variant]", "waterBuildVariant", variant);
   for (const row of document.querySelectorAll("[data-water-print-variant]")) {
-    row.hidden = row.dataset.waterPrintVariant !== variant;
+    row.hidden = !row.dataset.waterPrintVariant.split(" ").includes(variant);
   }
   const instructionsLink = document.querySelector("[data-water-instructions-link]");
   instructionsLink.href = sitePageHref("assembly", "", "family=water&variant=" + variant);
@@ -73,11 +73,6 @@ function applyBuildFamily() {
   document.querySelector("[data-current-sourcing]").hidden = legacyClock || window.CLOCK_PRINT_MECHANISM === "zipper";
   if (legacyClock) document.getElementById("clock-sourcing").open = true;
   document.getElementById("build-hardware").hidden = legacyClock && window.CLOCK_PRINT_MECHANISM === "slider";
-  const advanced = document.querySelector(".download-advanced-group");
-  const waterDownloads = document.getElementById("waterDownloadsList");
-  if (family === "water" && advanced && waterDownloads.querySelector(".download-row-primary")) {
-    waterDownloads.appendChild(advanced);
-  }
   return { family, variant, legacyClock };
 }
 

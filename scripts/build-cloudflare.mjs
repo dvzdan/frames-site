@@ -313,15 +313,48 @@ function galleryMarkup() {
   )).join("");
 }
 
+// Offer editable presets from the immutable release without changing its files.
+function waterSourceFiles() {
+  const { version, artifacts } = designRelease;
+  const directory = "assets/openscad";
+  fs.mkdirSync(path.join(output, directory), { recursive: true });
+  function preset(id, slug, label, settings, variant) {
+    const source = artifacts.find(file => file.id === id + "-scad");
+    let text = read(source.public);
+    for (const [key, value] of Object.entries(settings)) {
+      const assignment = new RegExp("^" + key + " = [^;]+;", "gm");
+      if (Array.from(text.matchAll(assignment)).length !== 1) {
+        throw new Error("Expected one " + key + " setting in " + source.public);
+      }
+      text = text.replace(assignment, key + " = " + value + ";");
+    }
+    const publicPath = directory + "/double-take-frames-" + slug + "-v" + version + ".scad";
+    fs.writeFileSync(path.join(output, publicPath), text);
+    return { type: "scad", family: "water", variant, public: publicPath, name: label };
+  }
+  const frame = { dry: true, wet: true };
+  return [
+    preset("main-frame", "water-side-bottle", "Side bottle frame", frame, "captive-bottle"),
+    preset("main-frame", "water-built-in-chamber", "Built-in chamber frame", { ...frame, chimney: true }, "tall-chimney"),
+    preset("main-frame", "water-hidden-reservoir", "Hidden reservoir frame", { ...frame, short_reservoir_chimney: true }, "reservoir-stand"),
+    preset("frame-stand", "water-reservoir-stand", "Reservoir stand and cap", { reservoir: true, render_part: 3 }, "reservoir-stand"),
+    { ...artifacts.find(file => file.id === "frame-stand-scad"), name: "Standard stand", family: "water", variant: "captive-bottle tall-chimney" },
+    preset("main-frame", "water-roof", "Roof panel", { ...frame, render_part: 24 }),
+    preset("wall-rig", "water-wall-rig", "Water wall rig", { wet: true }),
+    preset("latch", "water-latch", "Water latch with eyelets", { wet_latch: true }),
+    { ...artifacts.find(file => file.id === "roller-scad"), name: "Roller", family: "water" }
+  ];
+}
+
 function downloadsMarkup(family) {
   const release = designRelease;
-  const downloads = release.artifacts.map((artifact) => ({
-    ...artifact,
-    file: path.basename(artifact.public)
-  }));
+  const files = family === "water"
+    ? [...release.artifacts.filter(file => file.family === "water"), ...waterSourceFiles()]
+    : release.artifacts.filter(file => (file.family || "clock") === "clock");
+  const downloads = files.map(file => ({ ...file, file: path.basename(file.public) }));
 
   const rows = downloads.map((download) => {
-    const source = path.join(root, download.public);
+    const source = path.join(output, download.public);
     if (!fs.existsSync(source)) throw new Error(`Missing download asset: ${download.file}`);
     const bytes = fs.statSync(source).size;
     const size = bytes < 1024
@@ -329,14 +362,14 @@ function downloadsMarkup(family) {
       : bytes < 1024 * 1024
         ? `${Math.round(bytes / 1024)} KB`
         : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-    const href = `/assets/downloads/${encodeURIComponent(download.file)}`;
+    const href = "/" + download.public;
     const primaryClass = download.type === "3mf-project" ? " download-row-primary" : "";
     const displayName = download.type === "3mf-project"
       ? download.name.replace(" v" + release.version + ".project.3mf", "")
-      : download.name;
+      : download.name.replace(" v" + release.version + ".scad", "");
     const displayMeta = download.type === "3mf-project"
       ? `${download.meta.replace(`release ${release.version} · `, "")} · v${release.version}`
-      : `${download.meta} · ${size}`;
+      : `OpenSCAD · v${release.version} · ${size}`;
     const plateThumbs = {
       "frame-and-stand-3mf": "frame-and-stand-plate_1.png",
       "everything-else-3mf": "everything-else-plate_1.png"
@@ -351,29 +384,25 @@ function downloadsMarkup(family) {
       ? `<img class="print-plate-preview" src="/${thumbnailPath}" alt="Prepared ${displayName.toLowerCase()} print plate for version ${release.version}" width="122" height="110">`
       : "";
     const variant = download.family === "water" && download.variant
-      ? ` data-water-print-variant="${download.variant}"${download.variant === "tall-chimney" ? "" : " hidden"}`
+      ? ` data-water-print-variant="${download.variant}"${download.variant.split(" ").includes("tall-chimney") ? "" : " hidden"}`
       : "";
     const row = `<a class="download-row${primaryClass}"${variant} download href="${href}">${thumbnail}<span class="download-name">${displayName}</span><span class="download-meta">${displayMeta}</span><span class="download-action" aria-hidden="true">Download</span></a>`;
     return { ...download, markup: row };
   });
-  const printFiles = rows.filter((download) => download.type === "3mf-project" && (download.family || "clock") === family);
-  if (family === "water") {
-    return printFiles.length
-      ? printFiles.map((download) => download.markup).join("")
-      : '<div class="preview-release-banner"><strong>Water print files coming soon</strong></div>';
-  }
-  const sourceFiles = rows.filter((download) => download.type === "scad");
-  const releaseNotesFile = path.basename(release.releaseNotesPublic);
-  const releaseNotesPath = path.join(root, release.releaseNotesPublic);
-  if (!fs.existsSync(releaseNotesPath)) throw new Error(`Missing release notes: ${release.releaseNotesPublic}`);
-  const releaseNotesSize = Math.round(fs.statSync(releaseNotesPath).size / 1024) || 1;
-  const displayReleaseCopy = (copy) => copy
-    .replace(/\bdry cassette configuration\b/gi, "clock configuration")
-    .replace(/\bdry cassette\b/gi, "clock frame");
-  const releaseHeader = `<section class="design-release-summary" id="design-release"><div><strong>Current design release ${release.version}</strong><span>${release.releaseDate}</span></div><p>${displayReleaseCopy(release.summary)}</p><ul>${release.changes.map((change) => `<li>${displayReleaseCopy(change)}</li>`).join("")}</ul></section>`;
-  const releaseNotesRow = `<a class="download-row download-release-notes" download href="/assets/downloads/${encodeURIComponent(releaseNotesFile)}"><span class="download-name">Release notes — ${release.version}</span><span class="download-meta">TXT · ${releaseNotesSize} KB · changes and compatibility</span><span class="download-action" aria-hidden="true">Download</span></a>`;
-  return printFiles.map((download) => download.markup).join("") +
-    `<details class="download-advanced-group"><summary class="download-advanced-summary"><span>Advanced files and release details</span><span class="download-advanced-toggle" aria-hidden="true"></span></summary><div class="download-advanced-content">${releaseHeader}<section class="download-source-section"><h4>Editable OpenSCAD source</h4><p>${sourceFiles.length} files for modifying the design</p><div class="download-source-list">${sourceFiles.map((download) => download.markup).join("")}</div></section>${releaseNotesRow}<p class="fine-print plans-license"><a class="plans-license-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> <span class="plans-license-text">For personal, noncommercial use. Remixing is encouraged under the same license. For commercial use, get in touch through the request form.</span></p><p class="advanced-support-note"><button class="text-link-button support-guide-trigger" type="button" data-support-guide-trigger="true">Support-removal guide</button> for the built-in print supports.</p></div></details>`;
+  const printFiles = rows.filter(file => file.type === "3mf-project");
+  if (!printFiles.length) return '<div class="preview-release-banner"><strong>Water print files coming soon</strong></div>';
+  const sourceFiles = rows.filter(file => file.type === "scad");
+  const notesId = family === "clock" ? ' id="design-release"' : "";
+  return printFiles.map(file => file.markup).join("") + `
+    <details class="download-advanced-group">
+      <summary class="download-advanced-summary"><span>Editable ${family === "water" ? "Water" : "Clock"} files (OpenSCAD)</span><span class="download-advanced-toggle" aria-hidden="true"></span></summary>
+      <div class="download-advanced-content">
+        <div class="download-source-list">${sourceFiles.map(file => file.markup).join("")}</div>
+        <p class="fine-print plans-license"><a class="plans-license-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> <span class="plans-license-text">For personal, noncommercial use. Remixing is encouraged under the same license. For commercial use, get in touch through the request form.</span></p>
+        <p class="advanced-support-note"><button class="text-link-button support-guide-trigger" type="button" data-support-guide-trigger="true">Support-removal guide</button> for the built-in print supports.</p>
+        <p class="fine-print"><a${notesId} href="/${release.releaseNotesPublic}" download>Release notes — ${release.version}</a></p>
+      </div>
+    </details>`;
 }
 
 function transformTemplate(page) {
