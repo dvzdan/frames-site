@@ -330,7 +330,7 @@ function waterSourceFiles() {
     }
     const publicPath = directory + "/double-take-frames-" + slug + "-v" + version + ".scad";
     fs.writeFileSync(path.join(output, publicPath), text);
-    return { type: "scad", family: "water", variant, public: publicPath, name: label };
+    return { id: slug, type: "scad", family: "water", variant, public: publicPath, name: label };
   }
   const frame = { dry: true, wet: true };
   return [
@@ -349,7 +349,7 @@ function waterSourceFiles() {
 function downloadsMarkup(family) {
   const release = designRelease;
   const files = family === "water"
-    ? [...release.artifacts.filter(file => file.family === "water"), ...waterSourceFiles()]
+    ? [...release.artifacts.filter(file => file.family === "water"), ...waterSources]
     : release.artifacts.filter(file => (file.family || "clock") === "clock");
   const downloads = files.map(file => ({ ...file, file: path.basename(file.public) }));
 
@@ -414,7 +414,7 @@ function transformTemplate(page) {
     .replace(/<\?=\s*sitePageUrl\('([^']+)'(?:,\s*'([^']*)')?(?:,\s*'([^']*)')?\)\s*\?>/g, (_, target, hash, query) => routeHref(target, hash, query))
     .replace(/<\?!=\s*tierSectionIcon\('([^']+)'\)\s*\?>/g, (_, name) => icons[name] || "");
 
-  if (page === "challenges") markup = challenges(markup);
+  if (page === "challenges") markup = challenges(markup, designRelease.artifacts, waterSources);
   markup = localizeAssets(markup).replace(/__TURNSTILE_SITE_KEY__/g, turnstileSiteKey);
   const unresolved = markup.match(/<\?[\s\S]*?\?>/g);
   if (unresolved) throw new Error(`${page}: unresolved template expression ${unresolved[0]}`);
@@ -490,6 +490,7 @@ ${route.clients.length ? `<script src="/scripts/${page}.js?v=${assetVersion}" de
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(path.join(output, "scripts"), { recursive: true });
 fs.cpSync(path.join(root, "assets"), path.join(output, "assets"), { recursive: true });
+const waterSources = waterSourceFiles();
 fs.writeFileSync(path.join(output, "styles.css"), read("Styles.html") + "\n" + read("Challenges.css"));
 
 for (const page of Object.keys(routes)) {

@@ -5,7 +5,7 @@ import vm from "node:vm";
 const projectRoot = path.resolve(import.meta.dirname, "..");
 const root = path.join(projectRoot, "dist");
 const release = JSON.parse(fs.readFileSync(path.join(projectRoot, "release", "current.json"), "utf8"));
-const routes = ["", "build", "kits", "assembly", "water", "policies", "make-5x7", path.join("checkout", "success")];
+const routes = ["", "challenges", "build", "kits", "assembly", "water", "policies", "make-5x7", path.join("checkout", "success")];
 const errors = [];
 const files = [];
 
@@ -48,7 +48,9 @@ const water = fs.readFileSync(path.join(root, "water", "index.html"), "utf8");
 const policies = fs.readFileSync(path.join(root, "policies", "index.html"), "utf8");
 const checkoutSuccess = fs.readFileSync(path.join(root, "checkout", "success", "index.html"), "utf8");
 const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+const challenges = fs.readFileSync(path.join(root, "challenges", "index.html"), "utf8");
 const versionedPages = [
+  ["challenges", challenges],
   ["home", home],
   ["build", build],
   ["kits", kits],
@@ -152,6 +154,14 @@ if (!galleryMatch) {
   } catch {
     errors.push("Static gallery snapshot is invalid JSON");
   }
+}
+const sourcePaths = page => new Set([...page.matchAll(/href="([^"]+\.scad)"/g)].map(match => match[1]));
+const challengeSources = sourcePaths(challenges);
+if (!challenges.includes('href="#scad"') || !challenges.includes('id="scad"') ||
+    [...sourcePaths(build)].some(file => !challengeSources.has(file)) ||
+    [...challengeSources].some(file => !fs.existsSync(path.join(root, file))) ||
+    [...challenges.matchAll(/href="#(scad-[^"]+)"/g)].some(match => !challenges.includes('id="' + match[1] + '"'))) {
+  errors.push("Design Challenges is missing OpenSCAD downloads or navigation targets");
 }
 const expectedDownloads = release.artifacts.map((artifact) => encodeURIComponent(path.basename(artifact.public)));
 const expectedSourceCount = release.artifacts.filter((artifact) => artifact.type === "scad").length;
